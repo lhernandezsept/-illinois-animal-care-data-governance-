@@ -10,9 +10,9 @@
 
 | Entity Folder | Field Specifications | Governance & Visibility Matrix | Illinois Regulatory & QA Rules |
 | :--- | :--- | :--- | :--- |
-| **`clients/`** (`core.clients`) | [01_field_specifications.md](clients/01_field_specifications.md) | [02_governance_visibility_matrix.md](clients/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](clients/03_illinois_qa_rules.md) |
-| **`pets/`** (`core.pets`) | [01_field_specifications.md](pets/01_field_specifications.md) | [02_governance_visibility_matrix.md](pets/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](pets/03_illinois_qa_rules.md) |
-| **`service_bookings/`** (`core.service_bookings`) | [01_field_specifications.md](service_bookings/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_bookings/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_bookings/03_illinois_qa_rules.md) |
+| **`clients_data_dictionary/`** (`core.clients`) | [01_field_specifications.md](clients_data_dictionary/01_field_specifications.md) | [02_governance_visibility_matrix.md](clients_data_dictionary/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](clients_data_dictionary/03_illinois_qa_rules.md) |
+| **`pets_data_dictionary/`** (`core.pets`) | [01_field_specifications.md](pets_data_dictionary/01_field_specifications.md) | [02_governance_visibility_matrix.md](pets_data_dictionary/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](pets_data_dictionary/03_illinois_qa_rules.md) |
+| **`service_bookings_data_dictionary/`** (`core.service_bookings`) | [01_field_specifications.md](service_bookings_data_dictionary/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_bookings_data_dictionary/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_bookings_data_dictionary/03_illinois_qa_rules.md) |
 
 ---
 
