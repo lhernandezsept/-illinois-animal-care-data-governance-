@@ -1,0 +1,121 @@
+client_id,full_name,email,primary_phone,city,state,zip_code,emergency_agent_name,emergency_agent_phone,vet_clinic_name,vet_auth_limit_usd,newsletter_opt_in,created_at
+CLI-1001,Tracy Livingston,zramos@example.org,312-121-2343,Chicago,IL,60618,Linda Richards,773-830-8919,Mcguire Animal Hospital,500.0,True,2025-02-27T07:00:00
+CLI-1002,Emily Cross,hjohnson@example.org,872-949-2607,Oak Park,IL,60302,Tiffany Jordan,312-399-2940,Conner Animal Hospital,,True,2025-08-05T07:00:00
+CLI-1003,Edgar Bowen,marissaroberts@example.org,312-427-2080,Evanston,IL,60201,Sara Murphy,773-874-7236,Rowe Animal Hospital,1000.0,True,2025-03-02T07:00:00
+CLI-1004,Daniel Boyer,hmendoza@example.com,773-162-1081,Chicago,IL,60657,,,Johnson Animal Hospital,500.0,False,2025-03-04T07:00:00
+CLI-1005,Joseph Huang,donaldcoleman@example.com,773-531-6015,Oak Park,IL,60302,Phillip Horn,872-239-2862,King Animal Hospital,250.0,True,2025-05-21T07:00:00
+CLI-1006,Calvin Strong,kathylee@example.org,312-231-9385,Oak Park,IL,60302,Jennifer Cannon,872-834-6011,Wilkins Animal Hospital,250.0,True,2025-05-14T07:00:00
+CLI-1007,Nicole Hernandez,stevetanner@example.org,312-398-5810,Park Ridge,IL,60068,Melinda Cox,872-682-5312,Morrison Animal Hospital,1000.0,False,2025-07-01T07:00:00
+CLI-1008,Robert Turner,donald56@example.net,773-555-8979,Chicago,IL,60618,Robert Mcintyre,872-678-3310,Hines Animal Hospital,500.0,False,2026-05-13T07:00:00
+CLI-1009,Nancy Cabrera,dboone@example.org,872-709-9553,Chicago,IL,60630,Melissa Robertson,312-125-5663,Armstrong Animal Hospital,500.0,False,2026-07-10T07:00:00
+CLI-1010,Laura Santiago,pvillegas@example.org,312-472-0338,Evanston,IL,60201,,,Johnson Animal Hospital,,False,2026-07-06T07:00:00
+CLI-1011,Kevin Davis,esmith@example.com,872-965-1461,Chicago,IL,60618,Misty Howell,312-125-4315,Le Animal Hospital,500.0,False,2026-08-15T07:00:00
+CLI-1012,Madison Ferguson,rivasteresa@example.org,847-967-3335,Chicago,IL,60641,Cheryl Liu,872-415-7843,Wood Animal Hospital,250.0,False,2025-12-12T07:00:00
+CLI-1013,Megan Gonzalez,karen53@example.com,872-105-8006,Chicago,IL,60618,Jason Bowers,773-384-9361,Lewis Animal Hospital,500.0,False,2026-04-07T07:00:00
+CLI-1014,Mark Davis,adamssuzanne@example.com,773-354-3781,Park Ridge,IL,60068,Brandy Wade,872-349-0035,Ware Animal Hospital,1000.0,True,2026-10-22T07:00:00
+CLI-1015,Steven Johnson,mackenzie22@example.com,872-824-5538,Chicago,IL,60618,Patrick Hill,773-499-0253,Silva Animal Hospital,,False,2025-09-13T07:00:00
+CLI-1016,Karen Miller,millerdaniel@example.com,773-386-6803,Chicago,IL,60630,Cheryl Stewart MD,312-067-1651,Guerrero Animal Hospital,500.0,True,2025-10-18T07:00:00
+CLI-1017,Jean Wolf,johnsonjames@example.net,773-248-8882,Chicago,IL,60618,Luis Lynch,872-797-0717,Brown Animal Hospital,250.0,True,2026-03-14T07:00:00
+CLI-1018,Joseph Chen,invalid-email-no-domain,773-669-6438,Evanston,IL,60201,John Wallace,872-330-4777,Townsend Animal Hospital,1000.0,True,2025-10-26T07:00:00
+CLI-1019,Debra Bailey,susanford@example.com,312-336-2741,Park Ridge,IL,60068,Cynthia Thompson,773-187-2377,Jones Animal Hospital,500.0,False,2026-06-27T07:00:00
+CLI-1020,Michael Bush,rwiley@example.net,773-499-2253,Chicago,IL,60618,Shawn Payne,773-011-7204,Richardson Animal Hospital,1000.0,True,2026-06-02T07:00:00
+CLI-1021,Justin Williams,qsharp@example.com,872-182-4582,Evanston,IL,60201,Anthony Lopez,872-454-2571,Williams Animal Hospital,,False,2025-03-03T07:00:00
+CLI-1022,Katie Nielsen,peterperkins@example.net,312-172-7337,Park Ridge,IL,60068,Jeremy Rivas,773-915-7098,Valdez Animal Hospital,,False,2025-04-11T07:00:00
+CLI-1023,Dawn Dudley,dianasimon@example.org,773-312-4328,Chicago,IL,60618,Laura Wilson,312-602-4753,Dominguez Animal Hospital,1000.0,True,2026-06-10T07:00:00
+CLI-1024,Rebecca Martin,tamarawallace@example.net,872-403-5243,Chicago,IL,60657,Joshua Rodriguez,872-412-1822,Arroyo Animal Hospital,1000.0,True,2025-10-21T07:00:00
+CLI-1025,Roy Brown,jose88@example.net,847-399-2678,Park Ridge,IL,60068,,,Hunter Animal Hospital,1000.0,False,2025-01-26T07:00:00
+CLI-1026,Ebony Montes,joycemelinda@example.net,773-292-7121,Park Ridge,IL,60068,Jerome Walter,847-491-9984,Hamilton Animal Hospital,500.0,True,2025-10-27T07:00:00
+CLI-1027,Charlotte Sanders,mccluremarissa@example.org,872-957-9674,Park Ridge,IL,60068,Allison Rocha,773-353-3333,Ponce Animal Hospital,250.0,False,2026-10-20T07:00:00
+CLI-1028,Elizabeth Bridges,fitzgeraldkimberly@example.net,872-222-0923,Oak Park,IL,60302,Hayley Williams,872-178-3491,Adams Animal Hospital,500.0,False,2026-09-10T07:00:00
+CLI-1029,Anthony Jenkins,jason33@example.com,773-221-5451,Chicago,IL,60618,Janice Ramirez,773-443-6047,Simpson Animal Hospital,250.0,True,2025-02-09T07:00:00
+CLI-1030,Albert Clark,ryanbrewer@example.net,847-019-4798,Chicago,IL,60630,Shawn Miller,872-482-8050,Booth Animal Hospital,250.0,False,2025-04-30T07:00:00
+CLI-1031,David Carlson,robertsjoann@example.org,773-421-6467,Evanston,IL,60201,Sabrina Marsh,773-375-4235,Ryan Animal Hospital,1000.0,False,2026-03-31T07:00:00
+CLI-1032,Kenneth Wright,adammelendez@example.net,312-920-5281,Chicago,IL,60630,April Oconnor,847-435-2917,Fletcher Animal Hospital,1000.0,True,2026-09-17T07:00:00
+CLI-1033,Elizabeth Malone MD,steelecole@example.org,312-495-7578,Chicago,IL,60641,Courtney Harvey,847-812-3343,Newman Animal Hospital,500.0,False,2024-12-16T07:00:00
+CLI-1034,Matthew Solomon,davidsonamanda@example.org,773-521-4532,Oak Park,IL,60302,Lisa Gentry,872-229-7637,Mcgee Animal Hospital,500.0,True,2026-01-18T07:00:00
+CLI-1035,Wendy Gomez,emily07@example.com,312-797-8798,Chicago,IL,60630,James Clark,872-677-1441,Baker Animal Hospital,250.0,True,2026-05-17T07:00:00
+CLI-1036,Maureen Morris,marykim@example.net,773-730-2003,Evanston,IL,60201,,,Walsh Animal Hospital,1000.0,False,2026-08-15T07:00:00
+CLI-1037,Brett Adams,,312-885-6168,Park Ridge,IL,60068,,,Smith Animal Hospital,,True,2026-04-05T07:00:00
+CLI-1038,Samantha Smith,xhodge@example.org,773-959-8231,Chicago,IL,60618,Luis Ross,872-333-3975,Martinez Animal Hospital,1000.0,True,2024-12-01T07:00:00
+CLI-1039,Danielle Turner,greenamber@example.org,872-504-4417,Chicago,IL,60618,John Brown,773-696-7396,Bird Animal Hospital,500.0,False,2026-02-11T07:00:00
+CLI-1040,Robert Estrada,destinyguerra@example.com,773-951-9232,Chicago,IL,60630,Gina Patterson,847-355-0703,Gordon Animal Hospital,500.0,True,2024-12-20T07:00:00
+CLI-1041,Matthew Rogers,stevensjuan@example.com,773-503-6780,Chicago,IL,60630,James Vargas,312-982-2405,Harris Animal Hospital,1000.0,True,2026-08-30T07:00:00
+CLI-1042,Henry Nelson,jcombs@example.org,872-000-9521,Chicago,IL,60641,Elizabeth Walker,872-583-7089,Allen Animal Hospital,500.0,False,2025-01-27T07:00:00
+CLI-1043,Derrick Sellers,ronaldanderson@example.org,312-942-6651,Chicago,IL,60618,Cindy Lopez,773-826-5165,Thompson Animal Hospital,1000.0,False,2025-10-29T07:00:00
+CLI-1044,Melody Rosales,tlopez@example.com,773-396-1706,Evanston,IL,60201,,,Buck Animal Hospital,1000.0,False,2025-11-16T07:00:00
+CLI-1045,John Mcdowell,jonathangray@example.com,872-492-0182,Evanston,IL,60201,Brittany Allen,312-121-2240,Kennedy Animal Hospital,1000.0,True,2026-07-17T07:00:00
+CLI-1046,Matthew Sellers,rhicks@example.net,773-513-6554,Oak Park,IL,60302,Stephanie Graham,773-527-2881,Warren Animal Hospital,250.0,False,2025-03-13T07:00:00
+CLI-1047,Mrs. Susan Vaughn,sue46@example.com,773-617-3327,Evanston,IL,60201,Glenn Mcgee,312-483-2776,Newman Animal Hospital,500.0,True,2025-12-12T07:00:00
+CLI-1048,Kimberly Stevenson,nicolebraun@example.org,847-375-1223,Chicago,IL,60641,Derek Young,847-506-6135,Maldonado Animal Hospital,250.0,False,2025-09-14T07:00:00
+CLI-1049,Lisa Jennings,pstone@example.net,872-960-6759,Chicago,IL,60641,Heather Grant,312-486-3532,Bruce Animal Hospital,,True,2026-08-12T07:00:00
+CLI-1050,Carlos Baldwin,rogerscarolyn@example.com,773-038-8590,Oak Park,IL,60302,Richard Martinez,872-455-6925,Robinson Animal Hospital,250.0,True,2025-07-24T07:00:00
+CLI-1051,Isabella Cannon MD,,847-030-8035,Chicago,IL,60641,Thomas Vega,847-331-7272,Garcia Animal Hospital,,True,2025-05-25T07:00:00
+CLI-1052,Christopher Morgan,owensmaria@example.org,847-712-6432,Park Ridge,IL,60068,Amy Cunningham,847-831-8699,Gomez Animal Hospital,,False,2025-12-27T07:00:00
+CLI-1053,Jennifer Young,marc62@example.net,773-016-6148,Evanston,IL,60201,Anthony Hamilton,847-855-4867,Mendez Animal Hospital,500.0,False,2026-04-09T07:00:00
+CLI-1054,Courtney Turner,kjimenez@example.com,312-489-2410,Oak Park,IL,60302,Robert Alvarez,872-386-4867,Gilbert Animal Hospital,,False,2025-07-29T07:00:00
+CLI-1055,Tracy Vargas,fpage@example.org,312-100-8200,Chicago,IL,60641,Bernard Lewis,872-244-6536,Harvey Animal Hospital,,True,2026-05-13T07:00:00
+CLI-1056,Brenda Thompson,gsmith@example.com,847-249-3262,Park Ridge,IL,60068,Robert Mcclure,773-094-9536,Jones Animal Hospital,500.0,False,2026-04-24T07:00:00
+CLI-1057,Melissa Mcdonald,brewertyler@example.com,312-832-6715,Evanston,IL,60201,Eduardo Price,773-861-7941,Elliott Animal Hospital,,True,2026-05-25T07:00:00
+CLI-1058,Andrew Bentley,randall04@example.net,847-732-9766,Chicago,IL,60657,Martin Cox,847-579-2679,Taylor Animal Hospital,1000.0,True,2025-05-04T07:00:00
+CLI-1059,John Adams,ebell@example.net,312-124-5945,Chicago,IL,60641,Nathan Owen,773-237-3237,Gaines Animal Hospital,,True,2025-12-07T07:00:00
+CLI-1060,Dawn Edwards,uwhite@example.net,312-693-1767,Chicago,IL,60641,Erica Cox,312-693-1767,White Animal Hospital,1000.0,True,2025-06-14T07:00:00
+CLI-1061,Danielle Frost,ggriffith@example.net,872-957-2689,Evanston,IL,60201,Yolanda Stevens,872-864-9750,Black Animal Hospital,1000.0,False,2026-07-01T07:00:00
+CLI-1062,Benjamin Aguilar,brianknight@example.org,773-725-1255,Park Ridge,IL,60068,Elizabeth Parks,773-145-4699,Bell Animal Hospital,,True,2026-04-25T07:00:00
+CLI-1063,Stacy Garcia,fisherbradley@example.net,773-852-2089,Chicago,IL,60630,Jacob Stevenson,872-778-1047,Price Animal Hospital,250.0,True,2025-01-01T07:00:00
+CLI-1064,James Acosta,stevenspatrick@example.org,847-521-5351,Oak Park,IL,60302,Richard Sanders,872-255-6423,Robertson Animal Hospital,250.0,False,2026-09-23T07:00:00
+CLI-1065,Chase Schultz,rrodriguez@example.org,312-003-9448,Chicago,IL,60641,,,Grant Animal Hospital,500.0,False,2024-12-20T07:00:00
+CLI-1066,Lee Maxwell,dakotastrickland@example.com,847-043-6846,Chicago,IL,60618,Kayla Smith,847-860-6147,Farmer Animal Hospital,,False,2026-04-27T07:00:00
+CLI-1067,Dana Curtis,scott29@example.com,312-743-8165,Chicago,IL,60630,Stephanie Russell,312-553-0057,Morgan Animal Hospital,1000.0,True,2024-12-10T07:00:00
+CLI-1068,Shelby Murray,catherine12@example.com,773-798-7252,Chicago,IL,60641,Thomas Munoz,773-680-8203,Parks Animal Hospital,,True,2025-03-23T07:00:00
+CLI-1069,Veronica Abbott,schultzsharon@example.org,312-665-4661,Chicago,IL,60641,Lisa Williams,312-020-7412,Myers Animal Hospital,,True,2025-10-22T07:00:00
+CLI-1070,Mr. Jason Rivas,albertwilliams@example.com,773-838-4550,Chicago,IL,60618,Gary Lucero,312-855-4534,Floyd Animal Hospital,1000.0,False,2025-10-14T07:00:00
+CLI-1071,Megan Hart,petersonmelinda@example.org,312-882-4108,Chicago,IL,60630,Maurice Medina,312-859-7192,Smith Animal Hospital,1000.0,True,2026-05-02T07:00:00
+CLI-1072,Angela Edwards,douglas14@example.com,872-379-0049,Chicago,IL,60618,Gary Cantu,312-106-8218,Watson Animal Hospital,1000.0,True,2026-07-25T07:00:00
+CLI-1073,Stephanie Macdonald,tyler76@example.net,773-955-4658,Chicago,IL,60641,Carlos Bailey,773-611-1884,Gardner Animal Hospital,250.0,True,2025-08-04T07:00:00
+CLI-1074,Rhonda Cowan,nguyenlori@example.com,312-822-7671,Oak Park,IL,60302,William Schultz,847-519-0376,Ruiz Animal Hospital,500.0,True,2025-02-01T07:00:00
+CLI-1075,Katelyn Francis,ljones@example.org,773-894-8187,Park Ridge,IL,60068,Danielle Patterson,847-845-8761,Lang Animal Hospital,1000.0,False,2025-04-18T07:00:00
+CLI-1076,Kelly Ward,patriciafisher@example.org,773-459-7410,Chicago,IL,60630,Mary Collins,312-770-6128,Rowland Animal Hospital,,True,2026-06-28T07:00:00
+CLI-1077,Meagan Morris,wwood@example.net,773-667-9300,Chicago,IL,60641,Megan Lyons,847-184-9766,Brown Animal Hospital,1000.0,False,2025-03-21T07:00:00
+CLI-1078,Tiffany Rocha,victorcox@example.org,312-564-1461,Park Ridge,IL,60068,Debra Beasley,872-705-8265,Patton Animal Hospital,1000.0,True,2026-07-16T07:00:00
+CLI-1079,Richard Johnston,mtucker@example.com,312-948-3628,Chicago,IL,60657,Alvin Reid,872-441-7381,Schneider Animal Hospital,,False,2025-07-07T07:00:00
+CLI-1080,Jessica Wise,bryantshelia@example.net,872-336-9292,Evanston,IL,60201,Mrs. Christina Carter,773-865-2683,Anderson Animal Hospital,500.0,True,2026-03-18T07:00:00
+CLI-1081,Larry Flynn,trobinson@example.net,773-347-8198,Oak Park,IL,60302,James Jackson,312-233-4613,Hunt Animal Hospital,,True,2026-04-25T07:00:00
+CLI-1082,Ashley King,qperez@example.com,847-823-9640,Chicago,IL,60657,,,Sullivan Animal Hospital,500.0,True,2026-05-18T07:00:00
+CLI-1083,Alan Le,clarkjason@example.com,312-410-6479,Evanston,IL,60201,Brian Ramirez II,773-629-1428,Smith Animal Hospital,1000.0,False,2025-03-25T07:00:00
+CLI-1084,Samuel Rios,claytonheidi@example.net,312-473-6025,Oak Park,IL,60302,,,Diaz Animal Hospital,500.0,False,2026-01-12T07:00:00
+CLI-1085,Wesley Hinton,haleymadden@example.org,312-594-5843,Chicago,IL,60641,Mary Wood,847-271-8334,Adams Animal Hospital,250.0,False,2026-02-02T07:00:00
+CLI-1086,Sarah Robinson,leachkathryn@example.org,773-130-7523,Chicago,IL,60618,Brenda Martinez,773-130-7523,Barnett Animal Hospital,1000.0,False,2025-01-02T07:00:00
+CLI-1087,David Chavez,jeanette64@example.net,312-618-4716,Oak Park,IL,60302,Adam Brown,872-886-3699,Small Animal Hospital,500.0,False,2026-01-23T07:00:00
+CLI-1088,Daniel Stevens,amber25@example.net,872-327-2963,Chicago,IL,60618,John Kramer MD,872-034-7086,Mclean Animal Hospital,1000.0,False,2026-03-29T07:00:00
+CLI-1089,Donna Ramirez,morrisbryce@example.org,872-302-4578,Park Ridge,IL,60068,Heather Weiss,773-191-4355,Aguirre Animal Hospital,500.0,False,2025-01-01T07:00:00
+CLI-1090,Alan Hart,april89@example.org,312-666-4992,Chicago,IL,60641,Jason Watson,847-641-2955,Beard Animal Hospital,250.0,True,2025-02-27T07:00:00
+CLI-1091,Claudia Colon,brent65@example.com,872-386-7056,Chicago,IL,60657,Peter Marks,847-445-5278,Johnson Animal Hospital,250.0,False,2026-02-13T07:00:00
+CLI-1092,Erica Navarro,tjackson@example.com,773-099-8234,Evanston,IL,60201,Brianna Velez,872-196-8835,Norris Animal Hospital,500.0,True,2025-08-17T07:00:00
+CLI-1093,Michael Smith,,872-169-8546,Oak Park,IL,60302,Lauren Acosta,773-580-3009,Williams Animal Hospital,500.0,True,2026-05-12T07:00:00
+CLI-1094,Elizabeth Salinas,kellyalvarado@example.com,872-013-4998,Park Ridge,IL,60068,Patrick Smith,847-409-3057,Cooper Animal Hospital,,False,2025-07-11T07:00:00
+CLI-1095,Michelle Martin,juan57@example.org,872-003-0135,Park Ridge,IL,60068,Edward Campbell,872-229-0971,Khan Animal Hospital,,True,2025-11-27T07:00:00
+CLI-1096,Cassandra Garza,ashleemclean@example.org,872-514-3010,Chicago,IL,60618,Amber Johnson,872-526-0070,Alvarez Animal Hospital,500.0,True,2025-12-20T07:00:00
+CLI-1097,Ronald Cooper,richardcarr@example.org,847-450-4245,Chicago,IL,60618,Danielle Knight,312-709-3706,Cooke Animal Hospital,500.0,True,2026-09-03T07:00:00
+CLI-1098,Troy Benjamin,alexandranewton@example.net,872-319-5864,Park Ridge,IL,60068,David Perez,312-973-6359,Anderson Animal Hospital,1000.0,True,2026-02-19T07:00:00
+CLI-1099,Jeffrey Scott,sharonwatson@example.org,872-268-8459,Chicago,IL,60618,Kristopher Norman,312-609-8522,Alvarez Animal Hospital,500.0,False,2026-10-25T07:00:00
+CLI-1100,Derek White,jeffery21@example.org,872-866-7211,Evanston,IL,60201,Joshua Combs,872-499-1345,Lopez Animal Hospital,1000.0,True,2025-01-01T07:00:00
+CLI-1101,Shawn Brown,collinsjay@example.org,847-040-8814,Chicago,IL,60630,Nathan Richardson,847-337-2594,King Animal Hospital,250.0,True,2026-04-28T07:00:00
+CLI-1102,Lawrence Wallace,duncanbreanna@example.net,773-033-8580,Oak Park,IL,60302,Carolyn Johnson,773-995-3043,Roberts Animal Hospital,250.0,True,2025-09-29T07:00:00
+CLI-1103,Edward Morgan,sandrawright@example.net,312-109-0073,Chicago,IL,60630,William Atkins,847-813-5206,Hines Animal Hospital,500.0,False,2026-07-01T07:00:00
+CLI-1104,Allen Butler,cooleykenneth@example.com,872-484-5936,Chicago,IL,60630,Amanda Hall,847-074-6733,Moore Animal Hospital,,True,2025-09-08T07:00:00
+CLI-1105,Alexis Campbell,lwells@example.net,773-264-5287,Chicago,IL,60657,,,Johnson Animal Hospital,250.0,False,2026-10-27T07:00:00
+CLI-1106,Jessica Pena,perryallen@example.com,872-587-3324,Oak Park,IL,60302,Sarah Woodard,847-858-5650,Herring Animal Hospital,,False,2025-06-19T07:00:00
+CLI-1107,Todd Franklin,anna62@example.net,847-203-9829,Chicago,IL,60630,Seth Moore,847-690-4740,Hudson Animal Hospital,,False,2026-07-09T07:00:00
+CLI-1108,John Carter,stephen37@example.com,872-890-9331,Chicago,IL,60630,Amanda Flynn,872-890-9331,Moore Animal Hospital,250.0,True,2025-11-05T07:00:00
+CLI-1109,Lisa Cole,,872-168-8409,Park Ridge,IL,60068,Joshua Sanchez,847-494-3475,Bender Animal Hospital,250.0,True,2026-03-25T07:00:00
+CLI-1110,Barbara Diaz,joseph57@example.net,773-583-7431,Park Ridge,IL,60068,Carrie Brown,847-586-0408,Meyer Animal Hospital,1000.0,True,2026-01-23T07:00:00
+CLI-1111,Robert Anderson,phillipsdawn@example.org,872-042-9078,Chicago,IL,60657,,,Patterson Animal Hospital,250.0,False,2026-02-02T07:00:00
+CLI-1112,Ashley Williams,jeffreybailey@example.net,312-074-1320,Chicago,IL,60657,Cody Harris,872-585-5616,Ramirez Animal Hospital,500.0,True,2026-08-18T07:00:00
+CLI-1113,James Cuevas,gabriella40@example.com,872-740-8272,Chicago,IL,60657,Spencer Mack,847-141-6002,Jones Animal Hospital,500.0,True,2026-04-19T07:00:00
+CLI-1114,Anna Jones,castillowalter@example.org,773-698-7302,Evanston,IL,60201,Tammy Escobar,847-627-3488,Weaver Animal Hospital,250.0,True,2026-06-27T07:00:00
+CLI-1115,Sarah Delgado,thahn@example.org,872-025-9098,Chicago,IL,60641,Patrick Norris,872-559-6417,Pearson Animal Hospital,250.0,False,2025-06-17T07:00:00
+CLI-1116,Cathy Sanders,arodriguez@example.org,773-786-9015,Chicago,IL,60657,Sherry Williams,872-000-9936,Bird Animal Hospital,,False,2025-06-26T07:00:00
+CLI-1117,Tim Rhodes,juliepatterson@example.com,773-259-9147,Oak Park,IL,60302,Scott Dodson,847-873-4797,Matthews Animal Hospital,250.0,True,2025-04-12T07:00:00
+CLI-1118,Madeline Mcclain,heather51@example.com,847-136-2514,Chicago,IL,60618,Mary Johnson,773-111-8143,Byrd Animal Hospital,250.0,False,2025-02-23T07:00:00
+CLI-1119,Richard Ortega,cynthiawilliams@example.org,773-074-8942,Chicago,IL,60618,James Smith,872-324-1997,Phillips Animal Hospital,500.0,False,2024-12-01T07:00:00
+CLI-1120,Jillian Preston,heidi36@example.net,872-475-6178,Chicago,IL,60630,,,Hines Animal Hospital,250.0,True,2025-11-10T07:00:00

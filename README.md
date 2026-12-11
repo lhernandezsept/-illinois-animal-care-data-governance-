@@ -1,0 +1,68 @@
+# Animal Care Services Data Dictionary & Governance Architecture
+
+* **Project Domain:** Illinois Animal Care Services (Boarding, Daycare & Grooming Operations)
+* **Regulatory Scope:** Illinois Animal Welfare Act (`225 ILCS 605` / `8 Ill. Adm. Code § 25.120`), Illinois Animal Control Act, Illinois Veterinary Confidentiality Principles (`225 ILCS 115/25.17(e)`), and CAN-SPAM Act.
+* **Core Relational Tables:** `portoflio_clients.csv` (`1:N`) → `portoflio_pets.csv` (`1:N`) → `portoflio_service_bookings.csv`
+
+---
+
+## 1. Repository Index
+
+| Entity Folder | Field Specifications | Governance & Visibility Matrix | Illinois Regulatory & QA Rules |
+| :--- | :--- | :--- | :--- |
+| **`clients/`** (`core.clients`) | [01_field_specifications.md](clients/01_field_specifications.md) | [02_governance_visibility_matrix.md](clients/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](clients/03_illinois_qa_rules.md) |
+| **`pets/`** (`core.pets`) | [01_field_specifications.md](pets/01_field_specifications.md) | [02_governance_visibility_matrix.md](pets/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](pets/03_illinois_qa_rules.md) |
+| **`service_bookings/`** (`core.service_bookings`) | [01_field_specifications.md](service_bookings/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_bookings/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_bookings/03_illinois_qa_rules.md) |
+
+---
+
+## 2. 4-Layer Data Governance Architecture
+
+All three core tables enforce a unified **4-layer security boundary model** so public web traffic, email marketing, logged-in pet owners, and internal facility staff only access data authorized for their role:
+
+```mermaid
+flowchart LR
+    subgraph CORE["Core Normalized Tables (PostgreSQL)"]
+        C["<b>clients</b><br/>PK: client_id<br/>email, newsletter_opt_in<br/>emergency_agent_*"]
+        P["<b>pets</b><br/>PK: pet_id | FK: client_id<br/>public_display_token<br/>rabies_exp_date, group_consent"]
+        B["<b>service_bookings</b><br/>PK: booking_id | FK: pet_id<br/>block_slot_id, station_id<br/>scheduled_checkin/out"]
+        C -->|1:N| P
+        P -->|1:N| B
+    end
+
+    subgraph VIEWS["4-Layer Governance Views"]
+        V1["<b>Layer 1: vw_public_calendar</b><br/>Zero PII / Tokenized Slots"]
+        V2["<b>Layer 2: vw_marketing_audience</b><br/>Gate: newsletter_opt_in = TRUE"]
+        V3["<b>Layer 3: vw_owner_portal_self</b><br/>Gate: RLS (auth.uid = client_id)"]
+        V4["<b>Layer 4: vw_staff_compliance_ops</b><br/>Gate: IL 8 Ill. Adm. Code Part 25"]
+    end
+
+    B --> V1
+    P --> V1
+    C --> V2
+    P --> V2
+    C --> V3
+    P --> V3
+    B --> V3
+    C --> V4
+    P --> V4
+    B --> V4
+```
+
+### Shared Governance Standards Across All Tables
+1. **Primary & Foreign Key Isolation:** System identifiers (`client_id`, `pet_id`, `booking_id`) are hidden from public web views (`Layer 1`), restricted to authenticated self-queries via Row-Level Security (`Layer 3`), and fully exposed only to authorized staff/auditors (`Layer 4`).
+2. **Consent-Gated Exposure:** Boolean consent flags (`newsletter_opt_in` in `clients`, `photo_social_consent` in `pets`) act strictly as `WHERE` / `CASE` filter gates rather than raw public display fields.
+3. **Confidentiality & Data Minimization:** Raw payment credentials, government IDs, plaintext passwords, and subjective client remarks are strictly excluded from all tables.
+
+---
+
+## 3. Cross-Table Illinois Regulatory QA Joins (`Layer 4`)
+
+While single-table checks live in each folder's `03_illinois_qa_rules.md` file, the QA pipeline runs four cross-table join validations before approving bookings for facility operations:
+
+| Audit Rule ID | Joined Tables | Illinois Statute / Standard | Validation Logic |
+| :--- | :--- | :--- | :--- |
+| **`XCHK_IL_RABIES_AT_CHECKIN`** | `service_bookings` ⋈ `pets` | Illinois Animal Control Act | Flags bookings where `pets.rabies_exp_date < DATE(service_bookings.scheduled_checkin)`. |
+| **`XCHK_IL_GROUP_CONSENT`** | `service_bookings` ⋈ `pets` | `8 Ill. Adm. Code § 25.120` | Flags bookings in `facility_zone = 'Group Daycare'` where `pets.group_housing_consent = FALSE`. |
+| **`XCHK_IL_EMERGENCY_AGENT`** | `service_bookings` ⋈ `clients` | `8 Ill. Adm. Code § 25.120` | Flags active stays where `clients.emergency_agent_phone IS NULL` or equals `clients.primary_phone`. |
+| **`XCHK_FACILITY_ENCLOSURE_CAP`** | `service_bookings` ⋈ `pets` | Facility Safety / Capacity | Flags dogs with `pets.weight_lbs > 25.0` assigned to small enclosures (`station_id = 'RUN-SM-01'`). |

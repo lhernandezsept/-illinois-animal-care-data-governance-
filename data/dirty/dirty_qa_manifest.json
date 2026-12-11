@@ -1,0 +1,20 @@
+{
+  "dataset_state": "DIRTY_QA_STRESS_TEST",
+  "generated_at": "2026-12-10T19:13:36.032650",
+  "record_counts": {
+    "clients": 120,
+    "pets": 190,
+    "service_bookings": 320
+  },
+  "injected_anomalies_summary": {
+    "clients_missing_or_dup_emergency_phone": 15,
+    "clients_optin_invalid_email": 5,
+    "pets_expired_rabies": 38,
+    "pets_noncompliant_distemper": 14,
+    "bookings_completed_missing_arrival": 14,
+    "bookings_med_before_arrival": 5,
+    "bookings_unconsented_group_play": 33,
+    "bookings_small_run_weight_violation": 4,
+    "bookings_single_station_slot_collisions": 91
+  }
+}
