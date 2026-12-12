@@ -66,3 +66,31 @@ While single-table checks live in each folder's `03_illinois_qa_rules.md` file, 
 | **`XCHK_IL_GROUP_CONSENT`** | `service_bookings` ⋈ `pets` | `8 Ill. Adm. Code § 25.120` | Flags bookings in `facility_zone = 'Group Daycare'` where `pets.group_housing_consent = FALSE`. |
 | **`XCHK_IL_EMERGENCY_AGENT`** | `service_bookings` ⋈ `clients` | `8 Ill. Adm. Code § 25.120` | Flags active stays where `clients.emergency_agent_phone IS NULL` or equals `clients.primary_phone`. |
 | **`XCHK_FACILITY_ENCLOSURE_CAP`** | `service_bookings` ⋈ `pets` | Facility Safety / Capacity | Flags dogs with `pets.weight_lbs > 25.0` assigned to small enclosures (`station_id = 'RUN-SM-01'`). |
+
+## 4. Pipeline Validation & Governance KPI Snapshot
+
+Validated across a synthetic relational dataset generated via Python (`Faker`) and governed in PostgreSQL (Supabase):
+
+| Governance Metric | Count | SQL Validation Layer | Operational Purpose |
+| :--- | :---: | :--- | :--- |
+| **Active Client Profiles** | **120** | `core.clients` (`archived_at IS NULL`) | Enforces soft-delete lifecycle retention (`ON DELETE RESTRICT`). |
+| **Active Pet Profiles** | **190** | `core.pets` (`archived_at IS NULL`) | Maintains 1:N relational integrity (`fk_pets_client`). |
+| **Total Service Bookings** | **300** | `core.service_bookings` | Audit-locked transactional ledger (`fk_bookings_client`, `fk_bookings_pet`). |
+| **Vaccine Compliance Flags** | **8** | `vw_vaccine_compliance_audit` | Proactively blocks check-ins with expired/missing rabies or distemper records. |
+| **High-Care & Med Alerts** | **300** | `vw_medication_and_handling_alerts` | Surfaces active medication schedules and special handling notes for shift handoffs. |
+| **Orphan / Integrity Errors** | **0** | `04_qa_audit_queries.sql` | Confirms 100% referential integrity across all parent-child joins. |
+
+![QA KPI Snapshot](diagrams/08_qa_kpi_snapshot.png)
+
+## 5. Database Architecture & Operational View Proof
+
+### Relational Schema & Foreign Key Enforcement (Supabase ERD)
+![Supabase Schema ERD](diagrams/01_supabase_schema_erd.png)
+
+### Governance Views & Regulatory Exception Queues
+* **Active Shift Handoff (`vw_active_shift_handoff`):** Unified daily board filtering out soft-deleted profiles.
+  ![Active Shift Handoff View](diagrams/02_vw_active_shift_handoff.png)
+* **Vaccine Compliance Audit (`vw_vaccine_compliance_audit`):** Automated check-in gate flagging expired rabies and unverified distemper records.
+  ![Vaccine Compliance Audit View](diagrams/03_vw_vaccine_compliance_audit.png)
+* **Medication & Special Handling Alerts (`vw_medication_and_handling_alerts`):** Isolates active medication routes and disability/safety protocols.
+  ![Medication and Handling Alerts View](diagrams/04_vw_medication_and_handling_alerts.png)
