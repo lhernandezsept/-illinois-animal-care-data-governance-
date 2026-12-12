@@ -99,8 +99,8 @@ SELECT
     p.rabies_exp_date,
     p.distemper_verified,
     CASE 
-        WHEN p.rabies_exp_date < CURRENT_DATE THEN 'EXPIRED RABIES'
-        WHEN p.rabies_exp_date IS NULL THEN 'MISSING RABIES DATE'
+        WHEN NULLIF(TRIM(p.rabies_exp_date), '') IS NULL THEN 'MISSING RABIES DATE'
+        WHEN NULLIF(TRIM(p.rabies_exp_date), '')::DATE < CURRENT_DATE THEN 'EXPIRED RABIES'
         WHEN p.distemper_verified IS NOT TRUE THEN 'DISTEMPER UNVERIFIED'
         ELSE 'COMPLIANT'
     END AS compliance_status,
@@ -113,8 +113,8 @@ JOIN clients c
 WHERE c.archived_at IS NULL
   AND p.archived_at IS NULL
   AND (
-      p.rabies_exp_date < CURRENT_DATE 
-      OR p.rabies_exp_date IS NULL 
+      NULLIF(TRIM(p.rabies_exp_date), '') IS NULL
+      OR NULLIF(TRIM(p.rabies_exp_date), '')::DATE < CURRENT_DATE 
       OR p.distemper_verified IS NOT TRUE
   );
 
