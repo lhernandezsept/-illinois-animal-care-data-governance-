@@ -49,3 +49,72 @@ JOIN clients c
 WHERE c.archived_at IS NULL
   AND p.archived_at IS NULL;
 
+-- ============================================================================
+-- View 2: vw_medication_and_handling_alerts
+-- Purpose: Isolate high-risk pets requiring active medication or special 
+--          behavioral/disability handling during the current shift.
+-- ============================================================================
+CREATE OR REPLACE VIEW vw_medication_and_handling_alerts AS
+SELECT 
+    sb.booking_id,
+    sb.facility_zone,
+    sb.station_id,
+    sb.booking_status,
+    p.pet_id,
+    p.pet_name,
+    p.species,
+    p.weight_lbs,
+    p.handling_notes,
+    sb.med_administered_name,
+    sb.med_administered_route,
+    sb.med_schedule_label,
+    sb.med_administered_time,
+    c.full_name AS client_name,
+    c.emergency_agent_name,
+    c.emergency_agent_phone,
+    c.vet_clinic_name,
+    c.vet_auth_limit_usd
+FROM service_bookings sb
+JOIN pets p 
+    ON sb.pet_id = p.pet_id
+JOIN clients c 
+    ON sb.client_id = c.client_id
+WHERE c.archived_at IS NULL
+  AND p.archived_at IS NULL
+  AND (
+      sb.med_administered_name IS NOT NULL 
+      OR p.handling_notes IS NOT NULL
+  );
+
+-- ============================================================================
+-- View 3: vw_vaccine_compliance_audit
+-- Purpose: Flag active pets with expired rabies vaccinations or unverified 
+--          distemper records before check-in.
+-- ============================================================================
+CREATE OR REPLACE VIEW vw_vaccine_compliance_audit AS
+SELECT 
+    p.pet_id,
+    p.pet_name,
+    p.species,
+    p.rabies_exp_date,
+    p.distemper_verified,
+    CASE 
+        WHEN p.rabies_exp_date < CURRENT_DATE THEN 'EXPIRED RABIES'
+        WHEN p.rabies_exp_date IS NULL THEN 'MISSING RABIES DATE'
+        WHEN p.distemper_verified IS NOT TRUE THEN 'DISTEMPER UNVERIFIED'
+        ELSE 'COMPLIANT'
+    END AS compliance_status,
+    c.client_id,
+    c.full_name AS client_name,
+    c.primary_phone
+FROM pets p
+JOIN clients c 
+    ON p.client_id = c.client_id
+WHERE c.archived_at IS NULL
+  AND p.archived_at IS NULL
+  AND (
+      p.rabies_exp_date < CURRENT_DATE 
+      OR p.rabies_exp_date IS NULL 
+      OR p.distemper_verified IS NOT TRUE
+  );
+
