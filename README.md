@@ -78,6 +78,8 @@ Validated across a synthetic relational dataset generated via Python (`Faker`) a
 | **Total Service Bookings** | **300** | `core.service_bookings` | Audit-locked transactional ledger (`fk_bookings_client`, `fk_bookings_pet`). |
 | **Cancelled / No-Show Bookings** | **18** | `core.service_bookings` | Retained in ledger for auditability; excluded from active views. |
 | **Active Shift Handoffs** | **282** | `vw_active_shift_handoff` | Filtered daily board (`archived_at IS NULL`, active statuses). |
+| **Cancelled / No-Show Bookings** | **18** | `core.service_bookings` | Retained in ledger for auditability; excluded from active views. |
+| **Active Shift Handoffs** | **282** | `vw_active_shift_handoff` | Filtered daily board (`archived_at IS NULL`, active statuses). |
 | **Vaccine Compliance Flags** | **8** | `vw_vaccine_compliance_audit` | Proactively blocks check-ins with expired/missing rabies or distemper records. |
 | **High-Care & Med Alerts** | **YOUR_HIGH_CARE_COUNT** | `vw_medication_and_handling_alerts` | Surfaces active medication schedules and special handling notes for shift handoffs. |
 | **Orphan / Integrity Errors** | **0** | `04_qa_audit_queries.sql` | Confirms 100% referential integrity across all parent-child joins. |
