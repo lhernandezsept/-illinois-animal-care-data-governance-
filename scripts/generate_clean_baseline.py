@@ -185,6 +185,32 @@ while len(bookings) < 300:
         b_idx += 1
 
 df_bookings = pd.DataFrame(bookings)
+
+# Simulate operational attrition (~4% Cancelled with timestamp, ~2% No-Show)
+df_bookings["cancelled_at"] = ""
+df_bookings["cancellation_reason"] = ""
+np.random.seed(42)
+sample_idx = np.random.choice(df_bookings.index, size=18, replace=False)
+reasons = [
+    "Client travel schedule change",
+    "Expired rabies vaccine flagged at pre-check",
+    "Pet acute illness - rescheduled",
+    "Weather advisory - client requested cancellation"
+]
+for i, idx in enumerate(sample_idx[:12]):
+    df_bookings.loc[idx, "booking_status"] = "Cancelled"
+    df_bookings.loc[idx, "actual_arrival"] = ""
+    df_bookings.loc[idx, "med_administered_time"] = ""
+    checkin_dt = pd.to_datetime(df_bookings.loc[idx, "scheduled_checkin"], errors="coerce")
+    if pd.notnull(checkin_dt):
+        df_bookings.loc[idx, "cancelled_at"] = (checkin_dt - pd.Timedelta(hours=24)).isoformat()
+    df_bookings.loc[idx, "cancellation_reason"] = reasons[i % len(reasons)]
+
+for idx in sample_idx[12:]:
+    df_bookings.loc[idx, "booking_status"] = "No-Show"
+    df_bookings.loc[idx, "actual_arrival"] = ""
+    df_bookings.loc[idx, "med_administered_time"] = ""
+    df_bookings.loc[idx, "cancellation_reason"] = "No-show - unconfirmed arrival past check-in window"
 df_bookings.to_csv("data/clean/porfolio_service_bookings.csv", index=False)
 print(f"Saved data/clean/porfolio_pets.csv ({len(df_pets)} rows)")
 print(f"Saved data/clean/porfolio_service_bookings.csv ({len(df_bookings)} rows)")
