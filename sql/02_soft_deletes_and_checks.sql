@@ -7,8 +7,8 @@
 --   * Soft-Delete Columns (archived_at) -> Supports the ON DELETE RESTRICT 
 --     policy from 01 by allowing inactive clients and pets to be retired 
 --     from active operations without destroying historical service_bookings.
---   * CHECK Constraints -> Blocks invalid financial or temporal entries 
---     (e.g., negative billing amounts) at the database layer.
+--   * CHECK Constraints -> Blocks invalid financial authorization limits, 
+--     impossible pet weights, and inverted check-in/check-out timestamps.
 -- ============================================================================
 
 -- 1. Add soft-delete audit timestamps to entity tables
@@ -18,12 +18,16 @@ ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ DEFAULT NULL;
 ALTER TABLE pets
 ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ DEFAULT NULL;
 
--- 2. Enforce domain integrity checks on transactional bookings
-ALTER TABLE service_bookings
-ADD CONSTRAINT chk_valid_booking_amount
-CHECK (total_amount >= 0);
+-- 2. Enforce domain integrity checks matching exact Supabase columns
+ALTER TABLE clients
+ADD CONSTRAINT chk_valid_vet_auth_limit
+CHECK (vet_auth_limit_usd >= 0);
+
+ALTER TABLE pets
+ADD CONSTRAINT chk_valid_pet_weight
+CHECK (weight_lbs > 0);
 
 ALTER TABLE service_bookings
-ADD CONSTRAINT chk_valid_service_dates
-CHECK (end_time >= start_time);
+ADD CONSTRAINT chk_valid_booking_window
+CHECK (scheduled_checkout >= scheduled_checkin);
 
