@@ -11,7 +11,8 @@
 --     medication schedules, and vet authorization limits into one view.
 -- ============================================================================
 
-CREATE OR REPLACE VIEW vw_active_shift_handoff AS
+DROP VIEW IF EXISTS vw_active_shift_handoff;
+CREATE VIEW vw_active_shift_handoff AS
 SELECT 
     sb.booking_id,
     sb.booking_group_id,
