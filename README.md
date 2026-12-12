@@ -2,7 +2,7 @@
 
 * **Project Domain:** Illinois Animal Care Services (Boarding, Daycare & Grooming Operations)
 * **Regulatory Scope:** Illinois Animal Welfare Act (`225 ILCS 605` / `8 Ill. Adm. Code § 25.120`), Illinois Animal Control Act, Illinois Veterinary Confidentiality Principles (`225 ILCS 115/25.17(e)`), and CAN-SPAM Act.
-* **Core Relational Tables:** `portoflio_clients.csv` (`1:N`) → `portoflio_pets.csv` (`1:N`) → `portoflio_service_bookings.csv`
+* **Core Relational Tables:** `portfolio_clients.csv` (`1:N`) → `portfolio_pets.csv` (`1:N`) → `portfolio_service_bookings.csv`
 
 ---
 
