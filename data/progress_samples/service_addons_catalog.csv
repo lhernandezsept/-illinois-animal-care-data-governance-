@@ -1,0 +1,5 @@
+addon_sku,addon_name,applicable_services,unit_price,max_allowed_step
+ADD-NAIL-GRIND,Dremel Nail Grind,"DAYCARE,BOARDING,GROOMING",22.00,3
+ADD-FROZEN-KONG,Frozen Peanut Butter Kong,"DAYCARE,BOARDING",10.00,3
+ADD-BLUEBERRY-FACIAL,Soothing Blueberry Facial,"GROOMING,BOARDING",15.00,2
+ADD-EXIT-BATH,Refresh Exit Bath,"DAYCARE,BOARDING",38.00,2

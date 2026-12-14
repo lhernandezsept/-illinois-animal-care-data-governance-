@@ -1,0 +1,10 @@
+progress_log_id,booking_id,pet_id,stage_template_id,stage_status,completed_by_staff_id,completed_at,report_metrics_json,staff_care_note,media_url
+PRG-2026-001,BKG-2026-101,PET-501,STG-DC-01,COMPLETED,STF-04,2026-12-14T08:05:00Z,"{""energy"": ""high"", ""arrival_mood"": ""happy""}",Checked in smoothly; excited to see playgroup.,
+PRG-2026-002,BKG-2026-101,PET-501,STG-DC-02,COMPLETED,STF-04,2026-12-14T10:30:00Z,"{""playgroup"": ""Small-Med A"", ""potty"": ""normal""}",Great morning fetch session with Milo.,https://chispa360.example
+PRG-2026-003,BKG-2026-101,PET-501,STG-DC-03,COMPLETED,STF-07,2026-12-14T12:15:00Z,"{""meal_pct"": 100, ""water"": ""normal"", ""addon_done"": ""ADD-NAIL-GRIND""}",Ate full lunch and completed requested Dremel nail grind during quiet time.,
+PRG-2026-004,BKG-2026-102,PET-502,STG-GR-01,COMPLETED,STF-11,2026-12-14T09:00:00Z,"{""coat_condition"": ""light_tangles"", ""skin_check"": ""clear""}",Coat assessed; ready for oatmeal bath.,
+PRG-2026-005,BKG-2026-102,PET-502,STG-GR-02,COMPLETED,STF-11,2026-12-14T09:42:00Z,"{""shampoo"": ""hypoallergenic"", ""behavior"": ""calm""}",Bath complete! Uploaded bubbly photo update per owner request.,https://chispa360.example
+PRG-2026-006,BKG-2026-103,PET-503,STG-BD-03,COMPLETED,STF-02,2026-12-14T15:00:00Z,"{""play_type"": ""1on1_low_impact"", ""mobility_note"": ""ramp_used""}",15-min gentle yard sniff using orthopedic ramp; drank well.,https://chispa360.example
+PRG-2026-007,BKG-2026-103,PET-503,STG-BD-04,COMPLETED,STF-02,2026-12-14T18:10:00Z,"{""meal_pct"": 100, ""meds_given"": true, ""potty"": ""normal""}",Dinner 100% eaten with evening joint supplement per owner note.,
+PRG-2026-008,BKG-2026-104,PET-504,STG-TR-02,COMPLETED,STF-15,2026-12-14T11:10:00Z,"{""harness_check"": ""secured"", ""crate_temp_f"": 69}",Picked up on time from home; settled comfortably in carrier.,
+PRG-2026-009,BKG-2026-104,PET-504,STG-TR-03,IN_PROGRESS,STF-15,2026-12-14T11:25:00Z,"{""eta_minutes"": 18, ""traffic"": ""light""}",En route to vet clinic on I-90; smooth ride.,

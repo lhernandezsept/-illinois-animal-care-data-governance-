@@ -1,0 +1,5 @@
+request_id,booking_id,client_id,pet_id,request_type,addon_sku,client_note_text,submitted_at_stage,request_status,resolved_by_staff_id,created_at,resolved_at
+REQ-2026-401,BKG-2026-101,CLT-201,PET-501,ADD_ON_SERVICE,ADD-NAIL-GRIND,Can we add a nail grind before pickup today?,2,FULFILLED,STF-07,2026-12-14T10:45:00Z,2026-12-14T12:10:00Z
+REQ-2026-402,BKG-2026-102,CLT-202,PET-502,PHOTO_UPDATE,,Would love a quick bath photo if she is doing okay!,2,FULFILLED,STF-11,2026-12-14T09:20:00Z,2026-12-14T09:42:00Z
+REQ-2026-403,BKG-2026-103,CLT-203,PET-503,CARE_NOTE_UPDATE,,Please mix his joint chew into warm dinner tonight.,3,FULFILLED,STF-02,2026-12-14T16:05:00Z,2026-12-14T18:10:00Z
+REQ-2026-404,BKG-2026-104,CLT-204,PET-504,ADD_ON_SERVICE,ADD-EXIT-BATH,Can he get a quick bath upon arrival?,3,DECLINED_CUTOFF,STF-15,2026-12-14T11:30:00Z,2026-12-14T11:32:00Z

@@ -1,0 +1,21 @@
+stage_template_id,service_type,step_order,stage_label,completion_weight_pct,allows_client_addons
+STG-DC-01,DAYCARE,1,Checked In & Settled,20,TRUE
+STG-DC-02,DAYCARE,2,Morning Playgroup,40,TRUE
+STG-DC-03,DAYCARE,3,Nap & Lunch Check,60,TRUE
+STG-DC-04,DAYCARE,4,Afternoon Play & Enrichment,80,FALSE
+STG-DC-05,DAYCARE,5,Ready for Pickup,100,FALSE
+STG-GR-01,GROOMING,1,Checked In & Coat Assessment,20,TRUE
+STG-GR-02,GROOMING,2,Bath & Conditioning,40,TRUE
+STG-GR-03,GROOMING,3,Drying & Brush-Out,60,FALSE
+STG-GR-04,GROOMING,4,Haircut & Nail Trim,80,FALSE
+STG-GR-05,GROOMING,5,Ready for Pickup,100,FALSE
+STG-BD-01,BOARDING,1,Suite Check-In & Setup,20,TRUE
+STG-BD-02,BOARDING,2,Morning Walk & Feeding,40,TRUE
+STG-BD-03,BOARDING,3,Afternoon Social & Play,60,TRUE
+STG-BD-04,BOARDING,4,Evening Feeding & Meds,80,FALSE
+STG-BD-05,BOARDING,5,Morning Prep & Checkout,100,FALSE
+STG-TR-01,TRANSPORT,1,Driver En Route,20,FALSE
+STG-TR-02,TRANSPORT,2,Pet Picked Up Safely,40,FALSE
+STG-TR-03,TRANSPORT,3,In Transit (Live ETA),60,FALSE
+STG-TR-04,TRANSPORT,4,Arrived at Destination,80,FALSE
+STG-TR-05,TRANSPORT,5,Drop-Off Confirmed,100,FALSE
