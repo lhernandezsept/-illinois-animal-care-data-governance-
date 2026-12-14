@@ -43,6 +43,25 @@
 
   <div class="grid-2" id="progressSummary"></div>
 
+  <div class="card" id="staffFlagPanel" style="border-left:5px solid #dc2626;">
+    <div style="font-weight:800;margin-bottom:0.6rem;color:#b91c1c;">🚨 Raise Floor Flag / Escalate Incident (Read-Only Clearance)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+      <select id="flagCode">
+        <option value="BIOSECURITY_SPILL">BIOSECURITY_SPILL (IL § 25.120)</option>
+        <option value="PET_MEDICAL_OR_BEHAVIOR">PET_MEDICAL_OR_BEHAVIOR</option>
+        <option value="FACILITY_ENCLOSURE_REPAIR">FACILITY_ENCLOSURE_REPAIR</option>
+        <option value="VACCINE_OR_CONSENT_HOLD">VACCINE_OR_CONSENT_HOLD</option>
+      </select>
+      <select id="flagZone">
+        <option value="Yard A (Small/Senior)">Yard A (Small/Senior)</option>
+        <option value="Boarding Runs (1-50)">Boarding Runs (1–50)</option>
+        <option value="Med & Isolation Bay">Med &amp; Isolation Bay</option>
+      </select>
+      <input id="flagNote" placeholder="Describe incident or pet ID (e.g., PET-502 isolation needed)" style="flex:1;min-width:220px;" />
+      <button class="btn" style="background:#dc2626;color:#fff;" onclick="raiseFloorFlag()">🚨 Escalate to Manager</button>
+    </div>
+  </div>
+
   <div class="card" id="mgrPanel" style="display:none;">
     <div style="font-weight:800;margin-bottom:0.6rem;">👔 Manager Task, Sanitation Regimen &amp; Alert Assignment</div>
     <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
@@ -67,17 +86,32 @@
 <script>
 let role = 'STAFF';
 let items = [
-  { id: 'REG-101', type: 'SANITATION', zone: 'Yard A (Small/Senior)', staff: 'STF-01 (Maya R.)', title: 'Morning disinfectant wash & biosecurity footbath reset', done: true, ts: '07:30 AM' },
-  { id: 'ALR-102', type: 'ALERT', zone: 'Med & Isolation Bay', staff: 'STF-01 (Maya R.)', title: '09:00 AM Insulin & mobility ramp check — Mateo (PET-503)', done: false, ts: null },
-  { id: 'REG-103', type: 'SANITATION', zone: 'Boarding Runs (1-50)', staff: 'STF-02 (Devon K.)', title: 'RUN-SM-01..12 deep sanitize & water bowl sterilization', done: false, ts: null },
-  { id: 'TSK-104', type: 'TASK', zone: 'Yard A (Small/Senior)', staff: 'STF-04 (Elena S.)', title: 'Verify 8-pet capacity cap & senior rest rotation', done: true, ts: '08:15 AM' }
+  { id: 'REG-101', type: 'SANITATION', zone: 'Yard A (Small/Senior)', staff: 'STF-01 (Maya R.)', title: 'Morning disinfectant wash & biosecurity footbath reset', done: true, ts: '07:30 AM', clearedBy: 'STF-01' },
+  { id: 'ALR-102', type: 'ALERT', zone: 'Med & Isolation Bay', staff: 'STF-01 (Maya R.)', title: '[MEDICATION_DUE] 09:00 AM Insulin & mobility ramp check — Mateo (PET-503)', done: false, ts: null, clearedBy: null },
+  { id: 'REG-103', type: 'SANITATION', zone: 'Boarding Runs (1-50)', staff: 'STF-02 (Devon K.)', title: 'RUN-SM-01..12 deep sanitize & water bowl sterilization', done: false, ts: null, clearedBy: null },
+  { id: 'TSK-104', type: 'TASK', zone: 'Yard A (Small/Senior)', staff: 'STF-04 (Elena S.)', title: 'Verify 8-pet capacity cap & senior rest rotation', done: true, ts: '08:15 AM', clearedBy: 'STF-04' }
 ];
 
 function setRole(r) {
   role = r;
+  document.getElementById('staffFlagPanel').style.display = r === 'STAFF' ? 'block' : 'none';
   document.getElementById('mgrPanel').style.display = r === 'MANAGER' ? 'block' : 'none';
   document.getElementById('btnStaff').className = r === 'STAFF' ? 'btn btn-blue' : 'btn btn-outline';
   document.getElementById('btnMgr').className = r === 'MANAGER' ? 'btn btn-blue' : 'btn btn-outline';
+  render();
+}
+
+function raiseFloorFlag() {
+  const note = document.getElementById('flagNote').value.trim();
+  if (!note) return;
+  const code = document.getElementById('flagCode').value;
+  const zone = document.getElementById('flagZone').value;
+  const filter = document.getElementById('staffFilter').value;
+  const reporter = filter === 'ALL' ? 'STF-01 (Maya R.)' : filter;
+  const id = 'ALR-' + Math.floor(200 + Math.random() * 700);
+  items.unshift({ id, type: 'ALERT', zone, staff: reporter, title: `[${code}] ${note}`, done: false, ts: null, clearedBy: null });
+  document.getElementById('flagNote').value = '';
+  document.getElementById('sqlAudit').textContent += `\nINSERT INTO staff_shift_regimens (item_id, item_type, facility_zone, assigned_staff_id, item_status) VALUES ('${id}', 'ALERT', '${zone}', '${reporter}', 'ESCALATED');`;
   render();
 }
 
@@ -88,30 +122,28 @@ function assignItem() {
   const zone = document.getElementById('newZone').value;
   const staff = document.getElementById('newStaff').value;
   const id = (type === 'ALERT' ? 'ALR-' : type === 'SANITATION' ? 'REG-' : 'TSK-') + Math.floor(200 + Math.random() * 700);
-  items.unshift({ id, type, zone, staff, title, done: false, ts: null });
+  items.unshift({ id, type, zone, staff, title, done: false, ts: null, clearedBy: null });
   document.getElementById('newTitle').value = '';
-  document.getElementById('sqlAudit').textContent += `\nINSERT INTO staff_shift_regimens (item_id, item_type, facility_zone, assigned_staff, status) VALUES ('${id}', '${type}', '${zone}', '${staff}', 'PENDING');`;
+  document.getElementById('sqlAudit').textContent += `\nINSERT INTO staff_shift_regimens (item_id, item_type, facility_zone, assigned_staff_id, item_status) VALUES ('${id}', '${type}', '${zone}', '${staff}', 'PENDING');`;
   render();
 }
 
 function toggleDone(id) {
   const item = items.find(x => x.id === id);
   if (!item || item.done) return;
+  if (item.type === 'ALERT' && role !== 'MANAGER') return;
   item.done = true;
   item.ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  document.getElementById('sqlAudit').textContent += `\nUPDATE staff_shift_regimens SET status='COMPLETED', verified_at='${new Date().toISOString()}' WHERE item_id='${id}';`;
+  item.clearedBy = role === 'MANAGER' ? 'MGR-STORE-01' : item.staff;
+  document.getElementById('sqlAudit').textContent += `\nUPDATE staff_shift_regimens SET item_status='COMPLETED', verified_at='${new Date().toISOString()}', verified_by='${item.clearedBy}' WHERE item_id='${id}';`;
   render();
 }
 
 function render() {
   const filter = document.getElementById('staffFilter').value;
   const visible = filter === 'ALL' ? items : items.filter(x => x.staff === filter);
-
-  // Render Progress Bars (Overall Facility + Sanitation/Alerts Breakdown)
-  const total = visible.length || 1;
   const doneCount = visible.filter(x => x.done).length;
-  const pct = Math.round((doneCount / total) * 100);
-
+  const pct = Math.round((doneCount / (visible.length || 1)) * 100);
   const sanItems = items.filter(x => x.type === 'SANITATION');
   const sanPct = Math.round((sanItems.filter(x => x.done).length / (sanItems.length || 1)) * 100);
   const openAlerts = items.filter(x => x.type === 'ALERT' && !x.done).length;
@@ -123,12 +155,12 @@ function render() {
         <span>${doneCount}/${visible.length} (${pct}%)</span>
       </div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:${pct}%;"></div></div>
-      <div style="font-size:0.78rem;color:var(--muted);">Real-time execution progress across assigned shift checklist</div>
+      <div style="font-size:0.78rem;color:var(--muted);">Staff check off regimens; alerts require Manager clearance</div>
     </div>
     <div class="card" style="margin:0;">
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;">
         <span>👔 Manager Biosecurity &amp; Alert Pulse</span>
-        <span style="color:${openAlerts > 0 ? '#dc2626' : '#059669'};">${openAlerts} Open Alert(s)</span>
+        <span style="color:${openAlerts > 0 ? '#dc2626' : '#059669'};">${openAlerts} Escalated Alert(s)</span>
       </div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:${sanPct}%;background:#0284c7;"></div></div>
       <div style="font-size:0.78rem;color:var(--muted);">Sanitation Regimen Compliance: <strong>${sanPct}%</strong> (IL § 25.120)</div>
@@ -139,19 +171,26 @@ function render() {
   list.innerHTML = '';
   visible.forEach(x => {
     const tagCls = x.type === 'ALERT' ? 'tag-alr' : x.type === 'SANITATION' ? 'tag-san' : 'tag-tsk';
+    let actionHtml = '';
+    if (x.done) {
+      actionHtml = `<span style="color:#059669;font-weight:800;font-size:0.82rem;">✔ CLEARED (${x.clearedBy})</span>`;
+    } else if (x.type === 'ALERT' && role !== 'MANAGER') {
+      actionHtml = `<button class="btn btn-outline" disabled title="Switch to Manager View to clear escalated flags">🔒 Manager Sign-Off Required</button>`;
+    } else if (x.type === 'ALERT' && role === 'MANAGER') {
+      actionHtml = `<button class="btn" style="background:#dc2626;color:#fff;" onclick="toggleDone('${x.id}')">✓ Clear &amp; Sign Off Alert</button>`;
+    } else {
+      actionHtml = `<button class="btn btn-green" onclick="toggleDone('${x.id}')">✓ Complete &amp; Sign Off</button>`;
+    }
+
     list.innerHTML += `
       <div class="task ${x.done ? 'DONE' : (x.type === 'ALERT' ? 'ALERT' : '')}">
         <div>
           <span class="tag ${tagCls}">${x.type}</span>
           <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">${x.zone} • ${x.staff}</span>
           <div style="font-weight:700;margin-top:0.25rem;">${x.title}</div>
-          ${x.done ? `<div style="font-size:0.78rem;color:#059669;margin-top:0.15rem;">✔ Verified at ${x.ts}</div>` : ''}
+          ${x.done ? `<div style="font-size:0.78rem;color:#059669;margin-top:0.15rem;">✔ Verified at ${x.ts} by ${x.clearedBy}</div>` : ''}
         </div>
-        <div>
-          ${x.done
-            ? '<span style="color:#059669;font-weight:800;font-size:0.83rem;">COMPLETED</span>'
-            : `<button class="btn btn-green" onclick="toggleDone('${x.id}')">✓ Complete &amp; Sign Off</button>`}
-        </div>
+        <div>${actionHtml}</div>
       </div>
     `;
   });
