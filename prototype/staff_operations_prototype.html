@@ -41,6 +41,12 @@
     </div>
   </div>
 
+  <div style="display:flex;gap:0.6rem;margin-bottom:1rem;">
+    <button class="btn btn-dark" id="tabRegimens" onclick="setTab('REGIMENS')">📋 Shift Regimens &amp; Alerts</button>
+    <button class="btn btn-outline" id="tabRoster" onclick="setTab('ROSTER')">🐾 Live Floor Roster (2026-12-13)</button>
+  </div>
+
+  <div id="regimensView">
   <div class="grid-2" id="progressSummary"></div>
 
   <div class="card" id="staffFlagPanel" style="border-left:5px solid #dc2626;">
@@ -79,6 +85,26 @@
       <select id="staffFilter" onchange="render()"><option value="ALL">All Staff Members</option><option value="STF-01 (Maya R.)">STF-01 (Maya R.)</option><option value="STF-02 (Devon K.)">STF-02 (Devon K.)</option><option value="STF-04 (Elena S.)">STF-04 (Elena S.)</option></select>
     </div>
     <div id="taskList"></div>
+  </div>
+
+  </div>
+
+  <div id="rosterView" style="display:none;">
+    <div class="grid-2" id="zoneCapSummary"></div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.8rem;">
+        <strong>🐾 Active Floor Assignment Board — Saturday, Dec 13, 2026 (IL § 25.120 QA Passed)</strong>
+        <select id="zoneFilter" onchange="renderRoster()">
+          <option value="ALL">All Facility Zones (32 Active Pets)</option>
+          <option value="Yard A">Yard A — Small &amp; Senior (&lt;= 25 lbs • 7/8)</option>
+          <option value="Yard B">Yard B — Medium Active (26–60 lbs • 10/12)</option>
+          <option value="Yard C">Yard C — Large Breed (&gt; 60 lbs • 8/10)</option>
+          <option value="Puppy Pen">Puppy &amp; Socialization Pen (5/6)</option>
+          <option value="Med & Grooming">Med, Grooming &amp; Quiet Suites (2/4)</option>
+        </select>
+      </div>
+      <div id="rosterList"></div>
+    </div>
   </div>
 
   <div class="sql" id="sqlAudit">-- Layer 4 Shift Compliance & Sanitation Audit Log</div>
@@ -199,3 +225,62 @@ render();
 </script>
 </body>
 </html>
+<script>
+const rosterData = [
+  { slot: 'A-01', zone: 'Yard A', cap: '7 / 8', pet: 'Mateo (PET-503)', bkg: 'BKG-2026-103', wt: '18.5 lbs • Senior', win: '09:30 AM – 05:30 PM', flag: '09:00 AM Insulin + SENIOR_MOBILITY_RAMP', staff: 'STF-01 (Maya R.)', alert: true },
+  { slot: 'A-02', zone: 'Yard A', cap: '7 / 8', pet: 'Pip (PET-014)', bkg: 'BKG-2026-211', wt: '12.0 lbs • Adult', win: '07:30 AM – 06:00 PM', flag: 'STANDARD_HANDLING • Group consent verified', staff: 'STF-01 (Maya R.)', alert: false },
+  { slot: 'A-03', zone: 'Yard A', cap: '7 / 8', pet: 'Mochi (PET-029)', bkg: 'BKG-2026-214', wt: '14.5 lbs • Senior', win: '08:00 AM – 05:00 PM', flag: 'JOINT_SUPPORT_CHEW at 12:00 PM lunch', staff: 'STF-01 (Maya R.)', alert: false },
+  { slot: 'A-05', zone: 'Yard A', cap: '7 / 8', pet: 'Gigi (PET-067)', bkg: 'BKG-2026-223', wt: '9.5 lbs • Senior', win: '08:30 AM – 04:30 PM', flag: 'FRAGILE_SMALL_COHORT • Quiet rest 01:00 PM', staff: 'STF-01 (Maya R.)', alert: false },
+  { slot: 'B-01', zone: 'Yard B', cap: '10 / 12', pet: 'Barnaby (PET-501)', bkg: 'BKG-2026-101', wt: '44.0 lbs • Adult', win: '09:00 AM – 04:15 PM', flag: 'VAN-02 Transport + 02:30 PM Dremel Nail Grind', staff: 'STF-02 (Devon K.)', alert: false },
+  { slot: 'B-02', zone: 'Yard B', cap: '10 / 12', pet: 'Cooper (PET-008)', bkg: 'BKG-2026-204', wt: '38.0 lbs • Adult', win: '07:30 AM – 05:30 PM', flag: 'HIGH_ENERGY_FETCH • Group consent verified', staff: 'STF-02 (Devon K.)', alert: false },
+  { slot: 'B-07', zone: 'Yard B', cap: '10 / 12', pet: 'Nala (PET-095)', bkg: 'BKG-2026-225', wt: '36.5 lbs • Adult', win: '08:00 AM – 04:30 PM', flag: 'ALLERGY_RESTRICTION (Owner-supplied treats only)', staff: 'STF-02 (Devon K.)', alert: true },
+  { slot: 'C-01', zone: 'Yard C', cap: '8 / 10', pet: 'Duke (PET-003)', bkg: 'BKG-2026-202', wt: '76.0 lbs • Adult', win: '07:30 AM – 06:00 PM', flag: 'STANDARD_HANDLING • BLK-SAT-C1/C2 rotation', staff: 'STF-03 (Carlos M.)', alert: false },
+  { slot: 'C-02', zone: 'Yard C', cap: '8 / 10', pet: 'Stella (PET-022)', bkg: 'BKG-2026-209', wt: '68.5 lbs • Adult', win: '08:00 AM – 05:30 PM', flag: 'SLOW_FEEDER_BOWL protocol at 12:15 PM', staff: 'STF-03 (Carlos M.)', alert: false },
+  { slot: 'P-01', zone: 'Puppy Pen', cap: '5 / 6', pet: 'Waffles (PET-161) + 4 Cohort', bkg: 'BKG-2026-244', wt: '11.5 lbs • Puppy', win: '08:00 AM – 05:30 PM', flag: 'Parvo/Distemper verified • 45m play / 30m rest', staff: 'STF-04 (Elena S.)', alert: false },
+  { slot: 'G-01', zone: 'Med & Grooming', cap: '2 / 4', pet: 'Luna (PET-502)', bkg: 'BKG-2026-102', wt: '28.0 lbs • Adult', win: '09:30 AM – 12:30 PM', flag: 'Grooming Station 1 • Mid-bath PHOTO_UPDATE', staff: 'STF-01 (Maya R.)', alert: false },
+  { slot: 'G-02', zone: 'Med & Grooming', cap: '2 / 4', pet: 'Cleo (PET-504)', bkg: 'BKG-2026-104', wt: '10.5 lbs • Feline', win: '08:50 AM – 04:15 PM', flag: 'Quiet Feline Suite • ANXIETY_COVER_REQUIRED', staff: 'STF-01 (Maya R.)', alert: true }
+];
+
+function setTab(t) {
+  const isReg = t === 'REGIMENS';
+  document.getElementById('regimensView').style.display = isReg ? 'block' : 'none';
+  document.getElementById('rosterView').style.display = isReg ? 'none' : 'block';
+  document.getElementById('tabRegimens').className = isReg ? 'btn btn-dark' : 'btn btn-outline';
+  document.getElementById('tabRoster').className = isReg ? 'btn btn-outline' : 'btn btn-dark';
+  if (!isReg) renderRoster();
+}
+
+function renderRoster() {
+  const zf = document.getElementById('zoneFilter').value;
+  const rows = zf === 'ALL' ? rosterData : rosterData.filter(r => r.zone === zf);
+
+  document.getElementById('zoneCapSummary').innerHTML = `
+    <div class="card" style="margin:0;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>🏟️ Daycare Zone Occupancy (12-13-26)</span><span>30 / 36 (83.3%)</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:83.3%;"></div></div>
+      <div style="font-size:0.78rem;color:var(--muted);">Yard A: 7/8 • Yard B: 10/12 • Yard C: 8/10 • Puppy Pen: 5/6</div>
+    </div>
+    <div class="card" style="margin:0;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>🩺 Med, Grooming &amp; Quiet Suites</span><span>2 / 4 (50.0%)</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:50%;background:#0284c7;"></div></div>
+      <div style="font-size:0.78rem;color:var(--muted);">Luna (Grooming Stn 1) • Cleo (Quiet Suite) • 2 Buffer Held</div>
+    </div>
+  `;
+
+  const box = document.getElementById('rosterList');
+  box.innerHTML = '';
+  rows.forEach(r => {
+    box.innerHTML += `
+      <div class="task ${r.alert ? 'ALERT' : ''}">
+        <div>
+          <span class="tag ${r.alert ? 'tag-alr' : 'tag-san'}">${r.zone} (${r.cap})</span>
+          <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">Slot ${r.slot} • ${r.staff}</span>
+          <div style="font-weight:800;margin-top:0.25rem;">${r.pet} <span style="font-weight:500;color:var(--muted);">(${r.bkg} • ${r.wt})</span></div>
+          <div style="font-size:0.8rem;color:#334155;margin-top:0.15rem;">🕒 ${r.win} • <strong>Protocol:</strong> ${r.flag}</div>
+        </div>
+        <div><span style="color:#059669;font-weight:800;font-size:0.78rem;">✔ IL § 25.120 PASS</span></div>
+      </div>
+    `;
+  });
+}
+</script>
