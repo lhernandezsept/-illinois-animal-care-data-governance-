@@ -143,10 +143,9 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 
 ### Interactive Client & Staff Prototype (Live Web App)
 
-[![Launch Live Interactive Prototype](https://shields.io▶_Launch_Interactive_Prototype-Client_%26_Staff_Views-1f883d?style=for-the-badge)](https://github.io)
-[![View HTML Source](https://shields.io)](https://github.com)
+[![Launch Live Interactive Prototype](https://img.shields.io/badge/Launch_Live_Interactive_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/pet_progress_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comlhernandezsept/Pet-Care-Operations-Governance/blob/main/prototype/pet_progress_prototype.html)
 
-[![Interactive Pet Service Progress Prototype Preview](https://githubusercontent.com)](https://github.io)
+[![Interactive Pet Service Progress Prototype Preview](diagrams/17_interactive_progress_ui.png)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/pet_progress_prototype.html)
 
 *Click the badge or preview image above to launch the live interactive **Client View / Staff View** prototype.*
 
