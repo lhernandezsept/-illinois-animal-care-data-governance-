@@ -97,3 +97,14 @@ Validated across a synthetic relational dataset generated via Python (`Faker`) a
   ![Vaccine Compliance Audit View](diagrams/03_vw_vaccine_compliance_audit.png)
 * **Medication & Special Handling Alerts (`vw_medication_and_handling_alerts`):** Isolates active medication routes and disability/safety protocols.
   ![Medication and Handling Alerts View](diagrams/04_vw_medication_and_handling_alerts.png)
+
+## 6. Statistical Operating Markers & Partner Analytics
+
+Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_kpis.py) (`pandas`, `scipy.stats`, `matplotlib`) to guide daily staffing allocations, reduce preventable attrition, and provide **Store Manager (`store_manager`)** and external veterinary/sponsor partners with zero-PII population insights (`vw_partner_population_insights`).
+
+* **Weekly Operational Load & High-Care Density:** Tracks active stays (`n = 282`) segmented by standard care vs. active medication/disability protocols across Monday–Sunday to align shift ratios and day-of-week play-yard rotations (`facility_play_blocks`).
+  ![Weekly Operational Load](diagrams/09_weekly_operational_load.png)
+* **Operational Attrition Root-Cause Breakdown:** Quantifies the `18` `Cancelled` and `No-Show` stays retained in `core.service_bookings`, distinguishing unavoidable schedule/illness changes from preventable expired-vaccine cancellations.
+  ![Operational Attrition Analysis](diagrams/10_attrition_root_causes.png)
+* **Zero-PII Partner & Sponsor Population Snapshot:** Aggregates active pet profiles (`n = 190`) by weight tier (`<= 25 lbs`, `26–60 lbs`, `> 60 lbs`) to support external nutrition, wellness, and veterinary partnerships alongside our [3,500 Sq. Ft. Facility Layout & Supply Chain Proposal](deliverables/facility_layout_and_capacity_proposal.md).
+  ![Partner Population Tiers](diagrams/11_partner_population_tiers.png)
