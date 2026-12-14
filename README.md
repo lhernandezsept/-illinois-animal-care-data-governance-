@@ -9,6 +9,18 @@
 
 ---
 
+## 🚀 Interactive Operational Prototypes (Quick-Jump Hub)
+
+Explore all three live, browser-based operational workflows hosted on **[GitHub Pages Prototype Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/)**:
+
+| Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
+| :--- | :--- | :--- | :--- |
+| **1. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
+| **2. Daily Transport & Driver Dispatch** | **[Launch Transport Console](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html)** | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | [`data/transport_samples/`](data/transport_samples/) |
+| **3. Staff Regimens, Roster & Alerts** | **[Launch Staff & Manager Console](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html)** | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
+
+---
+
 ## Live Pet Service Progress & Client Request Module (2026)
 
 Upgrades static end-of-day pet care reports into an **interactive, milestone-driven progress bar** embedded in client pet profiles. Staff log standard care tasks once, automatically advancing client visibility while enabling structured mid-service check-ins (photo requests, eligible add-on services, and care notes) governed by stage-based cutoff rules.
