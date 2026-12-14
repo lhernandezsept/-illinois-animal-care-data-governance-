@@ -157,3 +157,24 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 | **Luna** (`BKG-2026-102`) | Grooming | Stage 2 (`40%`) | Fulfilled mid-bath `PHOTO_UPDATE` check-in | **`$95.00`** |
 | **Mateo** (`BKG-2026-103`) | Boarding | Stage 4 (`80%`) | Senior mobility ramp log + `CARE_NOTE_UPDATE` | **`$78.00`** |
 | **Cleo** (`BKG-2026-104`) | Transport | Stage 3 (`60%`) | Enforces `DECLINED_CUTOFF` on ineligible add-ons | **`$40.00`** |
+
+## Daily Pet Transport & Driver Dispatch Module (2026)
+
+End-to-end route optimization and driver dispatch workflow anchored at our **Portage Park, Chicago (`60641`)** hub. Calculates capacity-constrained pickup/dropoff manifests, locks dispatch schedules prior to departure, and equips drivers with a mobile-ready sequential stop tracker that triggers real-time owner status alerts.
+
+### Key Deliverables
+
+- **Relational Schema & Audit View:** [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) — PostgreSQL DDL enforcing crate capacity caps, manifest lock states, and immutable stop check-in timestamps.
+- **Route Optimization Engine:** [`scripts/optimize_daily_routes.py`](scripts/optimize_daily_routes.py) — Python solver grouping Chicago neighborhood pickups and drop-offs within 15-minute SLA windows.
+- **2026 Synthetic Dispatch Datasets:** [`data/transport_samples/`](data/transport_samples/) — Sample route manifests, vehicle crate assignments, and sequential stop logs.
+- **Interactive Driver Console:** [`prototype/driver_route_prototype.html`](prototype/driver_route_prototype.html) — Mobile-ready driver dispatch prototype with pre-departure manifest locks and one-tap stop execution (`ARRIVED`, `PET_BOARDED`, `COMPLETED`).
+
+### Interactive Driver Route & Dispatch Console (Live Web App)
+
+[![Launch Live Transport Prototype](https://shields.io)](https://github.io) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://github.com)
+
+[![Daily Transport & Driver Dispatch UI Preview](diagrams/18_transport_dispatch_ui.png)](https://github.io)
+
+*Click the badge or preview image above to launch the live interactive **Driver Route & Dispatch Console**.*
+
+> **How to Test:** Inspect locked vehicle crate capacity (`Van #02`, `4/6` crates), step through sequential neighborhood stops (`Irving Park` → `Logan Square` → `Avondale` → `Portage Park Hub`), and test pre-departure manifest lock governance.
