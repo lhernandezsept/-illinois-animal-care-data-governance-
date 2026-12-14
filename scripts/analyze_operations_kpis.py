@@ -5,7 +5,7 @@ from scipy import stats
 
 # 1. Load clean relational baseline datasets
 clients = pd.read_csv("data/clean/porfolio_clients.csv")
-pets = pd.read_csv("data/clean/porfolio_pets.csv")
+pets = pd.read_csv("data/clean/portfolio_pets.csv")
 bookings = pd.read_csv("data/clean/porfolio_service_bookings.csv")
 
 # Filter active (non-archived) records

@@ -90,7 +90,7 @@ for i in range(1, 191):
     pets_by_client[owner["client_id"]].append(pet_rec)
 
 df_pets = pd.DataFrame(pets)
-df_pets.to_csv("data/clean/porfolio_pets.csv", index=False)
+df_pets.to_csv("data/clean/portfolio_pets.csv", index=False)
 
 # 3. SERVICE BOOKINGS (300 rows, multi-pet family groups + admin cutoff)
 STATUS_CUTOFF_DT = datetime(2026, 12, 10, 14, 30)
@@ -212,5 +212,5 @@ for idx in sample_idx[12:]:
     df_bookings.loc[idx, "med_administered_time"] = ""
     df_bookings.loc[idx, "cancellation_reason"] = "No-show - unconfirmed arrival past check-in window"
 df_bookings.to_csv("data/clean/porfolio_service_bookings.csv", index=False)
-print(f"Saved data/clean/porfolio_pets.csv ({len(df_pets)} rows)")
+print(f"Saved data/clean/portfolio_pets.csv ({len(df_pets)} rows)")
 print(f"Saved data/clean/porfolio_service_bookings.csv ({len(df_bookings)} rows)")
