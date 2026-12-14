@@ -57,3 +57,58 @@ SELECT
 FROM transport_route_manifests m
 JOIN transport_route_stops s ON m.manifest_id = s.manifest_id
 ORDER BY m.manifest_id, s.stop_sequence;
+
+-- Trigger Function: Enforce sequential stop lock & auto-stamp route start/finish times
+CREATE OR REPLACE FUNCTION fn_enforce_stop_sequence_and_telemetry()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_incomplete_prior INTEGER;
+    v_max_seq INTEGER;
+    v_exec_order INTEGER;
+BEGIN
+    IF OLD.actual_completed_at IS NULL AND NEW.actual_completed_at IS NOT NULL THEN
+        SELECT COUNT(*) INTO v_incomplete_prior
+        FROM transport_route_stops
+        WHERE manifest_id = NEW.manifest_id
+          AND stop_sequence < NEW.stop_sequence
+          AND actual_completed_at IS NULL;
+
+        IF v_incomplete_prior > 0 THEN
+            RAISE EXCEPTION 'Sequence Lock Violation: Cannot complete Stop % on manifest % while % prior stop(s) remain incomplete.',
+                NEW.stop_sequence, NEW.manifest_id, v_incomplete_prior;
+        END IF;
+
+        SELECT COALESCE(MAX(actual_execution_order), 0) + 1 INTO v_exec_order
+        FROM transport_route_stops
+        WHERE manifest_id = NEW.manifest_id;
+        NEW.actual_execution_order := v_exec_order;
+
+        SELECT MAX(stop_sequence) INTO v_max_seq
+        FROM transport_route_stops
+        WHERE manifest_id = NEW.manifest_id;
+
+        IF NEW.stop_sequence = 1 THEN
+            UPDATE transport_route_manifests
+            SET route_started_at = COALESCE(route_started_at, NEW.actual_completed_at),
+                route_status = 'IN_TRANSIT'
+            WHERE manifest_id = NEW.manifest_id;
+        END IF;
+
+        IF NEW.stop_sequence = v_max_seq THEN
+            UPDATE transport_route_manifests
+            SET route_finished_at = NEW.actual_completed_at,
+                route_status = 'COMPLETED'
+            WHERE manifest_id = NEW.manifest_id;
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_enforce_stop_sequence_and_telemetry ON transport_route_stops;
+
+CREATE TRIGGER trg_enforce_stop_sequence_and_telemetry
+BEFORE UPDATE OF actual_completed_at ON transport_route_stops
+FOR EACH ROW
+EXECUTE FUNCTION fn_enforce_stop_sequence_and_telemetry();
