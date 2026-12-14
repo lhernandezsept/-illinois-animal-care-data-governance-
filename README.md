@@ -128,3 +128,15 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
   ![Year 2 Loyalty ROI Model](diagrams/15_year2_loyalty_roi_model.png)
 * **2026 vs. 2027 YoY Revenue Forecast & 50-Pet Capacity Stress Test (`portfolio_service_billings_2027_projected.csv`):** Benchmarks 2026 baseline actuals (`$307,437.99`) against 2027 loyalty-adjusted projections (`$318,619.50`, `+3.6% YoY`) via Difference-in-Differences testing (`+$152.46/household, p = 0.0330`) and daily boarding occupancy stress testing (`21 / 50` peak cap) via [`scripts/forecast_year2_billings.py`](scripts/forecast_year2_billings.py).
   ![2026 vs. 2027 Growth Forecast](diagrams/16_yoy_2026_vs_2027_growth_forecast.png)
+
+---
+
+## Live Pet Service Progress & Client Request Module (2026)
+
+Upgrades static end-of-day pet care reports into an **interactive, milestone-driven progress bar** embedded in client pet profiles. Staff log standard care tasks once, automatically advancing client visibility while enabling structured mid-service check-ins (photo requests, eligible add-on services, and care notes) governed by stage-based cutoff rules.
+
+### Key Deliverables
+- **Relational Schema & Audit View:** [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) — PostgreSQL DDL tables (`ON DELETE RESTRICT` auditability) and `vw_pet_active_progress` view.
+- **2026 Synthetic Sample Datasets:** [`data/progress_samples/`](data/progress_samples/) — 5 relational CSVs covering Daycare, Grooming, Boarding, and Transport workflows.
+- **Interactive UX Prototype:** [`prototype/pet_progress_prototype.html`](prototype/pet_progress_prototype.html) — Standalone browser prototype with a **Client View / Staff View** toggle, stage cutoff enforcement, and real-time billing updates.
+- **Full Data Dictionary:** [`PROGRESS_TRACKER_README.md`](PROGRESS_TRACKER_README.md) — Detailed table specifications and cutoff rules.
