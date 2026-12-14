@@ -3,297 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHISPA360 — Live Pet Service Progress & Request Prototype</title>
+  <title>CHISPA360 — Live Pet Service Progress Prototype</title>
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --primary-light: #eff6ff;
-      --success: #16a34a;
-      --success-light: #dcfce7;
-      --warning: #d97706;
-      --warning-light: #fef3c7;
-      --danger: #dc2626;
-      --danger-light: #fee2e2;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); margin: 0; padding: 24px; }
-    .container { max-width: 980px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
-    h1 { font-size: 1.35rem; margin: 0; }
-    .subtitle { font-size: 0.875rem; color: var(--muted); margin-top: 4px; }
-    .role-toggle { display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 10px; }
-    .role-btn { border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; background: transparent; color: var(--muted); transition: 0.2s; }
-    .role-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-    .pet-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .pet-tab { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 12px 14px; cursor: pointer; text-align: left; transition: 0.15s; }
-    .pet-tab.active { border-color: var(--primary); background: var(--primary-light); }
-    .pet-tab-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
-    .badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; background: #e2e8f0; color: #334155; }
-    .badge.open-req { background: var(--warning-light); color: var(--warning); }
-    .pet-tab-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
-    .profile-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 18px; }
-    .pet-title { font-size: 1.25rem; font-weight: 700; margin: 0; }
-    .pet-meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-    .billing-box { text-align: right; background: #f8fafc; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); }
-    .billing-total { font-size: 1.2rem; font-weight: 800; color: var(--text); }
-    .billing-detail { font-size: 0.78rem; color: var(--muted); }
-    .progress-bar-wrap { margin-bottom: 22px; }
-    .progress-top { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
-    .track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
-    .fill { height: 100%; background: var(--primary); transition: width 0.3s ease; }
-    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    .step { border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; cursor: pointer; background: #f8fafc; transition: 0.15s; }
-    .step.done { background: var(--success-light); border-color: #86efac; color: #14532d; }
-    .step.current { background: var(--primary-light); border-color: var(--primary); color: #1e3a8a; font-weight: 600; }
-    .step.selected { box-shadow: 0 0 0 2px var(--text); }
-    .step-num { font-size: 0.72rem; font-weight: 700; opacity: 0.8; }
-    .step-lbl { font-size: 0.78rem; margin-top: 4px; line-height: 1.25; }
-    .drawer { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 18px; }
-    .drawer-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; display: flex; justify-content: space-between; }
-    .metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { font-size: 0.75rem; background: #ffffff; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
-    .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .action-panel { border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .action-panel h3 { margin: 0 0 8px 0; font-size: 0.95rem; }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    body { background: #f4f6f9; color: #1e293b; margin: 0; padding: 20px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .toggle { background: #e2e8f0; padding: 4px; border-radius: 10px; }
+    .rbtn { border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; background: transparent; color: #64748b; }
+    .rbtn.on { background: #fff; color: #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .tab { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px; cursor: pointer; text-align: left; }
+    .tab.on { border-color: #2563eb; background: #eff6ff; }
+    .av-sm { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .av-lg { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 3px solid #dbeafe; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+    .phead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 16px; }
+    .track { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 8px 0 14px 0; }
+    .fill { height: 100%; background: #2563eb; transition: width 0.3s; }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .step { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; background: #f8fafc; font-size: 0.78rem; }
+    .step.done { background: #dcfce7; border-color: #86efac; color: #14532d; }
+    .step.curr { background: #eff6ff; border-color: #2563eb; color: #1e3a8a; font-weight: 700; }
+    .step.sel { box-shadow: 0 0 0 2px #1e293b; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 16px; font-size: 0.88rem; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .panel { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
     .btn:disabled { background: #cbd5e1; cursor: not-allowed; }
-    .btn-success { background: var(--success); }
-    select, input[type="text"] { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.85rem; }
-    .req-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; background: #fff; font-size: 0.84rem; }
-    .status-pill { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-    .st-FULFILLED { background: var(--success-light); color: var(--success); }
-    .st-OPEN { background: var(--warning-light); color: var(--warning); }
-    .st-DECLINED_CUTOFF { background: var(--danger-light); color: var(--danger); }
-    .staff-banner { background: #1e293b; color: #fff; padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } .billing-box { text-align: left; } }
+    .btn-g { background: #16a34a; }
+    select, input { width: 100%; padding: 7px; border-radius: 7px; border: 1px solid #cbd5e1; margin-bottom: 8px; }
+    .req { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 6px; font-size: 0.84rem; }
+    .pill { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+    .FULFILLED { background: #dcfce7; color: #16a34a; } .OPEN { background: #fef3c7; color: #d97706; } .DECLINED_CUTOFF { background: #fee2e2; color: #dc2626; }
+    .staffbar { background: #1e293b; color: #fff; padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
   </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div>
-      <h1>CHISPA360 — Live Service Progress & Client Requests</h1>
-      <div class="subtitle">2026 Pet Care Operations Interactive Prototype (Client & Staff Views)</div>
-    </div>
-    <div class="role-toggle">
-      <button class="role-btn active" id="btnClient" onclick="setRole('CLIENT')">Client View</button>
-      <button class="role-btn" id="btnStaff" onclick="setRole('STAFF')">Staff View</button>
-    </div>
-  </header>
-  <div class="pet-tabs" id="petTabs"></div>
-  <div id="mainView"></div>
+<div class="wrap">
+  <div class="top">
+    <div><h2 style="margin:0;">CHISPA360 — Live Service Progress & Requests</h2><div style="font-size:0.85rem;color:#64748b;">2026 Pet Care Operations Interactive Prototype</div></div>
+    <div class="toggle"><button class="rbtn on" id="bC" onclick="setRole('CLIENT')">Client View</button><button class="rbtn" id="bS" onclick="setRole('STAFF')">Staff View</button></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
 </div>
 <script>
+const AVATARS = {
+  "PET-501": '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#dbeafe"/><ellipse cx="24" cy="54" rx="11" ry="21" fill="#7c2d12"/><ellipse cx="76" cy="54" rx="11" ry="21" fill="#7c2d12"/><circle cx="50" cy="53" r="27" fill="#d97706"/><circle cx="50" cy="61" r="13" fill="#fef3c7"/><ellipse cx="50" cy="56" rx="5" ry="4" fill="#1e293b"/><circle cx="40" cy="47" r="4" fill="#1e293b"/><circle cx="60" cy="47" r="4" fill="#1e293b"/></svg>',
+  "PET-502": '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#fce7f3"/><circle cx="27" cy="38" rx="14" ry="14" fill="#eab308"/><circle cx="73" cy="38" rx="14" ry="14" fill="#eab308"/><circle cx="50" cy="29" rx="15" ry="15" fill="#fde047"/><circle cx="50" cy="53" r="27" fill="#fef08a"/><ellipse cx="50" cy="58" rx="5" ry="4" fill="#1e293b"/><circle cx="40" cy="47" r="4" fill="#1e293b"/><circle cx="60" cy="47" r="4" fill="#1e293b"/><circle cx="74" cy="24" r="6" fill="#fff"/></svg>',
+  "PET-503": '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#dcfce7"/><polygon points="22,40 16,66 32,60" fill="#92400e"/><polygon points="78,40 84,66 68,60" fill="#92400e"/><circle cx="50" cy="53" r="27" fill="#b45309"/><ellipse cx="50" cy="61" rx="14" ry="11" fill="#f1f5f9"/><ellipse cx="50" cy="56" rx="5.5" ry="4" fill="#1e293b"/><circle cx="40" cy="47" r="4" fill="#1e293b"/><circle cx="60" cy="47" r="4" fill="#1e293b"/></svg>',
+  "PET-504": '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#fef3c7"/><polygon points="24,48 28,18 46,35" fill="#334155"/><polygon points="76,48 72,18 54,35" fill="#334155"/><circle cx="50" cy="53" r="27" fill="#475569"/><polygon points="46,59 54,59 50,64" fill="#f472b6"/><circle cx="40" cy="47" r="4" fill="#1e293b"/><circle cx="60" cy="47" r="4" fill="#1e293b"/><line x1="18" y1="58" x2="35" y2="60" stroke="#e2e8f0" stroke-width="2"/><line x1="65" y1="60" x2="82" y2="58" stroke="#e2e8f0" stroke-width="2"/></svg>',
+};
 const ADDONS = [
   { sku: "ADD-NAIL-GRIND", name: "Dremel Nail Grind", services: ["DAYCARE","BOARDING","GROOMING"], price: 22.00, maxStep: 3 },
   { sku: "ADD-FROZEN-KONG", name: "Frozen Peanut Butter Kong", services: ["DAYCARE","BOARDING"], price: 10.00, maxStep: 3 },
   { sku: "ADD-BLUEBERRY-FACIAL", name: "Soothing Blueberry Facial", services: ["GROOMING","BOARDING"], price: 15.00, maxStep: 2 },
   { sku: "ADD-EXIT-BATH", name: "Refresh Exit Bath", services: ["DAYCARE","BOARDING"], price: 38.00, maxStep: 2 }
 ];
-
 const BOOKINGS = [
-  {
-    bookingId: "BKG-2026-101", petId: "PET-501", petName: "Barnaby", breed: "Beagle Mix",
-    serviceType: "DAYCARE", currentStep: 3, baseFee: 52.00, addonFee: 22.00, billingStatus: "PENDING_CHECKOUT",
+  { id: "BKG-2026-101", petId: "PET-501", name: "Barnaby", breed: "Beagle Mix", svc: "DAYCARE", step: 3, base: 52, addon: 22, bstat: "PENDING_CHECKOUT",
     stages: [
-      { step: 1, label: "Checked In & Settled", pct: 20, allowsAddons: true, status: "COMPLETED", time: "08:05 AM", staff: "STF-04", note: "Checked in smoothly; excited to see playgroup.", metrics: { energy: "High", arrival_mood: "Happy" } },
-      { step: 2, label: "Morning Playgroup", pct: 40, allowsAddons: true, status: "COMPLETED", time: "10:30 AM", staff: "STF-04", note: "Great morning fetch session with Milo.", metrics: { playgroup: "Small-Med A", potty: "Normal" }, photo: "Photo logged: Morning fetch" },
-      { step: 3, label: "Nap & Lunch Check", pct: 60, allowsAddons: true, status: "COMPLETED", time: "12:15 PM", staff: "STF-07", note: "Ate full lunch and completed requested Dremel nail grind during quiet time.", metrics: { meal_pct: "100%", water: "Normal", addon_done: "ADD-NAIL-GRIND" } },
-      { step: 4, label: "Afternoon Play & Enrichment", pct: 80, allowsAddons: false, status: "PENDING", time: "Est. 2:30 PM", staff: "-", note: "Scheduled for afternoon enrichment.", metrics: {} },
-      { step: 5, label: "Ready for Pickup", pct: 100, allowsAddons: false, status: "PENDING", time: "Est. 5:00 PM", staff: "-", note: "Final checkout summary pending.", metrics: {} }
+      { s: 1, lbl: "Checked In & Settled", pct: 20, ok: true, t: "08:05 AM", stf: "STF-04", note: "Checked in smoothly; high energy.", photo: "" },
+      { s: 2, lbl: "Morning Playgroup", pct: 40, ok: true, t: "10:30 AM", stf: "STF-04", note: "Great fetch session in Small-Med A.", photo: "Morning playgroup snapshot logged" },
+      { s: 3, lbl: "Nap & Lunch Check", pct: 60, ok: true, t: "12:15 PM", stf: "STF-07", note: "Ate 100% lunch; completed Dremel nail grind.", photo: "" },
+      { s: 4, lbl: "Afternoon Play", pct: 80, ok: false, t: "Est. 2:30 PM", stf: "-", note: "Scheduled enrichment.", photo: "" },
+      { s: 5, lbl: "Ready for Pickup", pct: 100, ok: false, t: "Est. 5:00 PM", stf: "-", note: "Checkout pending.", photo: "" }
     ],
-    requests: [
-      { id: "REQ-2026-401", type: "ADD_ON_SERVICE", text: "Dremel Nail Grind ($22.00) — Can we add a nail grind before pickup today?", status: "FULFILLED", time: "10:45 AM", price: 22.00 }
-    ]
-  },
-  {
-    bookingId: "BKG-2026-102", petId: "PET-502", petName: "Luna", breed: "Goldendoodle",
-    serviceType: "GROOMING", currentStep: 2, baseFee: 95.00, addonFee: 0.00, billingStatus: "IN_PROGRESS",
+    reqs: [{ type: "ADD_ON_SERVICE", text: "Dremel Nail Grind ($22.00)", status: "FULFILLED", t: "10:45 AM", price: 22 }] },
+  { id: "BKG-2026-102", petId: "PET-502", name: "Luna", breed: "Goldendoodle", svc: "GROOMING", step: 2, base: 95, addon: 0, bstat: "IN_PROGRESS",
     stages: [
-      { step: 1, label: "Checked In & Coat Assessment", pct: 20, allowsAddons: true, status: "COMPLETED", time: "09:00 AM", staff: "STF-11", note: "Coat assessed; ready for oatmeal bath.", metrics: { coat_condition: "Light Tangles", skin_check: "Clear" } },
-      { step: 2, label: "Bath & Conditioning", pct: 40, allowsAddons: true, status: "COMPLETED", time: "09:42 AM", staff: "STF-11", note: "Bath complete! Uploaded bubbly photo update per owner request.", metrics: { shampoo: "Hypoallergenic", behavior: "Calm" }, photo: "Photo logged: Bubbly bath update" },
-      { step: 3, label: "Drying & Brush-Out", pct: 60, allowsAddons: false, status: "PENDING", time: "Est. 10:15 AM", staff: "-", note: "Next up: fluff dry and brush-out.", metrics: {} },
-      { step: 4, label: "Haircut & Nail Trim", pct: 80, allowsAddons: false, status: "PENDING", time: "Est. 11:00 AM", staff: "-", note: "Teddy bear trim scheduled.", metrics: {} },
-      { step: 5, label: "Ready for Pickup", pct: 100, allowsAddons: false, status: "PENDING", time: "Est. 11:45 AM", staff: "-", note: "Pickup alert will trigger upon completion.", metrics: {} }
+      { s: 1, lbl: "Coat Assessment", pct: 20, ok: true, t: "09:00 AM", stf: "STF-11", note: "Light tangles; skin clear.", photo: "" },
+      { s: 2, lbl: "Bath & Conditioning", pct: 40, ok: true, t: "09:42 AM", stf: "STF-11", note: "Oatmeal bath done; sent bubbly photo.", photo: "Bubbly bath photo sent to owner" },
+      { s: 3, lbl: "Drying & Brush-Out", pct: 60, ok: false, t: "Est. 10:15 AM", stf: "-", note: "Fluff dry next.", photo: "" },
+      { s: 4, lbl: "Haircut & Nail Trim", pct: 80, ok: false, t: "Est. 11:00 AM", stf: "-", note: "Teddy bear trim.", photo: "" },
+      { s: 5, lbl: "Ready for Pickup", pct: 100, ok: false, t: "Est. 11:45 AM", stf: "-", note: "Pickup alert pending.", photo: "" }
     ],
-    requests: [
-      { id: "REQ-2026-402", type: "PHOTO_UPDATE", text: "Would love a quick bath photo if she is doing okay!", status: "FULFILLED", time: "09:20 AM", price: 0 }
-    ]
-  },
-  {
-    bookingId: "BKG-2026-103", petId: "PET-503", petName: "Mateo", breed: "Senior Labrador (Mobility Care)",
-    serviceType: "BOARDING", currentStep: 4, baseFee: 78.00, addonFee: 0.00, billingStatus: "OPEN_STAY",
+    reqs: [{ type: "PHOTO_UPDATE", text: "Quick bath photo check-in", status: "FULFILLED", t: "09:20 AM", price: 0 }] },
+  { id: "BKG-2026-103", petId: "PET-503", name: "Mateo", breed: "Senior Labrador", svc: "BOARDING", step: 4, base: 78, addon: 0, bstat: "OPEN_STAY",
     stages: [
-      { step: 1, label: "Suite Check-In & Setup", pct: 20, allowsAddons: true, status: "COMPLETED", time: "09:30 AM", staff: "STF-02", note: "Orthopedic bedding and non-slip mats verified.", metrics: { suite: "Ground-Level #4", mobility: "Ramp Ready" } },
-      { step: 2, label: "Morning Walk & Feeding", pct: 40, allowsAddons: true, status: "COMPLETED", time: "11:00 AM", staff: "STF-02", note: "Slow-paced patio walk; ate full breakfast.", metrics: { meal_pct: "100%", potty: "Normal" } },
-      { step: 3, label: "Afternoon Social & Play", pct: 60, allowsAddons: true, status: "COMPLETED", time: "03:00 PM", staff: "STF-02", note: "15-min gentle yard sniff using orthopedic ramp; drank well.", metrics: { play_type: "1-on-1 Low Impact", mobility_note: "Ramp Used" }, photo: "Photo logged: Yard ramp stroll" },
-      { step: 4, label: "Evening Feeding & Meds", pct: 80, allowsAddons: false, status: "COMPLETED", time: "06:10 PM", staff: "STF-02", note: "Dinner 100% eaten with evening joint supplement per owner note.", metrics: { meal_pct: "100%", meds_given: "Yes", potty: "Normal" } },
-      { step: 5, label: "Morning Prep & Checkout", pct: 100, allowsAddons: false, status: "PENDING", time: "Tomorrow 09:00 AM", staff: "-", note: "Overnight rest check scheduled.", metrics: {} }
+      { s: 1, lbl: "Suite Setup", pct: 20, ok: true, t: "09:30 AM", stf: "STF-02", note: "Ground-level orthopedic suite ready.", photo: "" },
+      { s: 2, lbl: "Morning Walk & Meal", pct: 40, ok: true, t: "11:00 AM", stf: "STF-02", note: "Ate 100% breakfast.", photo: "" },
+      { s: 3, lbl: "Afternoon Yard", pct: 60, ok: true, t: "03:00 PM", stf: "STF-02", note: "Gentle yard stroll using orthopedic ramp.", photo: "Orthopedic ramp yard stroll photo" },
+      { s: 4, lbl: "Evening Meal & Meds", pct: 80, ok: false, t: "06:10 PM", stf: "STF-02", note: "Dinner eaten with joint chew per owner note.", photo: "" },
+      { s: 5, lbl: "Morning Checkout", pct: 100, ok: false, t: "Tomorrow 9 AM", stf: "-", note: "Overnight rest.", photo: "" }
     ],
-    requests: [
-      { id: "REQ-2026-403", type: "CARE_NOTE_UPDATE", text: "Please mix his joint chew into warm dinner tonight.", status: "FULFILLED", time: "04:05 PM", price: 0 }
-    ]
-  },
-  {
-    bookingId: "BKG-2026-104", petId: "PET-504", petName: "Cleo", breed: "Domestic Shorthair",
-    serviceType: "TRANSPORT", currentStep: 3, baseFee: 40.00, addonFee: 0.00, billingStatus: "IN_TRANSIT",
+    reqs: [{ type: "CARE_NOTE_UPDATE", text: "Mix joint chew into warm dinner", status: "FULFILLED", t: "04:05 PM", price: 0 }] },
+  { id: "BKG-2026-104", petId: "PET-504", name: "Cleo", breed: "Domestic Shorthair", svc: "TRANSPORT", step: 3, base: 40, addon: 0, bstat: "IN_TRANSIT",
     stages: [
-      { step: 1, label: "Driver En Route", pct: 20, allowsAddons: false, status: "COMPLETED", time: "10:45 AM", staff: "STF-15", note: "Climate-controlled van dispatched.", metrics: { vehicle: "Van #2", cabin_temp: "69°F" } },
-      { step: 2, label: "Pet Picked Up Safely", pct: 40, allowsAddons: false, status: "COMPLETED", time: "11:10 AM", staff: "STF-15", note: "Picked up on time from home; settled comfortably in carrier.", metrics: { harness_check: "Secured", crate_temp_f: "69°F" } },
-      { step: 3, label: "In Transit (Live ETA)", pct: 60, allowsAddons: false, status: "IN_PROGRESS", time: "11:25 AM", staff: "STF-15", note: "En route to vet clinic on I-90; smooth ride.", metrics: { eta_minutes: "18 mins", traffic: "Light" } },
-      { step: 4, label: "Arrived at Destination", pct: 80, allowsAddons: false, status: "PENDING", time: "Est. 11:43 AM", staff: "-", note: "Arrival scan at clinic.", metrics: {} },
-      { step: 5, label: "Drop-Off Confirmed", pct: 100, allowsAddons: false, status: "PENDING", time: "Est. 11:50 AM", staff: "-", note: "Handoff signature pending.", metrics: {} }
+      { s: 1, lbl: "Driver En Route", pct: 20, ok: false, t: "10:45 AM", stf: "STF-15", note: "Van #2 dispatched (69°F).", photo: "" },
+      { s: 2, lbl: "Pet Picked Up", pct: 40, ok: false, t: "11:10 AM", stf: "STF-15", note: "Carrier secured safely.", photo: "" },
+      { s: 3, lbl: "In Transit (ETA 18m)", pct: 60, ok: false, t: "11:25 AM", stf: "STF-15", note: "En route on I-90; smooth ride.", photo: "" },
+      { s: 4, lbl: "Arrived at Clinic", pct: 80, ok: false, t: "Est. 11:43 AM", stf: "-", note: "Arrival scan pending.", photo: "" },
+      { s: 5, lbl: "Drop-Off Confirmed", pct: 100, ok: false, t: "Est. 11:50 AM", stf: "-", note: "Handoff pending.", photo: "" }
     ],
-    requests: [
-      { id: "REQ-2026-404", type: "ADD_ON_SERVICE", text: "Refresh Exit Bath ($38.00) — Can he get a quick bath upon arrival?", status: "DECLINED_CUTOFF", time: "11:30 AM", price: 0 }
-    ]
-  }
+    reqs: [{ type: "ADD_ON_SERVICE", text: "Refresh Exit Bath ($38.00)", status: "DECLINED_CUTOFF", t: "11:30 AM", price: 0 }] }
 ];
-
-let role = "CLIENT";
-let selectedIdx = 0;
-let selectedStep = BOOKINGS[0].currentStep;
-
-function setRole(newRole) {
-  role = newRole;
-  document.getElementById("btnClient").classList.toggle("active", role === "CLIENT");
-  document.getElementById("btnStaff").classList.toggle("active", role === "STAFF");
-  render();
-}
-
-function selectPet(idx) {
-  selectedIdx = idx;
-  selectedStep = BOOKINGS[idx].currentStep;
-  render();
-}
-
-function selectStage(stepNum) {
-  selectedStep = stepNum;
-  render();
-}
-function submitRequest(type) {
-  const b = BOOKINGS[selectedIdx];
-  const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  if (type === "PHOTO_UPDATE") {
-    b.requests.unshift({ id: "REQ-2026-" + Math.floor(500 + Math.random() * 400), type: "PHOTO_UPDATE", text: "Client requested a live photo check-in.", status: "OPEN", time: timeStr, price: 0 });
-  } else if (type === "ADD_ON_SERVICE") {
-    const sku = document.getElementById("addonSelect").value;
-    const addon = ADDONS.find(a => a.sku === sku);
-    if (!addon) return;
-    const blocked = b.currentStep > addon.maxStep || !b.stages[b.currentStep - 1].allowsAddons;
-    b.requests.unshift({ id: "REQ-2026-" + Math.floor(500 + Math.random() * 400), type: "ADD_ON_SERVICE", text: addon.name + " ($" + addon.price.toFixed(2) + ")", status: blocked ? "DECLINED_CUTOFF" : "OPEN", time: timeStr, price: blocked ? 0 : addon.price });
-  } else if (type === "CARE_NOTE_UPDATE") {
-    const input = document.getElementById("careNoteInput");
-    if (!input.value.trim()) return;
-    b.requests.unshift({ id: "REQ-2026-" + Math.floor(500 + Math.random() * 400), type: "CARE_NOTE_UPDATE", text: input.value.trim(), status: "OPEN", time: timeStr, price: 0 });
-    input.value = "";
+let role = "CLIENT", idx = 0, selStep = 3;
+function setRole(r) { role = r; document.getElementById("bC").classList.toggle("on", r==="CLIENT"); document.getElementById("bS").classList.toggle("on", r==="STAFF"); render(); }
+function pickPet(i) { idx = i; selStep = BOOKINGS[i].step; render(); }
+function pickStep(s) { selStep = s; render(); }
+function addReq(type) {
+  const b = BOOKINGS[idx], t = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  if (type === "PHOTO_UPDATE") b.reqs.unshift({ type, text: "Client requested live photo check-in", status: "OPEN", t, price: 0 });
+  if (type === "ADD_ON_SERVICE") {
+    const a = ADDONS.find(x => x.sku === document.getElementById("selAddon").value);
+    if (!a) return;
+    const blocked = b.step > a.maxStep || !b.stages[b.step - 1].ok;
+    b.reqs.unshift({ type, text: `${a.name} ($${a.price.toFixed(2)})`, status: blocked ? "DECLINED_CUTOFF" : "OPEN", t, price: blocked ? 0 : a.price });
+  }
+  if (type === "CARE_NOTE_UPDATE") {
+    const v = document.getElementById("noteIn").value.trim();
+    if (!v) return;
+    b.reqs.unshift({ type, text: v, status: "OPEN", t, price: 0 });
   }
   render();
 }
-
-function fulfillRequest(reqIdx) {
-  const b = BOOKINGS[selectedIdx];
-  const req = b.requests[reqIdx];
-  req.status = "FULFILLED";
-  if (req.type === "ADD_ON_SERVICE" && req.price > 0) b.addonFee += req.price;
-  const activeStage = b.stages[b.currentStep - 1];
-  activeStage.note += " [Fulfilled: " + req.text + "]";
-  if (req.type === "PHOTO_UPDATE") activeStage.photo = "Photo logged: Live client check-in photo";
+function fulfill(ri) {
+  const b = BOOKINGS[idx], r = b.reqs[ri];
+  r.status = "FULFILLED";
+  if (r.type === "ADD_ON_SERVICE") b.addon += r.price;
+  if (r.type === "PHOTO_UPDATE") b.stages[b.step - 1].photo = "Live check-in photo logged at " + r.t;
+  b.stages[b.step - 1].note += " [Fulfilled: " + r.text + "]";
   render();
 }
-
-function advanceStage() {
-  const b = BOOKINGS[selectedIdx];
-  if (b.currentStep < 5) {
-    b.stages[b.currentStep - 1].status = "COMPLETED";
-    b.currentStep += 1;
-    b.stages[b.currentStep - 1].status = b.currentStep === 5 ? "COMPLETED" : "IN_PROGRESS";
-    b.stages[b.currentStep - 1].time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    b.stages[b.currentStep - 1].staff = "STF-04";
-    const staffNote = document.getElementById("staffQuickNote")?.value.trim();
-    if (staffNote) b.stages[b.currentStep - 1].note = staffNote;
-    if (b.currentStep === 5) b.billingStatus = "READY_FOR_PAYMENT";
-    selectedStep = b.currentStep;
-    render();
-  }
+function nextStep() {
+  const b = BOOKINGS[idx];
+  if (b.step < 5) { b.step++; selStep = b.step; b.stages[b.step - 1].t = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); b.stages[b.step - 1].stf = "STF-04"; if (b.step === 5) b.bstat = "READY_FOR_PAYMENT"; render(); }
 }
-
 function render() {
-  const tabsEl = document.getElementById("petTabs");
-  tabsEl.innerHTML = BOOKINGS.map((b, i) => {
-    const openCount = b.requests.filter(r => r.status === "OPEN").length;
-    const pct = b.stages[b.currentStep - 1].pct;
-    return '<button class="pet-tab ' + (i === selectedIdx ? 'active' : '') + '" onclick="selectPet(' + i + ')">' +
-      '<div class="pet-tab-top"><span>' + b.petName + ' (' + b.serviceType + ')</span>' +
-      (openCount > 0 ? '<span class="badge open-req">' + openCount + ' Open</span>' : '<span class="badge">' + pct + '%</span>') +
-      '</div><div class="pet-tab-sub">' + b.bookingId + ' • ' + b.breed + '</div></button>';
+  document.getElementById("tabs").innerHTML = BOOKINGS.map((b, i) => {
+    const open = b.reqs.filter(r => r.status === "OPEN").length, pct = b.stages[b.step - 1].pct;
+    return `<button class="tab ${i===idx?'on':''}" onclick="pickPet(${i})"><div class="av-sm">${AVATARS[b.petId]}</div><div><strong>${b.name}</strong> <span style="font-size:0.75rem;color:#2563eb;font-weight:700;">(${open ? open+' Open' : pct+'%'})</span><div style="font-size:0.76rem;color:#64748b;">${b.svc} • ${b.breed}</div></div></button>`;
   }).join("");
-
-  const b = BOOKINGS[selectedIdx];
-  const currentStageObj = b.stages[b.currentStep - 1];
-  const inspectedStage = b.stages[selectedStep - 1];
-  const totalBilled = (b.baseFee + b.addonFee).toFixed(2);
-  const eligibleAddons = ADDONS.filter(a => a.services.includes(b.serviceType));
-
-  let staffHtml = "";
-  if (role === "STAFF") {
-    staffHtml = '<div class="staff-banner"><div><strong>Staff Operations Controls (' + b.bookingId + ')</strong>' +
-      '<div style="font-size:0.8rem;opacity:0.85;">One-tap stage advancement updates the client progress bar immediately.</div></div>' +
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
-      '<input type="text" id="staffQuickNote" placeholder="Optional care note for next stage..." style="margin:0;width:220px;" />' +
-      '<button class="btn btn-success" onclick="advanceStage()" ' + (b.currentStep >= 5 ? 'disabled' : '') + '>' +
-      (b.currentStep >= 5 ? 'Service Completed (100%)' : 'Advance to Stage ' + (b.currentStep + 1) + ' →') + '</button></div></div>';
-  }
-
-  const metricsHtml = Object.entries(inspectedStage.metrics).map(([k, v]) =>
-    '<span class="chip"><strong>' + k.replace(/_/g, ' ') + ':</strong> ' + v + '</span>'
-  ).join("");
-
-  const requestsHtml = b.requests.map((r, rIdx) =>
-    '<div class="req-item"><div><div><strong>' + r.type.replace(/_/g, ' ') + '</strong> <span style="color:var(--muted);font-size:0.75rem;">• ' + r.time + '</span></div>' +
-    '<div style="margin-top:2px;">' + r.text + '</div></div><div style="display:flex;align-items:center;gap:8px;">' +
-    '<span class="status-pill st-' + r.status + '">' + r.status + '</span>' +
-    (role === "STAFF" && r.status === "OPEN" ? '<button class="btn btn-success" onclick="fulfillRequest(' + rIdx + ')">Fulfill</button>' : '') +
-    '</div></div>'
-  ).join("");
-
-  const stepsHtml = b.stages.map(s => {
-    let cls = "step";
-    if (s.step < b.currentStep || (s.step === 5 && b.currentStep === 5)) cls += " done";
-    else if (s.step === b.currentStep) cls += " current";
-    if (s.step === selectedStep) cls += " selected";
-    return '<div class="' + cls + '" onclick="selectStage(' + s.step + ')"><div class="step-num">STAGE ' + s.step + ' (' + s.pct + '%)</div><div class="step-lbl">' + s.label + '</div></div>';
-  }).join("");
-
-  const clientControls = role === "CLIENT" ? '<div class="actions-grid" style="margin-bottom:18px;">' +
-    '<div class="action-panel"><h3>1. Photo Check-In</h3><p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px 0;">Send a non-disruptive photo request to ' + b.petName + '\'s caretaker.</p>' +
-    '<button class="btn" onclick="submitRequest(\'PHOTO_UPDATE\')" ' + (b.currentStep >= 5 ? 'disabled' : '') + '>Request Photo Update</button></div>' +
-    '<div class="action-panel"><h3>2. Add-On Service</h3><select id="addonSelect" ' + (eligibleAddons.length === 0 ? 'disabled' : '') + '>' +
-    (eligibleAddons.length === 0 ? '<option>No add-ons available for Transport</option>' : eligibleAddons.map(a => '<option value="' + a.sku + '">' + a.name + ' (+$' + a.price.toFixed(2) + ') [Cutoff: Stage ' + a.maxStep + ']</option>').join("")) +
-    '</select><button class="btn" onclick="submitRequest(\'ADD_ON_SERVICE\')" ' + (eligibleAddons.length === 0 ? 'disabled' : '') + '>Request Add-On</button></div>' +
-    '<div class="action-panel"><h3>3. Update Care Note</h3><input type="text" id="careNoteInput" placeholder="e.g., Skip afternoon treat or pickup update..." />' +
-    '<button class="btn" onclick="submitRequest(\'CARE_NOTE_UPDATE\')">Send Note to Staff</button></div></div>' : '';
-
-  document.getElementById("mainView").innerHTML = staffHtml +
-    '<div class="card"><div class="profile-header"><div><h2 class="pet-title">' + b.petName + ' — ' + b.serviceType + ' Live Tracker</h2>' +
-    '<div class="pet-meta">Booking ID: <strong>' + b.bookingId + '</strong> • Pet ID: <strong>' + b.petId + '</strong> • ' + b.breed + '</div></div>' +
-    '<div class="billing-box"><div class="billing-total">$' + totalBilled + '</div>' +
-    '<div class="billing-detail">Base: $' + b.baseFee.toFixed(2) + ' + Add-Ons: $' + b.addonFee.toFixed(2) + ' (' + b.billingStatus + ')</div></div></div>' +
-    '<div class="progress-bar-wrap"><div class="progress-top"><span>Current Milestone: Stage ' + b.currentStep + ' of 5 — ' + currentStageObj.label + '</span><span>' + currentStageObj.pct + '% Complete</span></div>' +
-    '<div class="track"><div class="fill" style="width:' + currentStageObj.pct + '%"></div></div><div class="steps">' + stepsHtml + '</div></div>' +
-    '<div class="drawer"><div class="drawer-title"><span>Stage ' + inspectedStage.step + ' Care Log: ' + inspectedStage.label + '</span><span style="color:var(--muted);font-weight:500;">' + inspectedStage.time + ' • Staff: ' + inspectedStage.staff + '</span></div>' +
-    '<div style="font-size:0.88rem;">' + inspectedStage.note + '</div>' +
-    (inspectedStage.photo ? '<div style="margin-top:8px;font-size:0.8rem;color:var(--primary);font-weight:600;">📷 ' + inspectedStage.photo + '</div>' : '') +
-    '<div class="metrics">' + metricsHtml + '</div></div>' + clientControls +
-    '<div class="action-panel"><h3>Live Client Requests & Audit Log (' + b.requests.length + ')</h3>' + (requestsHtml || '<div style="font-size:0.85rem;color:var(--muted);">No requests logged yet.</div>') + '</div></div>';
+  const b = BOOKINGS[idx], cur = b.stages[b.step - 1], ins = b.stages[selStep - 1], tot = (b.base + b.addon).toFixed(2);
+  const elig = ADDONS.filter(a => a.services.includes(b.svc));
+  const staffBar = role === "STAFF" ? `<div class="staffbar"><div><strong>Staff Controls (${b.id})</strong><div style="font-size:0.8rem;opacity:0.85;">Advance stage or fulfill open client requests below.</div></div><button class="btn btn-g" onclick="nextStep()" ${b.step>=5?'disabled':''}>${b.step>=5?'Completed (100%)':'Advance to Stage '+(b.step+1)+' →'}</button></div>` : "";
+  const stepsHtml = b.stages.map(s => `<div class="step ${s.s<b.step||(s.s===5&&b.step===5)?'done':s.s===b.step?'curr':''} ${s.s===selStep?'sel':''}" onclick="pickStep(${s.s})"><div style="font-weight:700;font-size:0.7rem;">STAGE ${s.s} (${s.pct}%)</div><div style="margin-top:4px;">${s.lbl}</div></div>`).join("");
+  const photoHtml = ins.photo ? `<div style="display:flex;align-items:center;gap:10px;margin-top:8px;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #bfdbfe;"><div style="width:36px;height:36px;border-radius:6px;overflow:hidden;">${AVATARS[b.petId]}</div><strong style="font-size:0.8rem;color:#2563eb;">📷 ${ins.photo}</strong></div>` : "";
+  const clientBar = role === "CLIENT" ? `<div class="grid3"><div class="panel"><strong>1. Photo Check-In</strong><p style="font-size:0.78rem;color:#64748b;">Ping caretaker for a photo.</p><button class="btn" onclick="addReq('PHOTO_UPDATE')" ${b.step>=5?'disabled':''}>Request Photo</button></div><div class="panel"><strong>2. Add-On Service</strong><select id="selAddon" ${!elig.length?'disabled':''}>${!elig.length?'<option>None for Transport</option>':elig.map(a=>`<option value="${a.sku}">${a.name} (+$${a.price}) [Cutoff: Stg ${a.maxStep}]</option>`).join("")}</select><button class="btn" onclick="addReq('ADD_ON_SERVICE')" ${!elig.length?'disabled':''}>Request Add-On</button></div><div class="panel"><strong>3. Care Note</strong><input id="noteIn" placeholder="e.g., Skip treat..." /><button class="btn" style="background:#475569;" onclick="addReq('CARE_NOTE_UPDATE')">Send Note</button></div></div>` : "";
+  const reqsHtml = b.reqs.map((r, ri) => `<div class="req"><div><strong>${r.type}</strong> <span style="color:#64748b;font-size:0.75rem;">• ${r.t}</span><div>${r.text}</div></div><div style="display:flex;align-items:center;gap:6px;"><span class="pill ${r.status}">${r.status}</span>${role==='STAFF'&&r.status==='OPEN'?`<button class="btn btn-g" onclick="fulfill(${ri})">Fulfill</button>`:''}</div></div>`).join("");
+  document.getElementById("view").innerHTML = `${staffBar}<div class="card"><div class="phead"><div style="display:flex;align-items:center;gap:14px;"><div class="av-lg">${AVATARS[b.petId]}</div><div><h3 style="margin:0;">${b.name} — ${b.svc} Live Tracker</h3><div style="font-size:0.84rem;color:#64748b;">${b.id} • ${b.petId} • ${b.breed}</div></div></div><div style="text-align:right;background:#f8fafc;padding:8px 12px;border-radius:10px;border:1px solid #e2e8f0;"><strong style="font-size:1.2rem;">$${tot}</strong><div style="font-size:0.76rem;color:#64748b;">Base $${b.base} + Add-Ons $${b.addon} (${b.bstat})</div></div></div><div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:600;"><span>Stage ${b.step} of 5: ${cur.lbl}</span><span>${cur.pct}%</span></div><div class="track"><div class="fill" style="width:${cur.pct}%"></div></div><div class="steps">${stepsHtml}</div><div class="box"><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;"><span>Stage ${ins.s} Log: ${ins.lbl}</span><span style="color:#64748b;font-weight:400;">${ins.t} • ${ins.stf}</span></div><div>${ins.note}</div>${photoHtml}</div>${clientBar}<div class="panel"><strong>Live Client Requests (${b.reqs.length})</strong><div style="margin-top:8px;">${reqsHtml}</div></div></div>`;
 }
-
 render();
 </script>
 </body>
