@@ -1,4 +1,4 @@
-# Animal Care Services Data Dictionary & Governance Architecture
+# Pet Care Operations & Governance
 
 * **Project Domain:** Illinois Animal Care Services (Boarding, Daycare & Grooming Operations)
 * **Regulatory Scope:** Illinois Animal Welfare Act (`225 ILCS 605` / `8 Ill. Adm. Code § 25.120`), Illinois Animal Control Act, Illinois Veterinary Confidentiality Principles (`225 ILCS 115/25.17(e)`), and CAN-SPAM Act.
