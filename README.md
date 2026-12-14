@@ -13,6 +13,8 @@
 | **`clients/`** (`core.clients`) | [01_field_specifications.md](clients/01_field_specifications.md) | [02_governance_visibility_matrix.md](clients/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](clients/03_illinois_qa_rules.md) |
 | **`pets/`** (`core.pets`) | [01_field_specifications.md](pets/01_field_specifications.md) | [02_governance_visibility_matrix.md](pets/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](pets/03_illinois_qa_rules.md) |
 | **`service_bookings/`** (`core.service_bookings`) | [01_field_specifications.md](service_bookings/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_bookings/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_bookings/03_illinois_qa_rules.md) |
+| **`facility_play_blocks`** (SQL) | [05_facility_play_blocks.sql](sql/05_facility_play_blocks.sql) | Layer 1 (`block_slot_id`) & Layer 4 Shift Handoff | Day-of-week play-yard rotation & `max_pet_capacity` caps |
+| **`deliverables/`** (Operations) | [facility_layout_and_capacity_proposal.md](deliverables/facility_layout_and_capacity_proposal.md) | `store_manager` Oversight & Biosecurity Zoning | `3,500 sq. ft.` spatial plan, materials & supply buffer |
 
 ---
 
