@@ -117,3 +117,13 @@ At 100% holiday occupancy across all **50 enclosures** (excluding optional dayca
 | **Large Kennel Run (`RUN-LG-01`)** | 9 | $85 / night | $765 | $7,650 |
 | **X-Large Senior/Giant Suite (`SUITE-XL-01`)** | 4 | $105 / night | $420 | $4,200 |
 | **Total Boarding Capacity** | **50** | **$70.80 avg / night** | **$3,540 / night** | **$35,400** |
+
+---
+
+### Finicky & Long-Stay Feeding Protocol (`CHK_PET_WEIGHT_LOSS_ALERT`)
+
+Across our active population (`n = 190`), **`21` pets (`11.1%`)** exhibit baseline-to-latest weight dips of `>= 3.0%` (`weight_delta_pct <= -3.0%`), including **`3` high-priority animals (`1.6%`)** exceeding `5.0%` loss. To prevent stress-induced weight loss during extended stays (`7+ days`) and maintain welfare compliance under `8 Ill. Adm. Code § 25.120`:
+
+* **Scheduled Scale Audits (`Day 1`, `Day 4`, `Day 7+`, `Checkout`):** Log platform scale weights during morning transfers before feeding to flag `>= 3.0%` loss (`Yellow Alert`) and `>= 5.0%` loss (`Red Alert` requiring immediate `store_manager` and owner/vet escalation).
+* **Quiet-Zone Dining & Visual Barriers:** Relocate finicky or anxious eaters to acoustically buffered runs in `Yard A` / `SUITE-XL-01` with door privacy screens to reduce mealtime cortisol.
+* **Pre-Approved Toppers & Micro-Meals:** Capture signed intake consent for low-sodium bone broth, plain pumpkin puree, or warm wet-food toppers, and split rations into 3–4 micro-meals served via snuffle/lick mats with shift-by-shift intake logging (`0%–100%`).
