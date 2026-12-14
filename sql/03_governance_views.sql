@@ -119,3 +119,54 @@ WHERE c.archived_at IS NULL
       OR p.distemper_verified IS NOT TRUE
   );
 
+
+-- ============================================================================
+-- View 4: vw_partner_population_insights
+-- Owner/Overseer: store_manager role (Daily Operational & Sponsor Reporting)
+-- Purpose: Zero-PII daily population rollup for Store Manager oversight,
+--          staffing forecasts, and external veterinary/sponsor partnerships.
+-- ============================================================================
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'store_manager') THEN
+        CREATE ROLE store_manager NOLOGIN;
+    END IF;
+END $$;
+
+DROP VIEW IF EXISTS vw_partner_population_insights;
+
+CREATE VIEW vw_partner_population_insights AS
+SELECT 
+    CURRENT_DATE AS snapshot_date,
+    p.species,
+    CASE 
+        WHEN p.weight_lbs <= 25 THEN 'Small (<= 25 lbs)'
+        WHEN p.weight_lbs <= 60 THEN 'Medium (26-60 lbs)'
+        ELSE 'Large (> 60 lbs)'
+    END AS weight_tier,
+    COUNT(DISTINCT p.pet_id) AS active_pet_count,
+    COUNT(sb.booking_id) AS active_or_completed_bookings,
+    COUNT(DISTINCT CASE 
+        WHEN DATE(sb.scheduled_checkin::TIMESTAMP) = CURRENT_DATE 
+        THEN sb.booking_id 
+    END) AS todays_scheduled_checkins,
+    ROUND(
+        100.0 * COUNT(DISTINCT CASE 
+            WHEN NULLIF(TRIM(p.rabies_exp_date), '')::DATE >= CURRENT_DATE 
+                 AND p.distemper_verified IS TRUE 
+            THEN p.pet_id 
+        END) / NULLIF(COUNT(DISTINCT p.pet_id), 0), 1
+    ) AS vaccine_compliance_pct,
+    COUNT(DISTINCT CASE 
+        WHEN NULLIF(TRIM(sb.med_administered_name), '') IS NOT NULL 
+        THEN p.pet_id 
+    END) AS pets_with_active_meds
+FROM pets p
+LEFT JOIN service_bookings sb 
+    ON p.pet_id = sb.pet_id 
+    AND sb.booking_status NOT IN ('Cancelled', 'No-Show')
+WHERE p.archived_at IS NULL
+GROUP BY p.species, weight_tier
+ORDER BY active_pet_count DESC;
+
+GRANT SELECT ON vw_partner_population_insights TO store_manager;
