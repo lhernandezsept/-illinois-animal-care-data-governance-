@@ -114,3 +114,5 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
   ![Operational Attrition Analysis](diagrams/10_attrition_root_causes.png)
 * **Zero-PII Partner & Sponsor Population Snapshot:** Aggregates active pet profiles (`n = 190`) by **weight tier** (`<= 25 lbs`, `26–60 lbs`, `> 60 lbs`) and **life stage** (`Puppy < 1 yr`, `Adult 1–7 yrs`, `Senior > 7 yrs`) to support external nutrition, wellness, and veterinary partnerships alongside our [3,500 Sq. Ft. Facility Layout & Supply Chain Proposal](deliverables/facility_layout_and_capacity_proposal.md).
   ![Partner Population Tiers](diagrams/11_partner_population_tiers.png)
+* **3,500 Sq. Ft. Facility Floor Plan & Holiday Max-Capacity Blueprint:** Translates the 3×3 cohort snapshot and statistical care-density markers into biosecurity-zoned play yards (`Yard A`–`C`, Puppy Pen) and a 50-unit holiday boarding layout (`577.5` net enclosure sq. ft. + `322.5` sq. ft. sanitation aisles) generated via [`scripts/build_floorplan_blueprint.py`](scripts/build_floorplan_blueprint.py).
+  ![3,500 Sq. Ft. Facility Floor Plan Blueprint](diagrams/12_facility_floorplan_blueprint.png)
