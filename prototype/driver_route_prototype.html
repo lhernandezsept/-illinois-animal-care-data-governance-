@@ -3,79 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHISPA360 — Locked Driver Route Sequencer (Chicago)</title>
+  <title>CHISPA360 — Driver Dispatch Console</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f4f6f9; color: #1e293b; margin: 0; padding: 20px; }
+    :root { --bg: #f8fafc; --card: #fff; --ink: #0f172a; --muted: #475569; --border: #cbd5e1; --blue: #0284c7; --green: #059669; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); margin: 0; padding: 1.5rem; }
     .wrap { max-width: 960px; margin: 0 auto; }
-    .header { background: #1e293b; color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .pill { background: #16a34a; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
-    .stop { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-    .stop.active { border: 2px solid #2563eb; background: #eff6ff; }
-    .stop.done { background: #dcfce7; border-color: #86efac; opacity: 0.85; }
-    .stop.locked { background: #f8fafc; opacity: 0.6; }
-    .btn { background: #2563eb; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.84rem; margin-top: 8px; }
-    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #e2e8f0; margin-right: 4px; }
-    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .topbar { background: #0f172a; color: #f8fafc; padding: 1.25rem; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .hub-pill { background: #1e293b; color: #38bdf8; font-weight: 700; font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: 999px; }
+    .telemetry { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+    .metric, .controls { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }
+    .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+    .lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .val { font-size: 1.1rem; font-weight: 800; margin-top: 0.2rem; }
+    .btn { border: none; border-radius: 8px; padding: 0.55rem 0.9rem; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-outline { background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); }
+    .stop-card { background: var(--card); border: 1px solid var(--border); border-left: 5px solid #94a3b8; border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; }
+    .stop-card.COMPLETED { border-left-color: var(--green); background: #f0fdf4; }
+    .stop-card.ACTIVE_NEXT { border-left-color: var(--blue); }
+    .stop-card.LOCKED_UPCOMING { opacity: 0.75; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.5rem; border-radius: 6px; margin-bottom: 0.3rem; }
+    .badge.COMPLETED { background: #dcfce7; color: #166534; }
+    .badge.ACTIVE_NEXT { background: #dbeafe; color: #1e40af; }
+    .badge.LOCKED_UPCOMING { background: #e2e8f0; color: #334155; }
+    .sub { font-size: 0.83rem; color: var(--muted); margin-top: 0.2rem; }
+    .audit-box { background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 0.78rem; padding: 0.9rem; border-radius: 10px; margin-top: 1rem; white-space: pre-wrap; }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="header">
-    <div>
-      <h2 style="margin:0;">CHISPA360 — Locked Driver Route Manifest (AM Wave)</h2>
-      <div style="font-size:0.84rem;color:#cbd5e1;margin-top:4px;">Manifest: MAN-2026-1214-AM • Driver: STF-15 (Van #2 • 69°F) • Depot: Portage Park (60641)</div>
-    </div>
-    <span class="pill">🔒 ROUTE LOCKED BY SOLVER</span>
+  <div class="topbar">
+    <div><h1 style="font-size:1.2rem;margin:0;">🚐 CHISPA360 — Driver Route &amp; Dispatch Console</h1><div style="font-size:0.82rem;color:#94a3b8;">Manifest: <strong>MAN-2026-1213-AM</strong> • Van #02 (4/6 Crates) • Est: <strong>65.0 min</strong></div></div>
+    <div><span class="hub-pill">HUB: PORTAGE PARK (60641)</span> <a href="../index.html" style="color:#e2e8f0;font-size:0.8rem;margin-left:0.6rem;">← Hub</a></div>
   </div>
-  <div class="grid">
-    <div class="card">
-      <h3 style="margin-top:0;">Sequential Stop Queue (No Manual Reordering)</h3>
-      <div id="stopList"></div>
-    </div>
-    <div class="card">
-      <h3 style="margin-top:0;">Chicago North/Northwest Optimal Loop</h3>
-      <svg id="routeMap" viewBox="0 0 420 340" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"></svg>
-      <div style="font-size:0.8rem;color:#64748b;margin-top:10px;">
-        <strong>Governance Rule:</strong> Driver only sees exact address and buzzer notes for the <em>current active stop</em>. Completing a stop automatically pushes Stage 2/4 updates to the client's pet profile.
-      </div>
-    </div>
+  <div class="telemetry">
+    <div class="metric"><div class="lbl">Route Start Time</div><div class="val" id="startTime">Not Started</div></div>
+    <div class="metric"><div class="lbl">Route Finish Time</div><div class="val" id="finishTime">In Progress</div></div>
+    <div class="metric"><div class="lbl">Actual Duration</div><div class="val" id="durationVal">0.0 min</div></div>
+    <div class="metric"><div class="lbl">Observed Sequence</div><div class="val" id="seqMode" style="color:#059669;">IN_ORDER</div></div>
   </div>
+  <div class="controls">
+    <div><label style="font-size:0.83rem;font-weight:700;">Mode: </label><select id="lockMode" onchange="renderStops()" style="padding:0.35rem;border-radius:6px;border:1px solid var(--border);"><option value="STRICT">Strict Sequence Lock (LAG)</option><option value="FLEX">Allow Out-of-Order Reroute</option></select></div>
+    <div><button class="btn btn-primary" id="startBtn" onclick="startRoute()">▶ Start Route</button> <button class="btn btn-outline" onclick="resetRoute()">↺ Reset</button></div>
+  </div>
+  <div id="stopsContainer"></div>
+  <div class="audit-box" id="sqlLog">-- SQL Telemetry Log Ready</div>
 </div>
 <script>
-const STOPS = [
-  { seq: 1, hood: "Portage Park", addr: "4115 N Central Ave, 60634", pet: "Daisy (PET-508)", crate: "Medium Crate #4", note: "Senior - use van folding ramp", eta: "07:33 AM", mi: 0.35, x: 95, y: 155 },
-  { seq: 2, hood: "Jefferson Park", addr: "5340 N Milwaukee Ave, 60630", pet: "Buster (PET-505)", crate: "Medium Crate #1", note: "Friendly; buzzer #2B", eta: "07:45 AM", mi: 2.03, x: 90, y: 65 },
-  { seq: 3, hood: "Irving Park", addr: "3912 N Kedzie Ave, 60618", pet: "Cleo (PET-504)", crate: "Small Carrier (Upper)", note: "Keep carrier covered; quiet ride", eta: "08:04 AM", mi: 4.52, x: 235, y: 165 },
-  { seq: 4, hood: "Lakeview", addr: "3120 N Sheffield Ave, 60657", pet: "Duke (PET-507)", crate: "Large Crate #3", note: "High energy; double-clip harness", eta: "08:22 AM", mi: 3.74, x: 355, y: 215 },
-  { seq: 5, hood: "Logan Square", addr: "2618 N Milwaukee Ave, 60647", pet: "Mochi (PET-506)", crate: "Small Crate #2", note: "Motion sensitive - front middle rack", eta: "08:40 AM", mi: 3.60, x: 240, y: 255 },
-  { seq: 6, hood: "Portage Park (Depot)", addr: "4800 W Irving Park Rd, 60641", pet: "Facility Unload (All 5 Pets)", crate: "Intake Scan", note: "Verify rabies & hydration check", eta: "08:59 AM", mi: 4.44, x: 105, y: 162 }
+const EST_MIN = 65.0;
+let routeStart = null, routeFinish = null, execCount = 0;
+const baseStops = [
+  { seq: 1, type: 'PICKUP', pet: 'Barnaby (PET-501)', addr: '3914 N Kedzie Ave, Irving Park (60618)', crate: 'DOG_CRATE_LG', eta: '07:45 AM', done: null, order: null },
+  { seq: 2, type: 'PICKUP', pet: 'Cleo (PET-504)', addr: '2618 N Milwaukee Ave, Logan Square (60647)', crate: 'CAT_CARRIER_SM', eta: '08:10 AM', done: null, order: null },
+  { seq: 3, type: 'PICKUP', pet: 'Mateo (PET-503)', addr: '3342 W Belmont Ave, Avondale (60618)', crate: 'DOG_CRATE_MD', eta: '08:30 AM', done: null, order: null },
+  { seq: 4, type: 'FACILITY_DEPOT', pet: 'Portage Park Hub Intake', addr: '4800 W Irving Park Rd (60641)', crate: 'UNLOAD_DOCK', eta: '08:50 AM', done: null, order: null }
 ];
-let cur = 1;
-function completeStop() { if (cur <= STOPS.length) { cur++; render(); } }
-function render() {
-  document.getElementById("stopList").innerHTML = STOPS.map(s => {
-    const st = s.seq < cur ? "done" : s.seq === cur ? "active" : "locked";
-    return `<div class="stop ${st}">
-      <div style="display:flex;justify-content:space-between;font-weight:700;">
-        <span>Stop #${s.seq}: ${s.hood} — ${s.pet}</span>
-        <span>${s.seq < cur ? '✓ DONE' : s.eta}</span>
-      </div>
-      <div style="font-size:0.84rem;margin-top:4px;">${s.seq <= cur ? `📍 <strong>${s.addr}</strong> (${s.mi} mi)` : '🔒 Address hidden until prior stop completes'}</div>
-      ${s.seq === cur ? `<div style="margin-top:6px;"><span class="tag">${s.crate}</span><span class="tag">⚠️ ${s.note}</span></div><button class="btn" onclick="completeStop()">Confirm Pickup &amp; Sync Client Progress →</button>` : ''}
-    </div>`;
-  }).join("");
+let stops = JSON.parse(JSON.stringify(baseStops));
+const fmt = d => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const log = txt => { document.getElementById('sqlLog').textContent += '\n' + txt; };
 
-  const pts = STOPS.map(s => `${s.x},${s.y}`).join(" ");
-  const nodes = STOPS.map(s => {
-    const fill = s.seq < cur ? "#16a34a" : s.seq === cur ? "#2563eb" : "#94a3b8";
-    return `<circle cx="${s.x}" cy="${s.y}" r="${s.seq===cur?9:6}" fill="${fill}" stroke="#fff" stroke-width="2"/><text x="${s.x+11}" y="${s.y+4}" font-size="11" font-weight="bold" fill="#1e293b">#${s.seq} ${s.hood.split(' ')[0]}</text>`;
-  }).join("");
-  document.getElementById("routeMap").innerHTML = `<polyline points="105,162 ${pts}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,4"/>${nodes}`;
+function startRoute() {
+  if (routeStart) return;
+  routeStart = new Date();
+  document.getElementById('startTime').textContent = fmt(routeStart);
+  document.getElementById('startBtn').disabled = true;
+  log(`UPDATE transport_route_manifests SET route_status='IN_TRANSIT', route_started_at='${routeStart.toISOString()}' WHERE manifest_id='MAN-2026-1213-AM';`);
+  renderStops();
 }
-render();
+
+function completeStop(i) {
+  if (!routeStart) startRoute();
+  const now = new Date();
+  execCount++;
+  stops[i].done = now;
+  stops[i].order = execCount;
+  const outOfOrder = stops.some((s, idx) => idx < i && !s.done) || stops[i].seq !== execCount;
+  const mEl = document.getElementById('seqMode');
+  if (outOfOrder) { mEl.textContent = 'OUT_OF_ORDER'; mEl.style.color = '#d97706'; }
+  log(`UPDATE transport_route_stops SET actual_completed_at='${now.toISOString()}', actual_execution_order=${execCount} WHERE stop_sequence=${stops[i].seq};`);
+  if (stops.every(s => s.done)) {
+    routeFinish = now;
+    document.getElementById('finishTime').textContent = fmt(routeFinish);
+    const simMin = (58 + ((routeFinish - routeStart) / 1000) * 1.4 + (mEl.textContent === 'OUT_OF_ORDER' ? 11.5 : 0)).toFixed(1);
+    const diff = (simMin - EST_MIN).toFixed(1);
+    document.getElementById('durationVal').textContent = `${simMin} min (${diff >= 0 ? '+' : ''}${diff}m)`;
+    log(`UPDATE transport_route_manifests SET route_status='COMPLETED', route_finished_at='${routeFinish.toISOString()}', sequence_adherence_mode='${mEl.textContent}';`);
+  }
+  renderStops();
+}
+
+function resetRoute() {
+  routeStart = routeFinish = null; execCount = 0;
+  stops = JSON.parse(JSON.stringify(baseStops));
+  document.getElementById('startTime').textContent = 'Not Started';
+  document.getElementById('finishTime').textContent = 'In Progress';
+  document.getElementById('durationVal').textContent = '0.0 min';
+  const mEl = document.getElementById('seqMode');
+  mEl.textContent = 'IN_ORDER'; mEl.style.color = '#059669';
+  document.getElementById('startBtn').disabled = false;
+  document.getElementById('sqlLog').textContent = '-- Reset manifest MAN-2026-1213-AM.';
+  renderStops();
+}
+
+function renderStops() {
+  const flex = document.getElementById('lockMode').value === 'FLEX';
+  const box = document.getElementById('stopsContainer');
+  box.innerHTML = '';
+  stops.forEach((s, i) => {
+    const st = s.done ? 'COMPLETED' : (i === 0 || stops[i - 1].done ? 'ACTIVE_NEXT' : 'LOCKED_UPCOMING');
+    const ok = !s.done && (st === 'ACTIVE_NEXT' || flex);
+    box.innerHTML += `<div class="stop-card ${st}"><div><span class="badge ${st}">STOP ${s.seq} • ${st}</span><div style="font-weight:700;">${s.type}: ${s.pet}</div><div class="sub">📍 ${s.addr} • ETA: ${s.eta} • ${s.crate}${s.done ? ` • ✅ ${fmt(s.done)} (#${s.order})` : ''}</div></div><div>${s.done ? '✔ Logged' : `<button class="btn ${ok ? 'btn-success' : 'btn-outline'}" ${ok ? '' : 'disabled'} onclick="completeStop(${i})">${ok ? '✓ Complete Stop' : '🔒 Locked'}</button>`}</div></div>`;
+  });
+}
+renderStops();
 </script>
 </body>
 </html>
