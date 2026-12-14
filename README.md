@@ -4,6 +4,9 @@
 * **Regulatory Scope:** Illinois Animal Welfare Act (`225 ILCS 605` / `8 Ill. Adm. Code § 25.120`), Illinois Animal Control Act, Illinois Veterinary Confidentiality Principles (`225 ILCS 115/25.17(e)`), and CAN-SPAM Act.
 * **Core Relational Tables:** `portfolio_clients.csv` (`1:N`) → `portfolio_pets.csv` (`1:N`) → `portfolio_service_bookings.csv`
 
+> **Executive Overview — Bridging Illinois Regulatory Governance with Physical Facility Capacity:**  
+> This repository models an end-to-end relational data governance architecture (`PostgreSQL` / `Supabase` + `Python`) built for Illinois animal care operations under **8 Ill. Adm. Code § 25.120**. Beyond enforcing 4-layer Row-Level Security, immunization gates, and enclosure weight caps (`RUN-SM-01 <= 25.0 lbs`), the pipeline aggregates operational records (`n = 190` active pets; `n = 282` stays) into a **Zero-PII 3×3 Weight Tier × Life Stage Snapshot** (`vw_partner_population_insights`). Grounded in statistical care-density testing (`r = -0.236, p < 0.0001`), these metrics directly inform our [3,500 Sq. Ft. Facility Layout & Supply Chain Proposal](deliverables/facility_layout_and_capacity_proposal.md)—optimizing biosecurity play-yard zoning, senior/medication staffing ratios, and a 50-unit holiday boarding layout.
+
 ---
 
 ## 1. Repository Index
