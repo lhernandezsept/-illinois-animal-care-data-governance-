@@ -19,6 +19,7 @@
 | **`service_billings/`** (`core.service_billings`) | [01_field_specifications.md](service_billings/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_billings/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_billings/03_illinois_qa_rules.md) |
 | **`facility_play_blocks`** (SQL) | [05_facility_play_blocks.sql](sql/05_facility_play_blocks.sql) | Layer 1 (`block_slot_id`) & Layer 4 Shift Handoff | Day-of-week play-yard rotation & `max_pet_capacity` caps |
 | **`deliverables/`** (Operations) | [facility_layout_and_capacity_proposal.md](deliverables/facility_layout_and_capacity_proposal.md) | `store_manager` Oversight & Biosecurity Zoning | `3,500 sq. ft.` spatial plan, materials & supply buffer |
+| **`deliverables/`** (Year 2 Growth) | [year_2_loyalty_and_growth_proposal.md](deliverables/year_2_loyalty_and_growth_proposal.md) | `vw_multi_pet_households` LTV & Tiered Rebates | Statistical hypothesis tests & Gold/Platinum ROI model |
 
 ---
 
@@ -122,3 +123,5 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
   ![2026 Monthly Revenue Seasonality](diagrams/13_monthly_revenue_seasonality.png)
 * **Net Revenue by Pet Weight Tier, Holiday Lift & Care Add-Ons:** Segments realized 2026 revenue across Small (`<= 25 lbs`), Medium (`26–60 lbs`), and Large (`> 60 lbs`) cohorts alongside holiday surcharges, medication administration, and finicky-pet nutrition toppers.
   ![2026 Revenue by Cohort and Service](diagrams/14_revenue_by_cohort_and_service.png)
+* **Year 2 Multi-Pet Household Loyalty & Family Boarding ROI (`vw_multi_pet_households`):** Evaluates statistical LTV lift across multi-pet households (`2+` pets) via Welch's t-test, Mann-Whitney U, and Spearman rank correlation (`scripts/analyze_year2_loyalty_budget.py`) to size a self-funding 10% Gold / 15% Platinum family boarding discount in [Year 2 Multi-Pet Loyalty & Growth Proposal](deliverables/year_2_loyalty_and_growth_proposal.md).
+  ![Year 2 Loyalty ROI Model](diagrams/15_year2_loyalty_roi_model.png)
