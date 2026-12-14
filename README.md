@@ -154,3 +154,7 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 | **Luna** (`BKG-2026-102`) | Grooming | Stage 2 (`40%`) | Fulfilled mid-bath `PHOTO_UPDATE` check-in | **`$95.00`** |
 | **Mateo** (`BKG-2026-103`) | Boarding | Stage 4 (`80%`) | Senior mobility ramp log + `CARE_NOTE_UPDATE` | **`$78.00`** |
 | **Cleo** (`BKG-2026-104`) | Transport | Stage 3 (`60%`) | Enforces `DECLINED_CUTOFF` on ineligible add-ons | **`$40.00`** |
+
+[![Interactive Pet Service Progress Prototype Preview](https://github.com)](https://github.io)
+
+*Click the preview image above to open the live interactive **Client View / Staff View** prototype.*
