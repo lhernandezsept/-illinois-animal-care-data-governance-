@@ -10,9 +10,9 @@
 
 | Entity Folder | Field Specifications | Governance & Visibility Matrix | Illinois Regulatory & QA Rules |
 | :--- | :--- | :--- | :--- |
-| **`clients_data_dictionary/`** (`core.clients`) | [01_field_specifications.md](clients_data_dictionary/01_field_specifications.md) | [02_governance_visibility_matrix.md](clients_data_dictionary/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](clients_data_dictionary/03_illinois_qa_rules.md) |
-| **`pets_data_dictionary/`** (`core.pets`) | [01_field_specifications.md](pets_data_dictionary/01_field_specifications.md) | [02_governance_visibility_matrix.md](pets_data_dictionary/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](pets_data_dictionary/03_illinois_qa_rules.md) |
-| **`service_bookings_data_dictionary/`** (`core.service_bookings`) | [01_field_specifications.md](service_bookings_data_dictionary/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_bookings_data_dictionary/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_bookings_data_dictionary/03_illinois_qa_rules.md) |
+| **`clients/`** (`core.clients`) | [01_field_specifications.md](clients/01_field_specifications.md) | [02_governance_visibility_matrix.md](clients/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](clients/03_illinois_qa_rules.md) |
+| **`pets/`** (`core.pets`) | [01_field_specifications.md](pets/01_field_specifications.md) | [02_governance_visibility_matrix.md](pets/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](pets/03_illinois_qa_rules.md) |
+| **`service_bookings/`** (`core.service_bookings`) | [01_field_specifications.md](service_bookings/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_bookings/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_bookings/03_illinois_qa_rules.md) |
 
 ---
 
@@ -79,10 +79,8 @@ Validated across a synthetic relational dataset generated via Python (`Faker`) a
 | **Total Service Bookings** | **300** | `core.service_bookings` | Audit-locked transactional ledger (`fk_bookings_client`, `fk_bookings_pet`). |
 | **Cancelled / No-Show Bookings** | **18** | `core.service_bookings` | Retained in ledger for auditability; excluded from active views. |
 | **Active Shift Handoffs** | **282** | `vw_active_shift_handoff` | Filtered daily board (`archived_at IS NULL`, active statuses). |
-| **Cancelled / No-Show Bookings** | **18** | `core.service_bookings` | Retained in ledger for auditability; excluded from active views. |
-| **Active Shift Handoffs** | **282** | `vw_active_shift_handoff` | Filtered daily board (`archived_at IS NULL`, active statuses). |
 | **Vaccine Compliance Flags** | **8** | `vw_vaccine_compliance_audit` | Proactively blocks check-ins with expired/missing rabies or distemper records. |
-| **High-Care & Med Alerts** | **YOUR_HIGH_CARE_COUNT** | `vw_medication_and_handling_alerts` | Surfaces active medication schedules and special handling notes for shift handoffs. |
+| **High-Care & Med Alerts** | **250** | `vw_medication_and_handling_alerts` | Surfaces active medication schedules and special handling notes for shift handoffs. |
 | **Orphan / Integrity Errors** | **0** | `04_qa_audit_queries.sql` | Confirms 100% referential integrity across all parent-child joins. |
 
 ![QA KPI Snapshot](diagrams/08_qa_kpi_snapshot.png)
