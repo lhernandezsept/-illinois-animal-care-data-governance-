@@ -49,7 +49,7 @@ End-to-end route optimization and driver dispatch workflow anchored at our **Por
 
 ### Interactive Driver Route & Dispatch Console (Live Web App)
 
-[![Launch Live Transport Prototype](https://shields.io)](https://github.io) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://github.com)
+[![Launch Live Transport Prototype](https://shields.io)](https://github.io) [![View HTML Source](https://shields.io)](https://github.com)
 
 [![Daily Transport & Driver Dispatch UI Preview](diagrams/18_transport_dispatch_ui.png)](https://github.io)
 
