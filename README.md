@@ -100,6 +100,8 @@ Validated across a synthetic relational dataset generated via Python (`Faker`) a
 
 ## 6. Statistical Operating Markers & Partner Analytics
 
+* **Key Statistical Findings:** Point-biserial correlation confirms smaller/lighter pets (`<= 25 lbs`) carry a statistically significant higher density of medication and mobility/handling alerts (**`r = -0.236, p < 0.0001`**), validating our dedicated `Yard A` small/senior capacity cap (`max_pet_capacity = 8`). Chi-square testing shows attrition (`18` cancelled/no-show bookings) is independent of facility zone (**`chi2 = 1.829, p = 0.6087`**).
+
 Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_kpis.py) (`pandas`, `scipy.stats`, `matplotlib`) to guide daily staffing allocations, reduce preventable attrition, and provide **Store Manager (`store_manager`)** and external veterinary/sponsor partners with zero-PII population insights (`vw_partner_population_insights`).
 
 * **Weekly Operational Load & High-Care Density:** Tracks active stays (`n = 282`) segmented by standard care vs. active medication/disability protocols across Monday–Sunday to align shift ratios and day-of-week play-yard rotations (`facility_play_blocks`).
