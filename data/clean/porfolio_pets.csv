@@ -1,191 +1,191 @@
-pet_id,client_id,pet_name,public_display_token,species,breed,weight_lbs,rabies_exp_date,distemper_verified,distemper_vet_exemption,group_housing_consent,photo_social_consent,handling_notes
-PET-2001,CLI-1001,Thomas,PT-7D8C5C (Thomas),Feline,Maine Coon,21.9,2028-08-24,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2002,CLI-1001,Thomas,PT-BA3E75 (Thomas),Feline,Domestic Shorthair,10.5,2028-08-04,True,False,True,True,Double-latch protocol - agile jumper
-PET-2003,CLI-1002,Dale,PT-FCD2EB (Dale),Canine,French Bulldog,20.2,2028-09-07,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2004,CLI-1002,Sherry,PT-97DB4F (Sherry),Feline,Maine Coon,16.7,2027-06-21,True,False,True,False,Blind left eye - approach from right
-PET-2005,CLI-1003,Andrea,PT-88B16A (Andrea),Canine,Chihuahua,7.0,2027-08-08,True,False,True,False,Double-latch protocol - agile jumper
-PET-2006,CLI-1003,Lori,PT-252081 (Lori),Canine,Labrador Mix,55.4,2027-02-28,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2007,CLI-1004,Paula,PT-10E22B (Paula),Canine,Golden Retriever,68.2,2027-07-07,True,False,False,True,Double-latch protocol - agile jumper
-PET-2008,CLI-1004,Kristin,PT-A1B758 (Kristin),Canine,Labrador Mix,51.4,2027-05-06,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2009,CLI-1005,Shannon,PT-327DAA (Shannon),Feline,Maine Coon,14.3,2027-05-02,True,False,True,False,Blind left eye - approach from right
-PET-2010,CLI-1005,Karen,PT-A20D67 (Karen),Feline,Maine Coon,21.6,2028-06-19,True,False,True,True,Mobility support - use low-entry mat and ramp
-PET-2011,CLI-1006,Katherine,PT-AFEDD2 (Katherine),Feline,Maine Coon,17.8,2028-02-05,True,False,True,False,Double-latch protocol - agile jumper
-PET-2012,CLI-1006,Brittany,PT-6A5CB7 (Brittany),Feline,Domestic Shorthair,11.0,2028-10-12,True,False,True,True,Double-latch protocol - agile jumper
-PET-2013,CLI-1007,Michelle,PT-5C712F (Michelle),Canine,French Bulldog,20.0,2028-10-28,True,False,True,True,Blind left eye - approach from right
-PET-2014,CLI-1007,David,PT-9F52D6 (David),Canine,French Bulldog,24.8,2028-04-12,True,False,True,True,Double-latch protocol - agile jumper
-PET-2015,CLI-1008,Cheryl,PT-EF245C (Cheryl),Feline,Domestic Shorthair,14.1,2028-02-07,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2016,CLI-1008,Jaclyn,PT-01EF14 (Jaclyn),Canine,Chihuahua,13.5,2028-06-12,True,False,False,True,Blind left eye - approach from right
-PET-2017,CLI-1009,James,PT-2C809B (James),Canine,Labrador Mix,53.0,2028-02-20,True,False,True,True,Double-latch protocol - agile jumper
-PET-2018,CLI-1009,Carmen,PT-8F408C (Carmen),Feline,Domestic Shorthair,12.0,2027-04-20,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2019,CLI-1010,Matthew,PT-7C98C0 (Matthew),Feline,Maine Coon,21.2,2027-05-10,True,False,False,False,Standard intake - friendly with staff
-PET-2020,CLI-1010,Douglas,PT-4D29C4 (Douglas),Canine,Golden Retriever,69.3,2028-05-07,True,False,True,False,Double-latch protocol - agile jumper
-PET-2021,CLI-1011,David,PT-93354B (David),Feline,Maine Coon,19.2,2028-06-03,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2022,CLI-1011,Destiny,PT-89E464 (Destiny),Canine,French Bulldog,19.2,2027-07-21,True,False,True,False,Standard intake - friendly with staff
-PET-2023,CLI-1012,Kelli,PT-076F6A (Kelli),Canine,Golden Retriever,70.7,2028-10-07,True,False,True,False,Double-latch protocol - agile jumper
-PET-2024,CLI-1012,Kimberly,PT-F38999 (Kimberly),Canine,French Bulldog,21.8,2027-12-25,True,False,True,False,Double-latch protocol - agile jumper
-PET-2025,CLI-1013,Robert,PT-3AB828 (Robert),Canine,French Bulldog,22.6,2027-12-16,True,False,True,False,Blind left eye - approach from right
-PET-2026,CLI-1013,Tom,PT-755A64 (Tom),Canine,Labrador Mix,52.7,2027-05-26,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2027,CLI-1014,Donald,PT-3234FF (Donald),Canine,Labrador Mix,51.1,2028-02-27,True,False,True,False,Blind left eye - approach from right
-PET-2028,CLI-1014,Cynthia,PT-333F9F (Cynthia),Canine,German Shepherd,80.2,2027-10-30,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2029,CLI-1015,Joseph,PT-B5BDCB (Joseph),Canine,Labrador Mix,58.8,2028-07-26,True,False,True,False,Blind left eye - approach from right
-PET-2030,CLI-1015,Daniel,PT-1F4794 (Daniel),Canine,Labrador Mix,51.7,2028-03-20,True,False,False,True,Barrier reactive - cover kennel front during walk-bys
-PET-2031,CLI-1016,Malik,PT-01F908 (Malik),Canine,Chihuahua,14.3,2027-03-23,True,False,True,True,Mobility support - use low-entry mat and ramp
-PET-2032,CLI-1016,Robert,PT-17CFD9 (Robert),Canine,German Shepherd,86.2,2027-07-20,True,False,False,True,Blind left eye - approach from right
-PET-2033,CLI-1017,Isaac,PT-8F8E39 (Isaac),Feline,Domestic Shorthair,14.6,2028-08-27,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2034,CLI-1017,Morgan,PT-B52883 (Morgan),Feline,Domestic Shorthair,7.3,2028-05-22,False,True,False,True,Blind left eye - approach from right
-PET-2035,CLI-1018,Michele,PT-8EA946 (Michele),Feline,Domestic Shorthair,12.9,2027-11-24,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2036,CLI-1018,Daniel,PT-CD58DE (Daniel),Canine,French Bulldog,19.1,2027-03-15,True,False,True,False,Standard intake - friendly with staff
-PET-2037,CLI-1019,Melissa,PT-7E93AC (Melissa),Feline,Domestic Shorthair,13.5,2028-07-12,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2038,CLI-1019,Erika,PT-073F71 (Erika),Feline,Maine Coon,14.5,2028-08-01,True,False,True,True,Blind left eye - approach from right
-PET-2039,CLI-1020,Stephanie,PT-25BC97 (Stephanie),Canine,Golden Retriever,64.1,2027-05-01,True,False,True,True,Blind left eye - approach from right
-PET-2040,CLI-1020,Jessica,PT-09D561 (Jessica),Canine,French Bulldog,20.5,2028-01-10,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2041,CLI-1021,Patricia,PT-AC990E (Patricia),Canine,Golden Retriever,64.2,2027-06-12,True,False,False,True,Barrier reactive - cover kennel front during walk-bys
-PET-2042,CLI-1021,Natalie,PT-8C9785 (Natalie),Feline,Maine Coon,20.2,2027-12-26,True,False,True,True,Blind left eye - approach from right
-PET-2043,CLI-1022,Andrea,PT-0CB561 (Andrea),Canine,Golden Retriever,71.3,2028-06-22,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2044,CLI-1022,Justin,PT-27933C (Justin),Canine,German Shepherd,78.7,2027-02-20,True,False,True,True,Standard intake - friendly with staff
-PET-2045,CLI-1023,Michael,PT-BC459D (Michael),Canine,Chihuahua,13.4,2028-09-29,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2046,CLI-1023,Connie,PT-7E4480 (Connie),Feline,Domestic Shorthair,11.8,2028-01-15,False,True,False,True,Double-latch protocol - agile jumper
-PET-2047,CLI-1024,Heather,PT-A4933B (Heather),Canine,Chihuahua,10.8,2028-05-26,True,False,True,True,Mobility support - use low-entry mat and ramp
-PET-2048,CLI-1024,Jonathan,PT-41B3EF (Jonathan),Canine,Labrador Mix,59.4,2027-04-09,True,False,True,False,Blind left eye - approach from right
-PET-2049,CLI-1025,Carlos,PT-F791C6 (Carlos),Canine,Chihuahua,14.0,2028-10-14,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2050,CLI-1025,Mark,PT-A1C272 (Mark),Feline,Domestic Shorthair,12.6,2027-06-03,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2051,CLI-1026,Brian,PT-2BE6BB (Brian),Feline,Maine Coon,14.6,2027-11-06,True,False,True,False,Double-latch protocol - agile jumper
-PET-2052,CLI-1026,Kimberly,PT-4EEBC3 (Kimberly),Feline,Maine Coon,16.7,2028-10-27,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2053,CLI-1027,Joshua,PT-5E893B (Joshua),Feline,Maine Coon,15.5,2027-03-02,True,False,True,False,Double-latch protocol - agile jumper
-PET-2054,CLI-1027,Anthony,PT-291C38 (Anthony),Feline,Maine Coon,23.0,2027-12-29,True,False,True,True,Blind left eye - approach from right
-PET-2055,CLI-1028,Amanda,PT-E0C605 (Amanda),Canine,Chihuahua,6.7,2028-08-01,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2056,CLI-1028,Julie,PT-662F95 (Julie),Canine,Labrador Mix,59.7,2028-01-20,True,False,False,False,Blind left eye - approach from right
-PET-2057,CLI-1029,Brittany,PT-58F812 (Brittany),Canine,French Bulldog,23.6,2028-10-27,True,False,False,False,Blind left eye - approach from right
-PET-2058,CLI-1029,Tamara,PT-89380B (Tamara),Feline,Maine Coon,17.9,2028-04-29,True,False,False,False,Double-latch protocol - agile jumper
-PET-2059,CLI-1030,Kevin,PT-1053D1 (Kevin),Canine,Golden Retriever,69.5,2028-10-01,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2060,CLI-1030,Dana,PT-2F3E75 (Dana),Canine,French Bulldog,27.9,2028-07-30,True,False,False,False,Double-latch protocol - agile jumper
-PET-2061,CLI-1031,Brittany,PT-8F1696 (Brittany),Feline,Maine Coon,22.6,2028-01-24,True,False,True,True,Standard intake - friendly with staff
-PET-2062,CLI-1031,Savannah,PT-66DC58 (Savannah),Canine,Chihuahua,10.2,2028-02-06,True,False,False,True,Mobility support - use low-entry mat and ramp
-PET-2063,CLI-1032,Caleb,PT-7A3D41 (Caleb),Canine,Labrador Mix,54.4,2027-02-28,True,False,True,True,Blind left eye - approach from right
-PET-2064,CLI-1032,Cynthia,PT-E3E99C (Cynthia),Canine,Chihuahua,11.1,2027-07-10,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2065,CLI-1033,Curtis,PT-1B7D29 (Curtis),Canine,Golden Retriever,68.9,2027-05-29,False,True,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2066,CLI-1033,Aaron,PT-7C484D (Aaron),Canine,Labrador Mix,54.1,2027-05-10,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2067,CLI-1034,Angel,PT-B65256 (Angel),Canine,Golden Retriever,64.9,2028-01-14,True,False,True,False,Double-latch protocol - agile jumper
-PET-2068,CLI-1034,Lori,PT-2B4A58 (Lori),Canine,Chihuahua,6.4,2027-08-13,True,False,False,False,Deaf - use gentle floor tap and visual hand signals
-PET-2069,CLI-1035,Timothy,PT-DC81EB (Timothy),Canine,Labrador Mix,52.6,2027-09-29,True,False,True,False,Standard intake - friendly with staff
-PET-2070,CLI-1035,Jose,PT-8C16FB (Jose),Canine,Labrador Mix,58.2,2027-06-13,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2071,CLI-1036,Lauren,PT-49A087 (Lauren),Canine,Golden Retriever,68.0,2028-05-30,True,False,True,True,Standard intake - friendly with staff
-PET-2072,CLI-1036,Diana,PT-437DFC (Diana),Canine,Chihuahua,7.1,2027-10-18,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2073,CLI-1037,Austin,PT-E8FB83 (Austin),Canine,Golden Retriever,67.2,2027-06-24,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2074,CLI-1037,Mindy,PT-EE13CA (Mindy),Feline,Maine Coon,21.2,2027-09-18,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2075,CLI-1038,Melinda,PT-11B0CF (Melinda),Feline,Domestic Shorthair,7.7,2027-10-27,True,False,True,False,Blind left eye - approach from right
-PET-2076,CLI-1038,Katie,PT-B2D46F (Katie),Feline,Domestic Shorthair,14.4,2028-07-23,True,False,True,True,Mobility support - use low-entry mat and ramp
-PET-2077,CLI-1039,Justin,PT-30F03A (Justin),Canine,Labrador Mix,53.3,2028-03-28,True,False,True,False,Blind left eye - approach from right
-PET-2078,CLI-1039,Jennifer,PT-438F0C (Jennifer),Feline,Domestic Shorthair,15.4,2028-04-26,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2079,CLI-1040,Bryan,PT-03326F (Bryan),Canine,German Shepherd,79.0,2027-01-31,True,False,False,False,Double-latch protocol - agile jumper
-PET-2080,CLI-1040,Alexandra,PT-0895DA (Alexandra),Canine,German Shepherd,84.6,2027-06-04,False,True,True,False,Double-latch protocol - agile jumper
-PET-2081,CLI-1041,Max,PT-1EBFE4 (Max),Canine,Chihuahua,11.0,2027-05-19,True,False,False,False,Double-latch protocol - agile jumper
-PET-2082,CLI-1041,Nicole,PT-FF9E62 (Nicole),Canine,Chihuahua,10.8,2028-01-31,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2083,CLI-1042,Matthew,PT-EBDB38 (Matthew),Feline,Domestic Shorthair,10.2,2028-06-04,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2084,CLI-1042,Julie,PT-500633 (Julie),Canine,Golden Retriever,69.4,2027-11-27,True,False,True,True,Standard intake - friendly with staff
-PET-2085,CLI-1043,Calvin,PT-66B125 (Calvin),Feline,Maine Coon,17.0,2027-12-03,True,False,False,False,Standard intake - friendly with staff
-PET-2086,CLI-1043,Dalton,PT-E6A7A1 (Dalton),Canine,French Bulldog,21.0,2027-07-29,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2087,CLI-1044,Brenda,PT-A32019 (Brenda),Canine,Labrador Mix,55.1,2028-08-01,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2088,CLI-1044,Paul,PT-1E098E (Paul),Canine,French Bulldog,20.0,2027-05-29,True,False,True,True,Standard intake - friendly with staff
-PET-2089,CLI-1045,Douglas,PT-954C7B (Douglas),Feline,Maine Coon,21.1,2028-03-02,False,True,True,False,Mobility support - use low-entry mat and ramp
-PET-2090,CLI-1045,Bobby,PT-DD1BFA (Bobby),Feline,Domestic Shorthair,7.2,2027-11-19,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2091,CLI-1046,Dawn,PT-65B7EE (Dawn),Feline,Domestic Shorthair,14.5,2027-03-23,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2092,CLI-1046,Ricardo,PT-1D845B (Ricardo),Feline,Domestic Shorthair,15.4,2028-10-12,True,False,True,True,Standard intake - friendly with staff
-PET-2093,CLI-1047,Joshua,PT-EA081E (Joshua),Canine,Chihuahua,14.2,2028-06-02,True,False,True,True,Standard intake - friendly with staff
-PET-2094,CLI-1047,Aaron,PT-9D7A10 (Aaron),Canine,German Shepherd,85.0,2027-06-10,True,False,True,False,Double-latch protocol - agile jumper
-PET-2095,CLI-1048,James,PT-57588F (James),Canine,Chihuahua,10.2,2027-12-25,True,False,True,False,Standard intake - friendly with staff
-PET-2096,CLI-1048,Antonio,PT-677AF6 (Antonio),Canine,Golden Retriever,65.7,2028-02-02,True,False,True,True,Standard intake - friendly with staff
-PET-2097,CLI-1049,Steve,PT-8756DB (Steve),Canine,German Shepherd,83.2,2028-08-17,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2098,CLI-1049,Justin,PT-5AD32C (Justin),Canine,Golden Retriever,66.7,2028-08-08,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2099,CLI-1050,Michael,PT-1CB2B1 (Michael),Canine,Labrador Mix,54.1,2027-06-19,True,False,True,True,Mobility support - use low-entry mat and ramp
-PET-2100,CLI-1050,Kevin,PT-7B93FD (Kevin),Canine,German Shepherd,84.1,2028-09-23,True,False,True,False,Blind left eye - approach from right
-PET-2101,CLI-1051,Thomas,PT-F5CFCF (Thomas),Canine,French Bulldog,25.8,2028-05-29,True,False,True,True,Mobility support - use low-entry mat and ramp
-PET-2102,CLI-1051,Shawn,PT-094328 (Shawn),Canine,German Shepherd,85.2,2027-03-21,True,False,False,False,Blind left eye - approach from right
-PET-2103,CLI-1052,Matthew,PT-D83F51 (Matthew),Feline,Domestic Shorthair,9.5,2027-03-05,True,False,False,True,Deaf - use gentle floor tap and visual hand signals
-PET-2104,CLI-1052,Jerry,PT-6CDB03 (Jerry),Canine,Chihuahua,9.0,2027-05-15,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2105,CLI-1053,Mark,PT-559223 (Mark),Feline,Domestic Shorthair,14.4,2027-12-19,True,False,True,True,Double-latch protocol - agile jumper
-PET-2106,CLI-1053,Dustin,PT-F69099 (Dustin),Feline,Maine Coon,14.4,2028-04-19,True,False,True,True,Double-latch protocol - agile jumper
-PET-2107,CLI-1054,Erin,PT-86869B (Erin),Canine,French Bulldog,27.4,2027-12-18,True,False,True,False,Standard intake - friendly with staff
-PET-2108,CLI-1054,Jeanette,PT-566433 (Jeanette),Canine,German Shepherd,82.5,2028-03-26,True,False,True,True,Standard intake - friendly with staff
-PET-2109,CLI-1055,Brian,PT-894BBA (Brian),Canine,German Shepherd,85.6,2028-06-17,True,False,False,False,Double-latch protocol - agile jumper
-PET-2110,CLI-1055,Wanda,PT-DD8F20 (Wanda),Canine,Chihuahua,6.1,2028-02-05,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2111,CLI-1056,Andrew,PT-A513EC (Andrew),Feline,Domestic Shorthair,11.7,2028-08-02,True,False,False,True,Double-latch protocol - agile jumper
-PET-2112,CLI-1056,Melissa,PT-037552 (Melissa),Feline,Domestic Shorthair,15.0,2028-04-17,True,False,True,True,Double-latch protocol - agile jumper
-PET-2113,CLI-1057,Marcus,PT-97B4C0 (Marcus),Canine,Labrador Mix,51.4,2028-05-28,True,False,True,False,Standard intake - friendly with staff
-PET-2114,CLI-1057,Jeremiah,PT-9B7D55 (Jeremiah),Canine,German Shepherd,79.1,2027-08-30,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2115,CLI-1058,Victor,PT-E43617 (Victor),Feline,Domestic Shorthair,7.1,2028-07-23,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2116,CLI-1058,Alexander,PT-88102E (Alexander),Feline,Maine Coon,22.5,2027-08-21,True,False,True,False,Blind left eye - approach from right
-PET-2117,CLI-1059,Hannah,PT-85D1DD (Hannah),Canine,German Shepherd,84.8,2028-04-20,True,False,True,True,Standard intake - friendly with staff
-PET-2118,CLI-1059,Alexander,PT-E3334D (Alexander),Canine,Chihuahua,8.9,2027-09-07,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2119,CLI-1060,Tina,PT-0C6617 (Tina),Feline,Maine Coon,16.9,2028-01-03,True,False,True,True,Double-latch protocol - agile jumper
-PET-2120,CLI-1060,Daniel,PT-A6F8D8 (Daniel),Canine,German Shepherd,79.7,2027-09-12,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2121,CLI-1080,Hannah,PT-96402E (Hannah),Canine,Chihuahua,9.7,2027-11-06,True,False,False,False,Double-latch protocol - agile jumper
-PET-2122,CLI-1012,Tyler,PT-D8EA00 (Tyler),Feline,Domestic Shorthair,7.4,2028-05-19,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2123,CLI-1114,Michelle,PT-D2978D (Michelle),Canine,Labrador Mix,55.6,2028-04-02,True,False,True,False,Standard intake - friendly with staff
-PET-2124,CLI-1091,Olivia,PT-BF5D33 (Olivia),Canine,Golden Retriever,68.7,2027-12-29,True,False,False,False,Blind left eye - approach from right
-PET-2125,CLI-1034,Alexander,PT-36A2AB (Alexander),Canine,Labrador Mix,57.1,2027-11-16,True,False,False,False,Barrier reactive - cover kennel front during walk-bys
-PET-2126,CLI-1036,Shaun,PT-DE2252 (Shaun),Canine,Chihuahua,14.4,2027-04-16,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2127,CLI-1103,Rachel,PT-9E9341 (Rachel),Canine,German Shepherd,81.6,2027-05-05,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2128,CLI-1089,David,PT-A69539 (David),Canine,Golden Retriever,70.6,2027-03-27,True,False,False,True,Double-latch protocol - agile jumper
-PET-2129,CLI-1041,Taylor,PT-8FD67A (Taylor),Feline,Domestic Shorthair,8.2,2027-03-23,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2130,CLI-1099,David,PT-8E1EB0 (David),Canine,Golden Retriever,65.8,2027-07-08,True,False,True,True,Standard intake - friendly with staff
-PET-2131,CLI-1048,Jessica,PT-F6F44E (Jessica),Canine,Chihuahua,5.8,2028-07-20,True,False,False,False,Barrier reactive - cover kennel front during walk-bys
-PET-2132,CLI-1089,Maria,PT-244BE3 (Maria),Canine,Labrador Mix,57.2,2028-04-04,True,False,False,False,Standard intake - friendly with staff
-PET-2133,CLI-1115,Lisa,PT-F6CFAF (Lisa),Canine,Golden Retriever,66.8,2027-04-25,True,False,True,True,Standard intake - friendly with staff
-PET-2134,CLI-1032,Justin,PT-6304BA (Justin),Canine,Labrador Mix,53.2,2027-12-08,True,False,True,True,Standard intake - friendly with staff
-PET-2135,CLI-1001,Morgan,PT-7A9D11 (Morgan),Canine,German Shepherd,79.5,2028-04-27,True,False,False,False,Barrier reactive - cover kennel front during walk-bys
-PET-2136,CLI-1013,Brian,PT-09DAA2 (Brian),Canine,German Shepherd,86.2,2028-09-26,True,False,True,True,Standard intake - friendly with staff
-PET-2137,CLI-1114,Nathaniel,PT-59BA3C (Nathaniel),Canine,French Bulldog,22.8,2027-05-05,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2138,CLI-1003,Ashley,PT-37BFF8 (Ashley),Feline,Maine Coon,17.1,2027-07-26,True,False,True,True,Blind left eye - approach from right
-PET-2139,CLI-1077,John,PT-B29CFB (John),Feline,Maine Coon,18.6,2027-08-12,True,False,True,True,Blind left eye - approach from right
-PET-2140,CLI-1063,Christopher,PT-5B3C74 (Christopher),Feline,Domestic Shorthair,14.7,2027-06-04,True,False,True,True,Blind left eye - approach from right
-PET-2141,CLI-1105,Jacob,PT-EAD2EF (Jacob),Canine,Labrador Mix,58.7,2027-05-18,True,False,False,False,Standard intake - friendly with staff
-PET-2142,CLI-1086,James,PT-99991E (James),Canine,Chihuahua,9.7,2027-10-23,True,False,True,False,Standard intake - friendly with staff
-PET-2143,CLI-1055,Tanya,PT-DCC200 (Tanya),Canine,Chihuahua,14.2,2028-01-02,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2144,CLI-1101,Adam,PT-38CFF5 (Adam),Feline,Maine Coon,18.7,2027-12-20,False,True,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2145,CLI-1071,Deanna,PT-3B6224 (Deanna),Feline,Domestic Shorthair,7.8,2028-05-10,True,False,False,True,Barrier reactive - cover kennel front during walk-bys
-PET-2146,CLI-1034,Eric,PT-A9E8BC (Eric),Canine,French Bulldog,26.3,2028-03-21,True,False,True,True,Mobility support - use low-entry mat and ramp
-PET-2147,CLI-1104,Joseph,PT-450FFA (Joseph),Canine,French Bulldog,24.2,2028-10-17,False,True,True,True,Standard intake - friendly with staff
-PET-2148,CLI-1068,Joseph,PT-46477D (Joseph),Feline,Domestic Shorthair,15.0,2027-12-13,True,False,True,True,Standard intake - friendly with staff
-PET-2149,CLI-1096,Crystal,PT-F0F8C0 (Crystal),Canine,German Shepherd,79.2,2027-09-16,True,False,False,True,Double-latch protocol - agile jumper
-PET-2150,CLI-1103,Darrell,PT-FA7A09 (Darrell),Canine,Labrador Mix,56.7,2028-02-25,True,False,True,True,Mobility support - use low-entry mat and ramp
-PET-2151,CLI-1067,Rodney,PT-E07202 (Rodney),Canine,Labrador Mix,57.0,2027-12-01,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2152,CLI-1117,Mark,PT-7F02BA (Mark),Canine,Labrador Mix,51.5,2027-09-23,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2153,CLI-1111,Jamie,PT-98B19C (Jamie),Canine,French Bulldog,22.5,2028-04-21,True,False,True,True,Double-latch protocol - agile jumper
-PET-2154,CLI-1061,Benjamin,PT-21010C (Benjamin),Canine,Labrador Mix,59.5,2028-05-23,True,False,True,True,Double-latch protocol - agile jumper
-PET-2155,CLI-1066,Omar,PT-FBCA2A (Omar),Canine,French Bulldog,19.9,2028-03-17,True,False,True,True,Standard intake - friendly with staff
-PET-2156,CLI-1025,Philip,PT-BD836E (Philip),Canine,Labrador Mix,59.6,2028-05-10,True,False,True,True,Blind left eye - approach from right
-PET-2157,CLI-1028,Sydney,PT-FE279D (Sydney),Canine,Labrador Mix,54.6,2028-09-14,True,False,True,False,Blind left eye - approach from right
-PET-2158,CLI-1034,Jason,PT-5011F9 (Jason),Canine,French Bulldog,20.1,2028-03-09,True,False,False,False,Standard intake - friendly with staff
-PET-2159,CLI-1009,Maria,PT-8F40B8 (Maria),Canine,French Bulldog,26.8,2027-06-01,True,False,True,True,Barrier reactive - cover kennel front during walk-bys
-PET-2160,CLI-1025,Carrie,PT-D56D82 (Carrie),Feline,Domestic Shorthair,11.4,2028-05-29,True,False,True,True,Blind left eye - approach from right
-PET-2161,CLI-1098,Sheri,PT-2D3450 (Sheri),Feline,Maine Coon,16.4,2028-02-08,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2162,CLI-1047,Noah,PT-3A499D (Noah),Canine,Golden Retriever,69.4,2028-03-21,True,False,False,True,Standard intake - friendly with staff
-PET-2163,CLI-1042,Michael,PT-03D211 (Michael),Canine,German Shepherd,80.0,2027-03-13,True,False,True,True,Blind left eye - approach from right
-PET-2164,CLI-1023,Heather,PT-EFA2C8 (Heather),Canine,German Shepherd,78.0,2027-07-11,True,False,True,True,Standard intake - friendly with staff
-PET-2165,CLI-1035,Robert,PT-066DF7 (Robert),Canine,Labrador Mix,59.1,2027-10-13,True,False,False,True,Deaf - use gentle floor tap and visual hand signals
-PET-2166,CLI-1015,Emily,PT-ED1ACF (Emily),Canine,Labrador Mix,51.2,2027-09-06,True,False,False,False,Double-latch protocol - agile jumper
-PET-2167,CLI-1082,Tony,PT-B697F0 (Tony),Canine,Golden Retriever,71.4,2027-06-14,True,False,True,True,Blind left eye - approach from right
-PET-2168,CLI-1023,Brandi,PT-8AFCC2 (Brandi),Canine,French Bulldog,25.3,2028-02-20,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2169,CLI-1051,Connie,PT-5B63FF (Connie),Canine,Golden Retriever,66.6,2027-12-08,True,False,False,False,Barrier reactive - cover kennel front during walk-bys
-PET-2170,CLI-1067,Stephen,PT-0DB8A3 (Stephen),Feline,Domestic Shorthair,9.9,2027-10-19,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2171,CLI-1035,Joshua,PT-86C78A (Joshua),Feline,Maine Coon,22.1,2027-07-09,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2172,CLI-1033,Kenneth,PT-5AB2D1 (Kenneth),Feline,Domestic Shorthair,12.7,2027-03-11,True,False,True,False,Standard intake - friendly with staff
-PET-2173,CLI-1029,Sandra,PT-F9C7CF (Sandra),Canine,Labrador Mix,53.0,2028-02-04,True,False,True,False,Mobility support - use low-entry mat and ramp
-PET-2174,CLI-1051,Daniel,PT-E1691E (Daniel),Canine,German Shepherd,86.5,2028-03-27,True,False,True,False,Deaf - use gentle floor tap and visual hand signals
-PET-2175,CLI-1090,Billy,PT-BAB83D (Billy),Canine,French Bulldog,21.1,2028-10-07,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2176,CLI-1014,Lisa,PT-1D9453 (Lisa),Canine,Golden Retriever,69.6,2028-03-15,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2177,CLI-1107,Tanya,PT-4F3A07 (Tanya),Canine,Labrador Mix,53.7,2027-10-06,True,False,True,True,Deaf - use gentle floor tap and visual hand signals
-PET-2178,CLI-1054,David,PT-4B8129 (David),Canine,Labrador Mix,53.2,2027-06-09,True,False,False,False,Double-latch protocol - agile jumper
-PET-2179,CLI-1118,Marissa,PT-BDBB11 (Marissa),Canine,Golden Retriever,68.3,2028-09-27,True,False,False,False,Standard intake - friendly with staff
-PET-2180,CLI-1053,Lori,PT-19D10F (Lori),Feline,Domestic Shorthair,9.7,2028-08-27,True,False,True,True,Double-latch protocol - agile jumper
-PET-2181,CLI-1114,Mario,PT-778ACC (Mario),Canine,French Bulldog,24.2,2027-08-03,True,False,True,False,Barrier reactive - cover kennel front during walk-bys
-PET-2182,CLI-1074,Michael,PT-770C6B (Michael),Canine,German Shepherd,80.2,2028-10-22,True,False,True,True,Standard intake - friendly with staff
-PET-2183,CLI-1004,Faith,PT-8501A6 (Faith),Feline,Maine Coon,19.1,2028-06-24,True,False,True,True,Standard intake - friendly with staff
-PET-2184,CLI-1023,Carol,PT-855217 (Carol),Feline,Maine Coon,18.6,2027-02-11,True,False,False,True,Standard intake - friendly with staff
-PET-2185,CLI-1081,Antonio,PT-E6F509 (Antonio),Feline,Maine Coon,17.8,2028-10-23,True,False,True,False,Blind left eye - approach from right
-PET-2186,CLI-1064,Katherine,PT-C9D015 (Katherine),Canine,Labrador Mix,52.3,2027-07-05,True,False,True,False,Blind left eye - approach from right
-PET-2187,CLI-1009,John,PT-1C3C52 (John),Feline,Maine Coon,18.2,2028-04-09,True,False,False,False,Deaf - use gentle floor tap and visual hand signals
-PET-2188,CLI-1027,Sarah,PT-2F4863 (Sarah),Canine,French Bulldog,24.7,2028-05-29,True,False,False,False,Mobility support - use low-entry mat and ramp
-PET-2189,CLI-1021,Keith,PT-C18564 (Keith),Canine,Golden Retriever,66.6,2027-09-08,True,False,False,False,Deaf - use gentle floor tap and visual hand signals
-PET-2190,CLI-1057,Joshua,PT-15EAC5 (Joshua),Feline,Domestic Shorthair,14.1,2028-03-08,False,True,True,False,Blind left eye - approach from right
+pet_id,client_id,pet_name,public_display_token,species,breed,weight_lbs,rabies_exp_date,distemper_verified,distemper_vet_exemption,group_housing_consent,photo_social_consent,handling_notes,date_of_birth
+PET-2001,CLI-1001,Thomas,PT-7D8C5C (Thomas),Feline,Maine Coon,21.9,2028-08-24,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2023-06-05
+PET-2002,CLI-1001,Thomas,PT-BA3E75 (Thomas),Feline,Domestic Shorthair,10.5,2028-08-04,True,False,True,True,Double-latch protocol - agile jumper,2025-12-22
+PET-2003,CLI-1002,Dale,PT-FCD2EB (Dale),Canine,French Bulldog,20.2,2028-09-07,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2020-11-15
+PET-2004,CLI-1002,Sherry,PT-97DB4F (Sherry),Feline,Maine Coon,16.7,2027-06-21,True,False,True,False,Blind left eye - approach from right,2020-07-05
+PET-2005,CLI-1003,Andrea,PT-88B16A (Andrea),Canine,Chihuahua,7.0,2027-08-08,True,False,True,False,Double-latch protocol - agile jumper,2024-02-08
+PET-2006,CLI-1003,Lori,PT-252081 (Lori),Canine,Labrador Mix,55.4,2027-02-28,True,False,True,False,Mobility support - use low-entry mat and ramp,2023-09-08
+PET-2007,CLI-1004,Paula,PT-10E22B (Paula),Canine,Golden Retriever,68.2,2027-07-07,True,False,False,True,Double-latch protocol - agile jumper,2018-01-31
+PET-2008,CLI-1004,Kristin,PT-A1B758 (Kristin),Canine,Labrador Mix,51.4,2027-05-06,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2026-01-13
+PET-2009,CLI-1005,Shannon,PT-327DAA (Shannon),Feline,Maine Coon,14.3,2027-05-02,True,False,True,False,Blind left eye - approach from right,2021-11-25
+PET-2010,CLI-1005,Karen,PT-A20D67 (Karen),Feline,Maine Coon,21.6,2028-06-19,True,False,True,True,Mobility support - use low-entry mat and ramp,2025-12-23
+PET-2011,CLI-1006,Katherine,PT-AFEDD2 (Katherine),Feline,Maine Coon,17.8,2028-02-05,True,False,True,False,Double-latch protocol - agile jumper,2020-06-24
+PET-2012,CLI-1006,Brittany,PT-6A5CB7 (Brittany),Feline,Domestic Shorthair,11.0,2028-10-12,True,False,True,True,Double-latch protocol - agile jumper,2022-06-27
+PET-2013,CLI-1007,Michelle,PT-5C712F (Michelle),Canine,French Bulldog,20.0,2028-10-28,True,False,True,True,Blind left eye - approach from right,2025-12-22
+PET-2014,CLI-1007,David,PT-9F52D6 (David),Canine,French Bulldog,24.8,2028-04-12,True,False,True,True,Double-latch protocol - agile jumper,2020-05-04
+PET-2015,CLI-1008,Cheryl,PT-EF245C (Cheryl),Feline,Domestic Shorthair,14.1,2028-02-07,True,False,True,False,Mobility support - use low-entry mat and ramp,2023-07-01
+PET-2016,CLI-1008,Jaclyn,PT-01EF14 (Jaclyn),Canine,Chihuahua,13.5,2028-06-12,True,False,False,True,Blind left eye - approach from right,2022-10-06
+PET-2017,CLI-1009,James,PT-2C809B (James),Canine,Labrador Mix,53.0,2028-02-20,True,False,True,True,Double-latch protocol - agile jumper,2020-06-28
+PET-2018,CLI-1009,Carmen,PT-8F408C (Carmen),Feline,Domestic Shorthair,12.0,2027-04-20,True,False,True,False,Mobility support - use low-entry mat and ramp,2023-01-27
+PET-2019,CLI-1010,Matthew,PT-7C98C0 (Matthew),Feline,Maine Coon,21.2,2027-05-10,True,False,False,False,Standard intake - friendly with staff,2017-06-04
+PET-2020,CLI-1010,Douglas,PT-4D29C4 (Douglas),Canine,Golden Retriever,69.3,2028-05-07,True,False,True,False,Double-latch protocol - agile jumper,2025-12-15
+PET-2021,CLI-1011,David,PT-93354B (David),Feline,Maine Coon,19.2,2028-06-03,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2017-05-24
+PET-2022,CLI-1011,Destiny,PT-89E464 (Destiny),Canine,French Bulldog,19.2,2027-07-21,True,False,True,False,Standard intake - friendly with staff,2023-11-02
+PET-2023,CLI-1012,Kelli,PT-076F6A (Kelli),Canine,Golden Retriever,70.7,2028-10-07,True,False,True,False,Double-latch protocol - agile jumper,2021-05-01
+PET-2024,CLI-1012,Kimberly,PT-F38999 (Kimberly),Canine,French Bulldog,21.8,2027-12-25,True,False,True,False,Double-latch protocol - agile jumper,2020-01-14
+PET-2025,CLI-1013,Robert,PT-3AB828 (Robert),Canine,French Bulldog,22.6,2027-12-16,True,False,True,False,Blind left eye - approach from right,2018-08-09
+PET-2026,CLI-1013,Tom,PT-755A64 (Tom),Canine,Labrador Mix,52.7,2027-05-26,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2021-04-21
+PET-2027,CLI-1014,Donald,PT-3234FF (Donald),Canine,Labrador Mix,51.1,2028-02-27,True,False,True,False,Blind left eye - approach from right,2026-01-15
+PET-2028,CLI-1014,Cynthia,PT-333F9F (Cynthia),Canine,German Shepherd,80.2,2027-10-30,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2026-01-17
+PET-2029,CLI-1015,Joseph,PT-B5BDCB (Joseph),Canine,Labrador Mix,58.8,2028-07-26,True,False,True,False,Blind left eye - approach from right,2017-09-23
+PET-2030,CLI-1015,Daniel,PT-1F4794 (Daniel),Canine,Labrador Mix,51.7,2028-03-20,True,False,False,True,Barrier reactive - cover kennel front during walk-bys,2023-03-05
+PET-2031,CLI-1016,Malik,PT-01F908 (Malik),Canine,Chihuahua,14.3,2027-03-23,True,False,True,True,Mobility support - use low-entry mat and ramp,2017-05-28
+PET-2032,CLI-1016,Robert,PT-17CFD9 (Robert),Canine,German Shepherd,86.2,2027-07-20,True,False,False,True,Blind left eye - approach from right,2024-01-21
+PET-2033,CLI-1017,Isaac,PT-8F8E39 (Isaac),Feline,Domestic Shorthair,14.6,2028-08-27,True,False,True,False,Mobility support - use low-entry mat and ramp,2022-09-14
+PET-2034,CLI-1017,Morgan,PT-B52883 (Morgan),Feline,Domestic Shorthair,7.3,2028-05-22,False,True,False,True,Blind left eye - approach from right,2018-09-25
+PET-2035,CLI-1018,Michele,PT-8EA946 (Michele),Feline,Domestic Shorthair,12.9,2027-11-24,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2021-08-06
+PET-2036,CLI-1018,Daniel,PT-CD58DE (Daniel),Canine,French Bulldog,19.1,2027-03-15,True,False,True,False,Standard intake - friendly with staff,2022-10-24
+PET-2037,CLI-1019,Melissa,PT-7E93AC (Melissa),Feline,Domestic Shorthair,13.5,2028-07-12,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2017-08-01
+PET-2038,CLI-1019,Erika,PT-073F71 (Erika),Feline,Maine Coon,14.5,2028-08-01,True,False,True,True,Blind left eye - approach from right,2023-04-12
+PET-2039,CLI-1020,Stephanie,PT-25BC97 (Stephanie),Canine,Golden Retriever,64.1,2027-05-01,True,False,True,True,Blind left eye - approach from right,2017-11-03
+PET-2040,CLI-1020,Jessica,PT-09D561 (Jessica),Canine,French Bulldog,20.5,2028-01-10,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2022-12-28
+PET-2041,CLI-1021,Patricia,PT-AC990E (Patricia),Canine,Golden Retriever,64.2,2027-06-12,True,False,False,True,Barrier reactive - cover kennel front during walk-bys,2023-11-18
+PET-2042,CLI-1021,Natalie,PT-8C9785 (Natalie),Feline,Maine Coon,20.2,2027-12-26,True,False,True,True,Blind left eye - approach from right,2025-12-29
+PET-2043,CLI-1022,Andrea,PT-0CB561 (Andrea),Canine,Golden Retriever,71.3,2028-06-22,True,False,True,False,Mobility support - use low-entry mat and ramp,2020-07-17
+PET-2044,CLI-1022,Justin,PT-27933C (Justin),Canine,German Shepherd,78.7,2027-02-20,True,False,True,True,Standard intake - friendly with staff,2020-12-21
+PET-2045,CLI-1023,Michael,PT-BC459D (Michael),Canine,Chihuahua,13.4,2028-09-29,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2026-01-11
+PET-2046,CLI-1023,Connie,PT-7E4480 (Connie),Feline,Domestic Shorthair,11.8,2028-01-15,False,True,False,True,Double-latch protocol - agile jumper,2020-07-30
+PET-2047,CLI-1024,Heather,PT-A4933B (Heather),Canine,Chihuahua,10.8,2028-05-26,True,False,True,True,Mobility support - use low-entry mat and ramp,2026-01-18
+PET-2048,CLI-1024,Jonathan,PT-41B3EF (Jonathan),Canine,Labrador Mix,59.4,2027-04-09,True,False,True,False,Blind left eye - approach from right,2020-11-22
+PET-2049,CLI-1025,Carlos,PT-F791C6 (Carlos),Canine,Chihuahua,14.0,2028-10-14,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2023-05-26
+PET-2050,CLI-1025,Mark,PT-A1C272 (Mark),Feline,Domestic Shorthair,12.6,2027-06-03,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2021-07-02
+PET-2051,CLI-1026,Brian,PT-2BE6BB (Brian),Feline,Maine Coon,14.6,2027-11-06,True,False,True,False,Double-latch protocol - agile jumper,2021-07-16
+PET-2052,CLI-1026,Kimberly,PT-4EEBC3 (Kimberly),Feline,Maine Coon,16.7,2028-10-27,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2020-05-31
+PET-2053,CLI-1027,Joshua,PT-5E893B (Joshua),Feline,Maine Coon,15.5,2027-03-02,True,False,True,False,Double-latch protocol - agile jumper,2020-10-25
+PET-2054,CLI-1027,Anthony,PT-291C38 (Anthony),Feline,Maine Coon,23.0,2027-12-29,True,False,True,True,Blind left eye - approach from right,2018-06-10
+PET-2055,CLI-1028,Amanda,PT-E0C605 (Amanda),Canine,Chihuahua,6.7,2028-08-01,True,False,True,False,Mobility support - use low-entry mat and ramp,2023-06-27
+PET-2056,CLI-1028,Julie,PT-662F95 (Julie),Canine,Labrador Mix,59.7,2028-01-20,True,False,False,False,Blind left eye - approach from right,2023-03-19
+PET-2057,CLI-1029,Brittany,PT-58F812 (Brittany),Canine,French Bulldog,23.6,2028-10-27,True,False,False,False,Blind left eye - approach from right,2020-02-23
+PET-2058,CLI-1029,Tamara,PT-89380B (Tamara),Feline,Maine Coon,17.9,2028-04-29,True,False,False,False,Double-latch protocol - agile jumper,2024-01-20
+PET-2059,CLI-1030,Kevin,PT-1053D1 (Kevin),Canine,Golden Retriever,69.5,2028-10-01,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2020-02-03
+PET-2060,CLI-1030,Dana,PT-2F3E75 (Dana),Canine,French Bulldog,27.9,2028-07-30,True,False,False,False,Double-latch protocol - agile jumper,2021-08-09
+PET-2061,CLI-1031,Brittany,PT-8F1696 (Brittany),Feline,Maine Coon,22.6,2028-01-24,True,False,True,True,Standard intake - friendly with staff,2018-11-12
+PET-2062,CLI-1031,Savannah,PT-66DC58 (Savannah),Canine,Chihuahua,10.2,2028-02-06,True,False,False,True,Mobility support - use low-entry mat and ramp,2023-06-06
+PET-2063,CLI-1032,Caleb,PT-7A3D41 (Caleb),Canine,Labrador Mix,54.4,2027-02-28,True,False,True,True,Blind left eye - approach from right,2022-11-06
+PET-2064,CLI-1032,Cynthia,PT-E3E99C (Cynthia),Canine,Chihuahua,11.1,2027-07-10,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2023-09-28
+PET-2065,CLI-1033,Curtis,PT-1B7D29 (Curtis),Canine,Golden Retriever,68.9,2027-05-29,False,True,True,True,Barrier reactive - cover kennel front during walk-bys,2017-09-09
+PET-2066,CLI-1033,Aaron,PT-7C484D (Aaron),Canine,Labrador Mix,54.1,2027-05-10,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2024-05-19
+PET-2067,CLI-1034,Angel,PT-B65256 (Angel),Canine,Golden Retriever,64.9,2028-01-14,True,False,True,False,Double-latch protocol - agile jumper,2020-07-20
+PET-2068,CLI-1034,Lori,PT-2B4A58 (Lori),Canine,Chihuahua,6.4,2027-08-13,True,False,False,False,Deaf - use gentle floor tap and visual hand signals,2025-12-24
+PET-2069,CLI-1035,Timothy,PT-DC81EB (Timothy),Canine,Labrador Mix,52.6,2027-09-29,True,False,True,False,Standard intake - friendly with staff,2021-02-26
+PET-2070,CLI-1035,Jose,PT-8C16FB (Jose),Canine,Labrador Mix,58.2,2027-06-13,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2020-10-27
+PET-2071,CLI-1036,Lauren,PT-49A087 (Lauren),Canine,Golden Retriever,68.0,2028-05-30,True,False,True,True,Standard intake - friendly with staff,2020-06-04
+PET-2072,CLI-1036,Diana,PT-437DFC (Diana),Canine,Chihuahua,7.1,2027-10-18,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2018-06-29
+PET-2073,CLI-1037,Austin,PT-E8FB83 (Austin),Canine,Golden Retriever,67.2,2027-06-24,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2017-12-16
+PET-2074,CLI-1037,Mindy,PT-EE13CA (Mindy),Feline,Maine Coon,21.2,2027-09-18,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2021-02-24
+PET-2075,CLI-1038,Melinda,PT-11B0CF (Melinda),Feline,Domestic Shorthair,7.7,2027-10-27,True,False,True,False,Blind left eye - approach from right,2023-07-15
+PET-2076,CLI-1038,Katie,PT-B2D46F (Katie),Feline,Domestic Shorthair,14.4,2028-07-23,True,False,True,True,Mobility support - use low-entry mat and ramp,2021-09-19
+PET-2077,CLI-1039,Justin,PT-30F03A (Justin),Canine,Labrador Mix,53.3,2028-03-28,True,False,True,False,Blind left eye - approach from right,2018-04-07
+PET-2078,CLI-1039,Jennifer,PT-438F0C (Jennifer),Feline,Domestic Shorthair,15.4,2028-04-26,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2022-02-28
+PET-2079,CLI-1040,Bryan,PT-03326F (Bryan),Canine,German Shepherd,79.0,2027-01-31,True,False,False,False,Double-latch protocol - agile jumper,2020-10-20
+PET-2080,CLI-1040,Alexandra,PT-0895DA (Alexandra),Canine,German Shepherd,84.6,2027-06-04,False,True,True,False,Double-latch protocol - agile jumper,2020-09-03
+PET-2081,CLI-1041,Max,PT-1EBFE4 (Max),Canine,Chihuahua,11.0,2027-05-19,True,False,False,False,Double-latch protocol - agile jumper,2022-11-17
+PET-2082,CLI-1041,Nicole,PT-FF9E62 (Nicole),Canine,Chihuahua,10.8,2028-01-31,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2020-10-14
+PET-2083,CLI-1042,Matthew,PT-EBDB38 (Matthew),Feline,Domestic Shorthair,10.2,2028-06-04,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2023-01-15
+PET-2084,CLI-1042,Julie,PT-500633 (Julie),Canine,Golden Retriever,69.4,2027-11-27,True,False,True,True,Standard intake - friendly with staff,2018-02-17
+PET-2085,CLI-1043,Calvin,PT-66B125 (Calvin),Feline,Maine Coon,17.0,2027-12-03,True,False,False,False,Standard intake - friendly with staff,2021-09-29
+PET-2086,CLI-1043,Dalton,PT-E6A7A1 (Dalton),Canine,French Bulldog,21.0,2027-07-29,True,False,True,False,Mobility support - use low-entry mat and ramp,2020-06-25
+PET-2087,CLI-1044,Brenda,PT-A32019 (Brenda),Canine,Labrador Mix,55.1,2028-08-01,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2018-12-05
+PET-2088,CLI-1044,Paul,PT-1E098E (Paul),Canine,French Bulldog,20.0,2027-05-29,True,False,True,True,Standard intake - friendly with staff,2022-07-07
+PET-2089,CLI-1045,Douglas,PT-954C7B (Douglas),Feline,Maine Coon,21.1,2028-03-02,False,True,True,False,Mobility support - use low-entry mat and ramp,2026-01-15
+PET-2090,CLI-1045,Bobby,PT-DD1BFA (Bobby),Feline,Domestic Shorthair,7.2,2027-11-19,True,False,True,False,Mobility support - use low-entry mat and ramp,2025-12-30
+PET-2091,CLI-1046,Dawn,PT-65B7EE (Dawn),Feline,Domestic Shorthair,14.5,2027-03-23,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2026-01-22
+PET-2092,CLI-1046,Ricardo,PT-1D845B (Ricardo),Feline,Domestic Shorthair,15.4,2028-10-12,True,False,True,True,Standard intake - friendly with staff,2023-05-05
+PET-2093,CLI-1047,Joshua,PT-EA081E (Joshua),Canine,Chihuahua,14.2,2028-06-02,True,False,True,True,Standard intake - friendly with staff,2024-06-29
+PET-2094,CLI-1047,Aaron,PT-9D7A10 (Aaron),Canine,German Shepherd,85.0,2027-06-10,True,False,True,False,Double-latch protocol - agile jumper,2021-11-26
+PET-2095,CLI-1048,James,PT-57588F (James),Canine,Chihuahua,10.2,2027-12-25,True,False,True,False,Standard intake - friendly with staff,2026-01-05
+PET-2096,CLI-1048,Antonio,PT-677AF6 (Antonio),Canine,Golden Retriever,65.7,2028-02-02,True,False,True,True,Standard intake - friendly with staff,2021-08-14
+PET-2097,CLI-1049,Steve,PT-8756DB (Steve),Canine,German Shepherd,83.2,2028-08-17,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2018-12-01
+PET-2098,CLI-1049,Justin,PT-5AD32C (Justin),Canine,Golden Retriever,66.7,2028-08-08,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2022-08-26
+PET-2099,CLI-1050,Michael,PT-1CB2B1 (Michael),Canine,Labrador Mix,54.1,2027-06-19,True,False,True,True,Mobility support - use low-entry mat and ramp,2018-09-19
+PET-2100,CLI-1050,Kevin,PT-7B93FD (Kevin),Canine,German Shepherd,84.1,2028-09-23,True,False,True,False,Blind left eye - approach from right,2017-11-01
+PET-2101,CLI-1051,Thomas,PT-F5CFCF (Thomas),Canine,French Bulldog,25.8,2028-05-29,True,False,True,True,Mobility support - use low-entry mat and ramp,2025-12-17
+PET-2102,CLI-1051,Shawn,PT-094328 (Shawn),Canine,German Shepherd,85.2,2027-03-21,True,False,False,False,Blind left eye - approach from right,2023-12-29
+PET-2103,CLI-1052,Matthew,PT-D83F51 (Matthew),Feline,Domestic Shorthair,9.5,2027-03-05,True,False,False,True,Deaf - use gentle floor tap and visual hand signals,2023-09-21
+PET-2104,CLI-1052,Jerry,PT-6CDB03 (Jerry),Canine,Chihuahua,9.0,2027-05-15,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2022-09-16
+PET-2105,CLI-1053,Mark,PT-559223 (Mark),Feline,Domestic Shorthair,14.4,2027-12-19,True,False,True,True,Double-latch protocol - agile jumper,2020-10-25
+PET-2106,CLI-1053,Dustin,PT-F69099 (Dustin),Feline,Maine Coon,14.4,2028-04-19,True,False,True,True,Double-latch protocol - agile jumper,2023-06-08
+PET-2107,CLI-1054,Erin,PT-86869B (Erin),Canine,French Bulldog,27.4,2027-12-18,True,False,True,False,Standard intake - friendly with staff,2026-01-22
+PET-2108,CLI-1054,Jeanette,PT-566433 (Jeanette),Canine,German Shepherd,82.5,2028-03-26,True,False,True,True,Standard intake - friendly with staff,2021-12-28
+PET-2109,CLI-1055,Brian,PT-894BBA (Brian),Canine,German Shepherd,85.6,2028-06-17,True,False,False,False,Double-latch protocol - agile jumper,2022-02-15
+PET-2110,CLI-1055,Wanda,PT-DD8F20 (Wanda),Canine,Chihuahua,6.1,2028-02-05,True,False,True,False,Mobility support - use low-entry mat and ramp,2018-07-31
+PET-2111,CLI-1056,Andrew,PT-A513EC (Andrew),Feline,Domestic Shorthair,11.7,2028-08-02,True,False,False,True,Double-latch protocol - agile jumper,2017-12-15
+PET-2112,CLI-1056,Melissa,PT-037552 (Melissa),Feline,Domestic Shorthair,15.0,2028-04-17,True,False,True,True,Double-latch protocol - agile jumper,2020-10-16
+PET-2113,CLI-1057,Marcus,PT-97B4C0 (Marcus),Canine,Labrador Mix,51.4,2028-05-28,True,False,True,False,Standard intake - friendly with staff,2022-06-14
+PET-2114,CLI-1057,Jeremiah,PT-9B7D55 (Jeremiah),Canine,German Shepherd,79.1,2027-08-30,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2020-03-13
+PET-2115,CLI-1058,Victor,PT-E43617 (Victor),Feline,Domestic Shorthair,7.1,2028-07-23,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2018-04-01
+PET-2116,CLI-1058,Alexander,PT-88102E (Alexander),Feline,Maine Coon,22.5,2027-08-21,True,False,True,False,Blind left eye - approach from right,2017-11-29
+PET-2117,CLI-1059,Hannah,PT-85D1DD (Hannah),Canine,German Shepherd,84.8,2028-04-20,True,False,True,True,Standard intake - friendly with staff,2021-01-14
+PET-2118,CLI-1059,Alexander,PT-E3334D (Alexander),Canine,Chihuahua,8.9,2027-09-07,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2023-06-03
+PET-2119,CLI-1060,Tina,PT-0C6617 (Tina),Feline,Maine Coon,16.9,2028-01-03,True,False,True,True,Double-latch protocol - agile jumper,2023-03-19
+PET-2120,CLI-1060,Daniel,PT-A6F8D8 (Daniel),Canine,German Shepherd,79.7,2027-09-12,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2020-01-07
+PET-2121,CLI-1080,Hannah,PT-96402E (Hannah),Canine,Chihuahua,9.7,2027-11-06,True,False,False,False,Double-latch protocol - agile jumper,2024-04-14
+PET-2122,CLI-1012,Tyler,PT-D8EA00 (Tyler),Feline,Domestic Shorthair,7.4,2028-05-19,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2022-09-22
+PET-2123,CLI-1114,Michelle,PT-D2978D (Michelle),Canine,Labrador Mix,55.6,2028-04-02,True,False,True,False,Standard intake - friendly with staff,2024-05-25
+PET-2124,CLI-1091,Olivia,PT-BF5D33 (Olivia),Canine,Golden Retriever,68.7,2027-12-29,True,False,False,False,Blind left eye - approach from right,2022-08-30
+PET-2125,CLI-1034,Alexander,PT-36A2AB (Alexander),Canine,Labrador Mix,57.1,2027-11-16,True,False,False,False,Barrier reactive - cover kennel front during walk-bys,2025-12-14
+PET-2126,CLI-1036,Shaun,PT-DE2252 (Shaun),Canine,Chihuahua,14.4,2027-04-16,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2021-03-20
+PET-2127,CLI-1103,Rachel,PT-9E9341 (Rachel),Canine,German Shepherd,81.6,2027-05-05,True,False,True,False,Mobility support - use low-entry mat and ramp,2025-12-20
+PET-2128,CLI-1089,David,PT-A69539 (David),Canine,Golden Retriever,70.6,2027-03-27,True,False,False,True,Double-latch protocol - agile jumper,2018-05-19
+PET-2129,CLI-1041,Taylor,PT-8FD67A (Taylor),Feline,Domestic Shorthair,8.2,2027-03-23,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2017-12-23
+PET-2130,CLI-1099,David,PT-8E1EB0 (David),Canine,Golden Retriever,65.8,2027-07-08,True,False,True,True,Standard intake - friendly with staff,2017-08-08
+PET-2131,CLI-1048,Jessica,PT-F6F44E (Jessica),Canine,Chihuahua,5.8,2028-07-20,True,False,False,False,Barrier reactive - cover kennel front during walk-bys,2021-02-06
+PET-2132,CLI-1089,Maria,PT-244BE3 (Maria),Canine,Labrador Mix,57.2,2028-04-04,True,False,False,False,Standard intake - friendly with staff,2026-01-03
+PET-2133,CLI-1115,Lisa,PT-F6CFAF (Lisa),Canine,Golden Retriever,66.8,2027-04-25,True,False,True,True,Standard intake - friendly with staff,2017-12-21
+PET-2134,CLI-1032,Justin,PT-6304BA (Justin),Canine,Labrador Mix,53.2,2027-12-08,True,False,True,True,Standard intake - friendly with staff,2018-07-10
+PET-2135,CLI-1001,Morgan,PT-7A9D11 (Morgan),Canine,German Shepherd,79.5,2028-04-27,True,False,False,False,Barrier reactive - cover kennel front during walk-bys,2026-01-13
+PET-2136,CLI-1013,Brian,PT-09DAA2 (Brian),Canine,German Shepherd,86.2,2028-09-26,True,False,True,True,Standard intake - friendly with staff,2022-05-08
+PET-2137,CLI-1114,Nathaniel,PT-59BA3C (Nathaniel),Canine,French Bulldog,22.8,2027-05-05,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2026-01-07
+PET-2138,CLI-1003,Ashley,PT-37BFF8 (Ashley),Feline,Maine Coon,17.1,2027-07-26,True,False,True,True,Blind left eye - approach from right,2024-04-09
+PET-2139,CLI-1077,John,PT-B29CFB (John),Feline,Maine Coon,18.6,2027-08-12,True,False,True,True,Blind left eye - approach from right,2024-04-23
+PET-2140,CLI-1063,Christopher,PT-5B3C74 (Christopher),Feline,Domestic Shorthair,14.7,2027-06-04,True,False,True,True,Blind left eye - approach from right,2026-01-28
+PET-2141,CLI-1105,Jacob,PT-EAD2EF (Jacob),Canine,Labrador Mix,58.7,2027-05-18,True,False,False,False,Standard intake - friendly with staff,2022-04-11
+PET-2142,CLI-1086,James,PT-99991E (James),Canine,Chihuahua,9.7,2027-10-23,True,False,True,False,Standard intake - friendly with staff,2022-10-18
+PET-2143,CLI-1055,Tanya,PT-DCC200 (Tanya),Canine,Chihuahua,14.2,2028-01-02,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2020-10-20
+PET-2144,CLI-1101,Adam,PT-38CFF5 (Adam),Feline,Maine Coon,18.7,2027-12-20,False,True,True,True,Deaf - use gentle floor tap and visual hand signals,2017-12-05
+PET-2145,CLI-1071,Deanna,PT-3B6224 (Deanna),Feline,Domestic Shorthair,7.8,2028-05-10,True,False,False,True,Barrier reactive - cover kennel front during walk-bys,2021-11-28
+PET-2146,CLI-1034,Eric,PT-A9E8BC (Eric),Canine,French Bulldog,26.3,2028-03-21,True,False,True,True,Mobility support - use low-entry mat and ramp,2020-06-06
+PET-2147,CLI-1104,Joseph,PT-450FFA (Joseph),Canine,French Bulldog,24.2,2028-10-17,False,True,True,True,Standard intake - friendly with staff,2022-09-21
+PET-2148,CLI-1068,Joseph,PT-46477D (Joseph),Feline,Domestic Shorthair,15.0,2027-12-13,True,False,True,True,Standard intake - friendly with staff,2024-01-22
+PET-2149,CLI-1096,Crystal,PT-F0F8C0 (Crystal),Canine,German Shepherd,79.2,2027-09-16,True,False,False,True,Double-latch protocol - agile jumper,2020-05-10
+PET-2150,CLI-1103,Darrell,PT-FA7A09 (Darrell),Canine,Labrador Mix,56.7,2028-02-25,True,False,True,True,Mobility support - use low-entry mat and ramp,2021-02-17
+PET-2151,CLI-1067,Rodney,PT-E07202 (Rodney),Canine,Labrador Mix,57.0,2027-12-01,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2018-11-28
+PET-2152,CLI-1117,Mark,PT-7F02BA (Mark),Canine,Labrador Mix,51.5,2027-09-23,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2023-07-01
+PET-2153,CLI-1111,Jamie,PT-98B19C (Jamie),Canine,French Bulldog,22.5,2028-04-21,True,False,True,True,Double-latch protocol - agile jumper,2022-01-06
+PET-2154,CLI-1061,Benjamin,PT-21010C (Benjamin),Canine,Labrador Mix,59.5,2028-05-23,True,False,True,True,Double-latch protocol - agile jumper,2022-07-28
+PET-2155,CLI-1066,Omar,PT-FBCA2A (Omar),Canine,French Bulldog,19.9,2028-03-17,True,False,True,True,Standard intake - friendly with staff,2026-01-26
+PET-2156,CLI-1025,Philip,PT-BD836E (Philip),Canine,Labrador Mix,59.6,2028-05-10,True,False,True,True,Blind left eye - approach from right,2020-07-09
+PET-2157,CLI-1028,Sydney,PT-FE279D (Sydney),Canine,Labrador Mix,54.6,2028-09-14,True,False,True,False,Blind left eye - approach from right,2021-04-25
+PET-2158,CLI-1034,Jason,PT-5011F9 (Jason),Canine,French Bulldog,20.1,2028-03-09,True,False,False,False,Standard intake - friendly with staff,2023-01-25
+PET-2159,CLI-1009,Maria,PT-8F40B8 (Maria),Canine,French Bulldog,26.8,2027-06-01,True,False,True,True,Barrier reactive - cover kennel front during walk-bys,2020-07-23
+PET-2160,CLI-1025,Carrie,PT-D56D82 (Carrie),Feline,Domestic Shorthair,11.4,2028-05-29,True,False,True,True,Blind left eye - approach from right,2020-06-28
+PET-2161,CLI-1098,Sheri,PT-2D3450 (Sheri),Feline,Maine Coon,16.4,2028-02-08,True,False,True,False,Mobility support - use low-entry mat and ramp,2026-01-07
+PET-2162,CLI-1047,Noah,PT-3A499D (Noah),Canine,Golden Retriever,69.4,2028-03-21,True,False,False,True,Standard intake - friendly with staff,2023-05-14
+PET-2163,CLI-1042,Michael,PT-03D211 (Michael),Canine,German Shepherd,80.0,2027-03-13,True,False,True,True,Blind left eye - approach from right,2020-07-20
+PET-2164,CLI-1023,Heather,PT-EFA2C8 (Heather),Canine,German Shepherd,78.0,2027-07-11,True,False,True,True,Standard intake - friendly with staff,2018-03-11
+PET-2165,CLI-1035,Robert,PT-066DF7 (Robert),Canine,Labrador Mix,59.1,2027-10-13,True,False,False,True,Deaf - use gentle floor tap and visual hand signals,2017-10-28
+PET-2166,CLI-1015,Emily,PT-ED1ACF (Emily),Canine,Labrador Mix,51.2,2027-09-06,True,False,False,False,Double-latch protocol - agile jumper,2026-01-07
+PET-2167,CLI-1082,Tony,PT-B697F0 (Tony),Canine,Golden Retriever,71.4,2027-06-14,True,False,True,True,Blind left eye - approach from right,2020-08-12
+PET-2168,CLI-1023,Brandi,PT-8AFCC2 (Brandi),Canine,French Bulldog,25.3,2028-02-20,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2023-08-19
+PET-2169,CLI-1051,Connie,PT-5B63FF (Connie),Canine,Golden Retriever,66.6,2027-12-08,True,False,False,False,Barrier reactive - cover kennel front during walk-bys,2020-06-12
+PET-2170,CLI-1067,Stephen,PT-0DB8A3 (Stephen),Feline,Domestic Shorthair,9.9,2027-10-19,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2026-01-30
+PET-2171,CLI-1035,Joshua,PT-86C78A (Joshua),Feline,Maine Coon,22.1,2027-07-09,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2018-06-07
+PET-2172,CLI-1033,Kenneth,PT-5AB2D1 (Kenneth),Feline,Domestic Shorthair,12.7,2027-03-11,True,False,True,False,Standard intake - friendly with staff,2022-12-12
+PET-2173,CLI-1029,Sandra,PT-F9C7CF (Sandra),Canine,Labrador Mix,53.0,2028-02-04,True,False,True,False,Mobility support - use low-entry mat and ramp,2022-04-04
+PET-2174,CLI-1051,Daniel,PT-E1691E (Daniel),Canine,German Shepherd,86.5,2028-03-27,True,False,True,False,Deaf - use gentle floor tap and visual hand signals,2024-06-10
+PET-2175,CLI-1090,Billy,PT-BAB83D (Billy),Canine,French Bulldog,21.1,2028-10-07,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2017-05-29
+PET-2176,CLI-1014,Lisa,PT-1D9453 (Lisa),Canine,Golden Retriever,69.6,2028-03-15,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2020-04-12
+PET-2177,CLI-1107,Tanya,PT-4F3A07 (Tanya),Canine,Labrador Mix,53.7,2027-10-06,True,False,True,True,Deaf - use gentle floor tap and visual hand signals,2026-01-17
+PET-2178,CLI-1054,David,PT-4B8129 (David),Canine,Labrador Mix,53.2,2027-06-09,True,False,False,False,Double-latch protocol - agile jumper,2021-12-19
+PET-2179,CLI-1118,Marissa,PT-BDBB11 (Marissa),Canine,Golden Retriever,68.3,2028-09-27,True,False,False,False,Standard intake - friendly with staff,2021-11-30
+PET-2180,CLI-1053,Lori,PT-19D10F (Lori),Feline,Domestic Shorthair,9.7,2028-08-27,True,False,True,True,Double-latch protocol - agile jumper,2022-03-21
+PET-2181,CLI-1114,Mario,PT-778ACC (Mario),Canine,French Bulldog,24.2,2027-08-03,True,False,True,False,Barrier reactive - cover kennel front during walk-bys,2024-01-20
+PET-2182,CLI-1074,Michael,PT-770C6B (Michael),Canine,German Shepherd,80.2,2028-10-22,True,False,True,True,Standard intake - friendly with staff,2023-08-30
+PET-2183,CLI-1004,Faith,PT-8501A6 (Faith),Feline,Maine Coon,19.1,2028-06-24,True,False,True,True,Standard intake - friendly with staff,2018-10-27
+PET-2184,CLI-1023,Carol,PT-855217 (Carol),Feline,Maine Coon,18.6,2027-02-11,True,False,False,True,Standard intake - friendly with staff,2026-01-17
+PET-2185,CLI-1081,Antonio,PT-E6F509 (Antonio),Feline,Maine Coon,17.8,2028-10-23,True,False,True,False,Blind left eye - approach from right,2021-10-07
+PET-2186,CLI-1064,Katherine,PT-C9D015 (Katherine),Canine,Labrador Mix,52.3,2027-07-05,True,False,True,False,Blind left eye - approach from right,2021-04-28
+PET-2187,CLI-1009,John,PT-1C3C52 (John),Feline,Maine Coon,18.2,2028-04-09,True,False,False,False,Deaf - use gentle floor tap and visual hand signals,2017-11-03
+PET-2188,CLI-1027,Sarah,PT-2F4863 (Sarah),Canine,French Bulldog,24.7,2028-05-29,True,False,False,False,Mobility support - use low-entry mat and ramp,2020-09-08
+PET-2189,CLI-1021,Keith,PT-C18564 (Keith),Canine,Golden Retriever,66.6,2027-09-08,True,False,False,False,Deaf - use gentle floor tap and visual hand signals,2020-04-12
+PET-2190,CLI-1057,Joshua,PT-15EAC5 (Joshua),Feline,Domestic Shorthair,14.1,2028-03-08,False,True,True,False,Blind left eye - approach from right,2022-02-02
