@@ -144,6 +144,12 @@ SELECT
         WHEN p.weight_lbs <= 60 THEN 'Medium (26-60 lbs)'
         ELSE 'Large (> 60 lbs)'
     END AS weight_tier,
+    CASE 
+        WHEN p.date_of_birth IS NULL THEN 'Unknown'
+        WHEN p.date_of_birth > CURRENT_DATE - INTERVAL '1 year' THEN 'Puppy (< 1 yr)'
+        WHEN p.date_of_birth >= CURRENT_DATE - INTERVAL '7 years' THEN 'Adult (1-7 yrs)'
+        ELSE 'Senior (> 7 yrs)'
+    END AS life_stage,
     COUNT(DISTINCT p.pet_id) AS active_pet_count,
     COUNT(sb.booking_id) AS active_or_completed_bookings,
     COUNT(DISTINCT CASE 
@@ -166,7 +172,7 @@ LEFT JOIN service_bookings sb
     ON p.pet_id = sb.pet_id 
     AND sb.booking_status NOT IN ('Cancelled', 'No-Show')
 WHERE p.archived_at IS NULL
-GROUP BY p.species, weight_tier
+GROUP BY p.species, weight_tier, life_stage
 ORDER BY active_pet_count DESC;
 
 GRANT SELECT ON vw_partner_population_insights TO store_manager;
