@@ -52,3 +52,46 @@ To handle Thanksgiving and winter holiday surges without violating `XCHK_FACILIT
 | **Total Boarding Capacity** | **All Cohorts** | — | **42 footprints** | **50 pets** | **577.5** | **100.0%** |
 
 * **Holiday Surge & Multi-Pet Flexibility:** Medium and Large runs feature removable solid PVC dividers to combine adjacent runs for `is_multi_pet_booking = TRUE` family stays, supplemented by **6–8 fold-flat heavy-duty crates (`36"` Medium & `42"–48"` XL)** in the intake/grooming holding area during peak holiday check-in waves.
+
+---
+
+## 5. 3,500 Sq. Ft. Spatial Zoning & Holiday Capacity Blueprint
+
+The diagram below maps intake biosecurity gates (`vw_vaccine_compliance_audit`), cohort-segmented play yards (`facility_play_blocks`), and the 50-unit holiday boarding layout (`577.5` net enclosure sq. ft. + `322.5` sq. ft. sanitation aisles):
+
+```mermaid
+flowchart TB
+    subgraph INTAKE["1. Double-Gate Intake & Biosecurity (550 sq. ft. / 15.7%)"]
+        direction LR
+        LOBBY["<b>Double-Gate Check-In Lobby</b><br/>Holiday Surge Staging: 6–8 Fold-Flat Crates (36&quot;–48&quot;)"]
+        QA_GATE{"<b>Layer 4 QA Gate</b><br/>Rabies / Distemper & Weight Check"}
+        ISO["<b>Biosecurity Isolation Room</b><br/>Negative-Pressure / Vaccine Exceptions (n = 8)"]
+        MED["<b>Locked Med-Prep Station</b><br/>250 Active Med & Handling Alerts"]
+        LOBBY --> QA_GATE
+        QA_GATE -- "Flagged / Unverified" --> ISO
+        QA_GATE -- "Verified Clear" --> MED
+    end
+
+    subgraph PLAY["2. Cohort-Segmented Play & Enrichment Zones (2,050 sq. ft. / 58.6%)"]
+        direction LR
+        YARD_A["<b>Yard A: Small & Senior Low-Impact</b><br/>650 sq. ft. (18.6%) | Cushioned Non-Slip Rubber<br/>Small (&lt;= 25 lbs: 54.7%) &amp; Seniors (&gt; 7 yrs: 19.5%)<br/>Cap: max_pet_capacity = 8"]
+        YARD_BC["<b>Zones B &amp; C: Main Adult Play Yards</b><br/>1,100 sq. ft. (31.4%) | 6-ft Solid Acoustic Divider<br/>Medium (26–60 lbs) &amp; Large (&gt; 60 lbs) Adults<br/>90-Min Staggered Rotation Blocks"]
+        PUPPY["<b>Puppy Socialization Pen</b><br/>300 sq. ft. (8.6%) | Non-Porous Epoxy Drain Floor<br/>Puppies (&lt; 1 yr: 15.3% / 29 pets)<br/>Booster-Protected Visual Barrier"]
+    end
+
+    subgraph BOARD["3. Holiday Peak Boarding & Recovery Zone (900 sq. ft. / 25.7% — 50 Max Pets)"]
+        direction LR
+        SM_BANK["<b>Small Tier (26 Pets / 52%)</b><br/>8× Double-Tier Stacks (16) + 10× RUN-SM-01 (10)<br/>153.0 net sq. ft. | Enforces &lt;= 25.0 lbs QA Cap"]
+        MD_RUN["<b>Medium Tier (11 Pets / 22%)</b><br/>11× RUN-MD-01 (3' × 4.5')<br/>148.5 net sq. ft. | Convertible Multi-Pet Dividers"]
+        LG_SUITE["<b>Large &amp; XL Tier (13 Pets / 26%)</b><br/>9× RUN-LG-01 (4' × 5') + 4× SUITE-XL-01 (4' × 6')<br/>276.0 net sq. ft. | Quiet Senior &amp; Giant-Breed Wing"]
+        AISLES["<b>Sanitation &amp; Transfer Aisles</b><br/>322.5 sq. ft. (35.8%) | 4-ft Wide Drain Corridors"]
+    end
+
+    MED --> YARD_A
+    MED --> YARD_BC
+    MED --> PUPPY
+    YARD_A <--> SM_BANK
+    YARD_BC <--> MD_RUN
+    YARD_BC <--> LG_SUITE
+    PUPPY <--> SM_BANK
+```
