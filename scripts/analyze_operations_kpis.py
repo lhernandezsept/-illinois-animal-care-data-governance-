@@ -78,23 +78,36 @@ plt.savefig("diagrams/10_attrition_root_causes.png", dpi=200)
 plt.close()
 
 # --- CHART 3: Partner & Sponsor Population Profile (Zero-PII External View) ---
-active_pets["weight_tier"] = pd.cut(
-    active_pets["weight_lbs"],
-    bins=[0, 25, 60, 250],
-    labels=["Small (<= 25 lbs)", "Medium (26–60 lbs)", "Large (> 60 lbs)"]
-)
-tier_counts = active_pets["weight_tier"].value_counts().reindex(["Small (<= 25 lbs)", "Medium (26–60 lbs)", "Large (> 60 lbs)"])
+weight_labels = ["Small (<= 25 lbs)", "Medium (26–60 lbs)", "Large (> 60 lbs)"]
+stage_labels = ["Puppy (< 1 yr)", "Adult (1–7 yrs)", "Senior (> 7 yrs)"]
 
-fig, ax = plt.subplots(figsize=(7.5, 4.5))
+active_pets["weight_tier"] = pd.cut(active_pets["weight_lbs"], bins=[0, 25, 60, 250], labels=weight_labels)
+active_pets["date_of_birth"] = pd.to_datetime(active_pets["date_of_birth"])
+active_pets["age_years"] = (pd.Timestamp("2026-12-13") - active_pets["date_of_birth"]).dt.days / 365.25
+active_pets["life_stage"] = pd.cut(active_pets["age_years"], bins=[-1, 1, 7, 100], labels=stage_labels)
+
+ct_plot = pd.crosstab(active_pets["weight_tier"], active_pets["life_stage"]).reindex(index=weight_labels, columns=stage_labels, fill_value=0)
+ct_summary = pd.crosstab(active_pets["weight_tier"], active_pets["life_stage"], margins=True, margins_name="Total")
+
+print("\n=== Zero-PII Partner & Sponsor Population Snapshot (n = " + str(len(active_pets)) + ") ===")
+print(ct_summary.to_string())
+print()
+
+fig, ax = plt.subplots(figsize=(8.5, 4.8))
 colors = ["#0D9488", "#0284C7", "#4F46E5"]
-bars = ax.bar(tier_counts.index, tier_counts.values, color=colors, width=0.55)
-ax.set_title("Partner & Sponsor Snapshot: Active Pet Population by Weight Tier (n = 190)", fontsize=11.5, fontweight="bold", pad=12)
+ct_plot.plot(kind="bar", ax=ax, color=colors, width=0.72, edgecolor="none")
+ax.set_title("Partner & Sponsor Snapshot: Weight Tier × Life Stage (n = 190)", fontsize=11.5, fontweight="bold", pad=12)
 ax.set_ylabel("Active Pet Profiles")
+ax.set_xlabel("")
+ax.set_xticklabels(weight_labels, rotation=0)
+ax.legend(title="Life Stage", frameon=False)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
-for bar in bars:
-    pct = 100 * bar.get_height() / len(active_pets)
-    ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 1.5, f"{int(bar.get_height())} ({pct:.1f}%)", ha="center", fontsize=9.5, fontweight="bold")
+for container in ax.containers:
+    for bar in container:
+        h = bar.get_height()
+        if h > 0:
+            ax.text(bar.get_x() + bar.get_width()/2, h + 0.6, f"{int(h)}", ha="center", fontsize=8.5, fontweight="bold")
 plt.tight_layout()
 plt.savefig("diagrams/11_partner_population_tiers.png", dpi=200)
 plt.close()

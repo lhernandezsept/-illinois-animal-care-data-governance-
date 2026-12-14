@@ -70,6 +70,9 @@ for i in range(1, 191):
     token_hash = hashlib.sha256(pet_id.encode()).hexdigest()[:6].upper()
     pet_name = fake.first_name()
     distemper_ok = random.choices([True, False], weights=[0.95, 0.05])[0]
+    cohort = random.choices(["puppy", "adult", "senior"], weights=[0.15, 0.65, 0.20], k=1)[0]
+    age_days = random.randint(60, 364) if cohort == "puppy" else (random.randint(365, 2555) if cohort == "adult" else random.randint(2556, 5475))
+    dob_iso = (BASE_DATE - timedelta(days=age_days)).date().isoformat()
 
     pet_rec = {
         "pet_id": pet_id,
@@ -79,6 +82,7 @@ for i in range(1, 191):
         "species": species,
         "breed": breed,
         "weight_lbs": weight_lbs,
+        "date_of_birth": dob_iso,
         "rabies_exp_date": (BASE_DATE + timedelta(days=random.randint(60, 700))).date().isoformat(),
         "distemper_verified": distemper_ok,
         "distemper_vet_exemption": not distemper_ok,
