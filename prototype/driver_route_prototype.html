@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHISPA360 — Locked Driver Route Sequencer (Chicago)</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6f9; color: #1e293b; margin: 0; padding: 20px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .header { background: #1e293b; color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .pill { background: #16a34a; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
+    .stop { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .stop.active { border: 2px solid #2563eb; background: #eff6ff; }
+    .stop.done { background: #dcfce7; border-color: #86efac; opacity: 0.85; }
+    .stop.locked { background: #f8fafc; opacity: 0.6; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.84rem; margin-top: 8px; }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #e2e8f0; margin-right: 4px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h2 style="margin:0;">CHISPA360 — Locked Driver Route Manifest (AM Wave)</h2>
+      <div style="font-size:0.84rem;color:#cbd5e1;margin-top:4px;">Manifest: MAN-2026-1214-AM • Driver: STF-15 (Van #2 • 69°F) • Depot: Portage Park (60641)</div>
+    </div>
+    <span class="pill">🔒 ROUTE LOCKED BY SOLVER</span>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin-top:0;">Sequential Stop Queue (No Manual Reordering)</h3>
+      <div id="stopList"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Chicago North/Northwest Optimal Loop</h3>
+      <svg id="routeMap" viewBox="0 0 420 340" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"></svg>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:10px;">
+        <strong>Governance Rule:</strong> Driver only sees exact address and buzzer notes for the <em>current active stop</em>. Completing a stop automatically pushes Stage 2/4 updates to the client's pet profile.
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const STOPS = [
+  { seq: 1, hood: "Portage Park", addr: "4115 N Central Ave, 60634", pet: "Daisy (PET-508)", crate: "Medium Crate #4", note: "Senior - use van folding ramp", eta: "07:33 AM", mi: 0.35, x: 95, y: 155 },
+  { seq: 2, hood: "Jefferson Park", addr: "5340 N Milwaukee Ave, 60630", pet: "Buster (PET-505)", crate: "Medium Crate #1", note: "Friendly; buzzer #2B", eta: "07:45 AM", mi: 2.03, x: 90, y: 65 },
+  { seq: 3, hood: "Irving Park", addr: "3912 N Kedzie Ave, 60618", pet: "Cleo (PET-504)", crate: "Small Carrier (Upper)", note: "Keep carrier covered; quiet ride", eta: "08:04 AM", mi: 4.52, x: 235, y: 165 },
+  { seq: 4, hood: "Lakeview", addr: "3120 N Sheffield Ave, 60657", pet: "Duke (PET-507)", crate: "Large Crate #3", note: "High energy; double-clip harness", eta: "08:22 AM", mi: 3.74, x: 355, y: 215 },
+  { seq: 5, hood: "Logan Square", addr: "2618 N Milwaukee Ave, 60647", pet: "Mochi (PET-506)", crate: "Small Crate #2", note: "Motion sensitive - front middle rack", eta: "08:40 AM", mi: 3.60, x: 240, y: 255 },
+  { seq: 6, hood: "Portage Park (Depot)", addr: "4800 W Irving Park Rd, 60641", pet: "Facility Unload (All 5 Pets)", crate: "Intake Scan", note: "Verify rabies & hydration check", eta: "08:59 AM", mi: 4.44, x: 105, y: 162 }
+];
+let cur = 1;
+function completeStop() { if (cur <= STOPS.length) { cur++; render(); } }
+function render() {
+  document.getElementById("stopList").innerHTML = STOPS.map(s => {
+    const st = s.seq < cur ? "done" : s.seq === cur ? "active" : "locked";
+    return `<div class="stop ${st}">
+      <div style="display:flex;justify-content:space-between;font-weight:700;">
+        <span>Stop #${s.seq}: ${s.hood} — ${s.pet}</span>
+        <span>${s.seq < cur ? '✓ DONE' : s.eta}</span>
+      </div>
+      <div style="font-size:0.84rem;margin-top:4px;">${s.seq <= cur ? `📍 <strong>${s.addr}</strong> (${s.mi} mi)` : '🔒 Address hidden until prior stop completes'}</div>
+      ${s.seq === cur ? `<div style="margin-top:6px;"><span class="tag">${s.crate}</span><span class="tag">⚠️ ${s.note}</span></div><button class="btn" onclick="completeStop()">Confirm Pickup &amp; Sync Client Progress →</button>` : ''}
+    </div>`;
+  }).join("");
+
+  const pts = STOPS.map(s => `${s.x},${s.y}`).join(" ");
+  const nodes = STOPS.map(s => {
+    const fill = s.seq < cur ? "#16a34a" : s.seq === cur ? "#2563eb" : "#94a3b8";
+    return `<circle cx="${s.x}" cy="${s.y}" r="${s.seq===cur?9:6}" fill="${fill}" stroke="#fff" stroke-width="2"/><text x="${s.x+11}" y="${s.y+4}" font-size="11" font-weight="bold" fill="#1e293b">#${s.seq} ${s.hood.split(' ')[0]}</text>`;
+  }).join("");
+  document.getElementById("routeMap").innerHTML = `<polyline points="105,162 ${pts}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,4"/>${nodes}`;
+}
+render();
+</script>
+</body>
+</html>

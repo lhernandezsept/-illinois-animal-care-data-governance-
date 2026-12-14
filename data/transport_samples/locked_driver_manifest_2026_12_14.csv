@@ -1,0 +1,7 @@
+manifest_id,driver_staff_id,vehicle_id,stop_sequence,stop_type,booking_id,pet_id,pet_name,neighborhood,street_address,zip_code,latitude,longitude,crate_type,handling_flag,leg_miles,scheduled_eta
+MAN-2026-1214-AM,STF-15,VAN-02,1,PICKUP,BKG-2026-106,PET-506,Mochi,Logan Square,2618 N Milwaukee Ave,60647,41.9288,-87.7069,Small Crate #2,Motion sensitive - front middle rack,4.39,07:45 AM
+MAN-2026-1214-AM,STF-15,VAN-02,2,PICKUP,BKG-2026-107,PET-507,Duke,Lakeview,3120 N Sheffield Ave,60657,41.9384,-87.6541,Large Crate #3,High energy; double-clip harness,3.58,08:02 AM
+MAN-2026-1214-AM,STF-15,VAN-02,3,PICKUP,BKG-2026-104,PET-504,Cleo,Irving Park,3912 N Kedzie Ave,60618,41.9524,-87.7081,Small Carrier (Upper Rack),Keep carrier covered; quiet ride,3.76,08:20 AM
+MAN-2026-1214-AM,STF-15,VAN-02,4,PICKUP,BKG-2026-105,PET-505,Buster,Jefferson Park,5340 N Milwaukee Ave,60630,41.9785,-87.7689,Medium Crate #1,Friendly; buzzer #2B,4.62,08:40 AM
+MAN-2026-1214-AM,STF-15,VAN-02,5,PICKUP,BKG-2026-108,PET-508,Daisy,Portage Park,4115 N Central Ave,60634,41.9556,-87.7668,Medium Crate #4,Senior - use van folding ramp,2.03,08:52 AM
+MAN-2026-1214-AM,STF-15,VAN-02,6,FACILITY_DEPOT,ALL_WAVE_1,DEPOT,Facility Unload,Portage Park,4800 W Irving Park Rd,60641,41.9538,-87.7645,All Crates Unloaded,Verify intake scan & hydration,0.22,09:00 AM

@@ -1,0 +1,6 @@
+booking_id,pet_id,pet_name,species,crate_type,neighborhood,street_address,zip_code,latitude,longitude,window_start,window_end,rabies_verified,handling_flag
+BKG-2026-104,PET-504,Cleo,Cat,Small Carrier (Upper Rack),Irving Park,3912 N Kedzie Ave,60618,41.9524,-87.7081,07:30,09:30,TRUE,Keep carrier covered; quiet ride
+BKG-2026-105,PET-505,Buster,Dog,Medium Crate #1,Jefferson Park,5340 N Milwaukee Ave,60630,41.9785,-87.7689,07:30,09:30,TRUE,Friendly; buzzer #2B
+BKG-2026-106,PET-506,Mochi,Dog,Small Crate #2,Logan Square,2618 N Milwaukee Ave,60647,41.9288,-87.7069,07:30,09:30,TRUE,Motion sensitive - front middle rack
+BKG-2026-107,PET-507,Duke,Dog,Large Crate #3,Lakeview,3120 N Sheffield Ave,60657,41.9384,-87.6541,07:30,09:30,TRUE,High energy; double-clip harness
+BKG-2026-108,PET-508,Daisy,Dog,Medium Crate #4,Portage Park,4115 N Central Ave,60634,41.9556,-87.7668,07:30,09:30,TRUE,Senior - use van folding ramp
