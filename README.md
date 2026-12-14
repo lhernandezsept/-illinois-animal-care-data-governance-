@@ -20,6 +20,7 @@
 | **`facility_play_blocks`** (SQL) | [05_facility_play_blocks.sql](sql/05_facility_play_blocks.sql) | Layer 1 (`block_slot_id`) & Layer 4 Shift Handoff | Day-of-week play-yard rotation & `max_pet_capacity` caps |
 | **`deliverables/`** (Operations) | [facility_layout_and_capacity_proposal.md](deliverables/facility_layout_and_capacity_proposal.md) | `store_manager` Oversight & Biosecurity Zoning | `3,500 sq. ft.` spatial plan, materials & supply buffer |
 | **`deliverables/`** (Year 2 Growth) | [year_2_loyalty_and_growth_proposal.md](deliverables/year_2_loyalty_and_growth_proposal.md) | `vw_multi_pet_households` LTV & Tiered Rebates | Statistical hypothesis tests & Gold/Platinum ROI model |
+| **`deliverables/`** (Shift Runbook) | [peak_day_shift_operations_runbook.md](deliverables/peak_day_shift_operations_runbook.md) | `store_manager` & `Layer 4` Holiday SOP | Peak-day time-blocked staffing, QA gates & labor margin |
 
 ---
 
