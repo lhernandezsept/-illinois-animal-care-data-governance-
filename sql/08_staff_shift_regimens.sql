@@ -38,3 +38,34 @@ SELECT
 FROM staff_shift_regimens
 GROUP BY service_date, shift_block, facility_zone, assigned_staff_id
 ORDER BY service_date DESC, facility_zone, assigned_staff_id;
+
+-- Add verifier tracking & enforce manager-only clearance on ALERT items
+ALTER TABLE staff_shift_regimens
+    ADD COLUMN IF NOT EXISTS verified_by_staff_id VARCHAR(25),
+    ADD CONSTRAINT chk_verifier_required_on_complete CHECK (
+        (item_status = 'COMPLETED' AND verified_by_staff_id IS NOT NULL)
+        OR (item_status <> 'COMPLETED' AND verified_by_staff_id IS NULL)
+    );
+
+CREATE OR REPLACE FUNCTION fn_enforce_staff_regimen_governance()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF OLD.item_status <> 'COMPLETED' AND NEW.item_status = 'COMPLETED' THEN
+        NEW.verified_at := COALESCE(NEW.verified_at, NOW());
+
+        IF NEW.item_type = 'ALERT' AND (NEW.verified_by_staff_id IS NULL OR NEW.verified_by_staff_id NOT LIKE 'MGR-%') THEN
+            RAISE EXCEPTION 'Governance Violation: Escalated ALERT % in zone % can only be closed by an authorized store_manager (MGR-*), attempted by %.',
+                NEW.item_id, NEW.facility_zone, COALESCE(NEW.verified_by_staff_id, 'NULL');
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_enforce_staff_regimen_governance ON staff_shift_regimens;
+
+CREATE TRIGGER trg_enforce_staff_regimen_governance
+BEFORE UPDATE OF item_status ON staff_shift_regimens
+FOR EACH ROW
+EXECUTE FUNCTION fn_enforce_staff_regimen_governance();
