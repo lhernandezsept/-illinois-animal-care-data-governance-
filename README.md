@@ -2,7 +2,7 @@
 
 * **Project Domain:** Illinois Animal Care Services (Boarding, Daycare & Grooming Operations)
 * **Regulatory Scope:** Illinois Animal Welfare Act (`225 ILCS 605` / `8 Ill. Adm. Code § 25.120`), Illinois Animal Control Act, Illinois Veterinary Confidentiality Principles (`225 ILCS 115/25.17(e)`), and CAN-SPAM Act.
-* **Core Relational Tables:** `portfolio_clients.csv` (`1:N`) → `portfolio_pets.csv` (`1:N`) → `portfolio_service_bookings.csv`
+* **Core Relational Tables:** `portfolio_clients.csv` (`1:N`) → `portfolio_pets.csv` (`1:N`) → `portfolio_service_bookings.csv` & `portfolio_service_billings.csv`
 
 > **Executive Overview — Bridging Illinois Regulatory Governance with Physical Facility Capacity:**  
 > This repository models an end-to-end relational data governance architecture (`PostgreSQL` / `Supabase` + `Python`) built for Illinois animal care operations under **8 Ill. Adm. Code § 25.120**. Beyond enforcing 4-layer Row-Level Security, immunization gates, and enclosure weight caps (`RUN-SM-01 <= 25.0 lbs`), the pipeline aggregates operational records (`n = 190` active pets; `n = 282` stays) into a **Zero-PII 3×3 Weight Tier × Life Stage Snapshot** (`vw_partner_population_insights`). Grounded in statistical care-density testing (`r = -0.236, p < 0.0001`), these metrics directly inform our [3,500 Sq. Ft. Facility Layout & Supply Chain Proposal](deliverables/facility_layout_and_capacity_proposal.md)—optimizing biosecurity play-yard zoning, senior/medication staffing ratios, and a 50-unit holiday boarding layout.
@@ -16,6 +16,7 @@
 | **`clients/`** (`core.clients`) | [01_field_specifications.md](clients/01_field_specifications.md) | [02_governance_visibility_matrix.md](clients/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](clients/03_illinois_qa_rules.md) |
 | **`pets/`** (`core.pets`) | [01_field_specifications.md](pets/01_field_specifications.md) | [02_governance_visibility_matrix.md](pets/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](pets/03_illinois_qa_rules.md) |
 | **`service_bookings/`** (`core.service_bookings`) | [01_field_specifications.md](service_bookings/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_bookings/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_bookings/03_illinois_qa_rules.md) |
+| **`service_billings/`** (`core.service_billings`) | [01_field_specifications.md](service_billings/01_field_specifications.md) | [02_governance_visibility_matrix.md](service_billings/02_governance_visibility_matrix.md) | [03_illinois_qa_rules.md](service_billings/03_illinois_qa_rules.md) |
 | **`facility_play_blocks`** (SQL) | [05_facility_play_blocks.sql](sql/05_facility_play_blocks.sql) | Layer 1 (`block_slot_id`) & Layer 4 Shift Handoff | Day-of-week play-yard rotation & `max_pet_capacity` caps |
 | **`deliverables/`** (Operations) | [facility_layout_and_capacity_proposal.md](deliverables/facility_layout_and_capacity_proposal.md) | `store_manager` Oversight & Biosecurity Zoning | `3,500 sq. ft.` spatial plan, materials & supply buffer |
 
@@ -117,3 +118,7 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
   ![Partner Population Tiers](diagrams/11_partner_population_tiers.png)
 * **3,500 Sq. Ft. Facility Floor Plan & Holiday Max-Capacity Blueprint:** Translates the 3×3 cohort snapshot and statistical care-density markers into biosecurity-zoned play yards (`Yard A`–`C`, Puppy Pen) and a 50-unit holiday boarding layout (`577.5` net enclosure sq. ft. + `322.5` sq. ft. sanitation aisles) generated via [`scripts/build_floorplan_blueprint.py`](scripts/build_floorplan_blueprint.py).
   ![3,500 Sq. Ft. Facility Floor Plan Blueprint](diagrams/12_facility_floorplan_blueprint.png)
+* **2026 Annual Revenue Seasonality & Service Mix (`vw_annual_revenue_summary`):** Models 12 months of Chicago-market billing transactions (`portfolio_service_billings.csv`) generated via [`scripts/generate_service_billings.py`](scripts/generate_service_billings.py) and visualized via [`scripts/analyze_annual_billings.py`](scripts/analyze_annual_billings.py), capturing summer and Thanksgiving/December boarding peaks.
+  ![2026 Monthly Revenue Seasonality](diagrams/13_monthly_revenue_seasonality.png)
+* **Net Revenue by Pet Weight Tier, Holiday Lift & Care Add-Ons:** Segments realized 2026 revenue across Small (`<= 25 lbs`), Medium (`26–60 lbs`), and Large (`> 60 lbs`) cohorts alongside holiday surcharges, medication administration, and finicky-pet nutrition toppers.
+  ![2026 Revenue by Cohort and Service](diagrams/14_revenue_by_cohort_and_service.png)
