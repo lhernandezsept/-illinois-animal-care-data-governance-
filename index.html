@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Care Operations & Governance — Portfolio Hub</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6f9; color: #1e293b; margin: 0; padding: 32px 20px; line-height: 1.55; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .hero { background: #1e293b; color: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; }
+    .hero h1 { margin: 0 0 8px 0; font-size: 1.7rem; }
+    .hero p { margin: 0 0 20px 0; color: #cbd5e1; font-size: 0.98rem; max-width: 760px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 10px 18px; border-radius: 9px; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-ghost { background: #334155; color: #f8fafc; border: 1px solid #475569; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 8px 0; font-size: 1.05rem; color: #0f172a; }
+    .card p { margin: 0 0 14px 0; font-size: 0.88rem; color: #475569; }
+    .card a { color: #2563eb; font-weight: 600; font-size: 0.86rem; text-decoration: none; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; text-align: center; }
+    .kpi strong { display: block; font-size: 1.35rem; color: #0f172a; }
+    .kpi span { font-size: 0.78rem; color: #64748b; }
+    footer { text-align: center; font-size: 0.82rem; color: #64748b; margin-top: 28px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Pet Care Operations &amp; Regulatory Governance</h1>
+    <p>End-to-end PostgreSQL data architecture, Illinois Animal Welfare Act (225 ILCS 605) compliance pipeline, 3,500 sq. ft. facility spatial blueprint, and live client service progress tracker.</p>
+    <div class="cta-row">
+      <a class="btn btn-green" href="prototype/pet_progress_prototype.html">Launch Live Client &amp; Staff Prototype &rarr;</a>
+      <a class="btn btn-blue" href="https://github.com">View GitHub Repository</a>
+      <a class="btn btn-ghost" href="diagrams/01_supabase_schema_erd.png">Inspect Schema ERD</a>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><strong>190</strong><span>Active Governed Pets</span></div>
+    <div class="kpi"><strong>282</strong><span>Validated Shift Handoffs</span></div>
+    <div class="kpi"><strong>$307.4K</strong><span>2026 Chicago Baseline Revenue</span></div>
+    <div class="kpi"><strong>0</strong><span>Referential Integrity Errors</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. Live Progress &amp; Request UX</h3>
+      <p>Interactive 5-stage milestone stepper with Client/Staff role toggle, custom pet avatars, stage cutoff rules, and instant 2026 add-on billing sync.</p>
+      <a href="prototype/pet_progress_prototype.html">Open Interactive Prototype &rarr;</a>
+    </div>
+    <div class="card">
+      <h3>2. Relational SQL &amp; RLS Governance</h3>
+      <p>4-layer Row-Level Security views, soft-delete audit retention (ON DELETE RESTRICT), and real-time progress aggregation views.</p>
+      <a href="https://github.com">Explore SQL Schemas &rarr;</a>
+    </div>
+    <div class="card">
+      <h3>3. Facility &amp; Loyalty Proposals</h3>
+      <p>Statistical care-density testing (r = -0.236, p &lt; 0.0001) driving a 50-unit holiday boarding layout and Year 2 multi-pet loyalty ROI model.</p>
+      <a href="https://github.com">Read Operations Runbooks &rarr;</a>
+    </div>
+  </div>
+
+  <footer>Built by Lisbeth Hernandez &bull; Chicago, IL &bull; Pet Care Data &amp; Operations Governance Portfolio</footer>
+</div>
+</body>
+</html>
