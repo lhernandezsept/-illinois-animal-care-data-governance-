@@ -104,10 +104,17 @@ SELECT
     h.boarding_spend_usd,
     h.total_net_spend_usd,
     CASE 
-        WHEN h.total_net_spend_usd >= 2500 OR h.distinct_pets_booked >= 3 THEN 'Platinum Family Tier (15% Multi-Pet Boarding Discount)'
-        ELSE 'Gold Multi-Pet Tier (10% 2nd-Pet Shared-Run Discount)'
+        WHEN h.distinct_pets_booked >= 4 THEN 'Commercial / Rescue B2B Partner (Excluded from Retail Loyalty)'
+        WHEN h.total_net_spend_usd >= 4500 OR h.distinct_pets_booked = 3 THEN 'Platinum Family Tier (10% 2nd+ Pet Boarding + Go-Home Fresh Wash)'
+        ELSE 'Gold Residential Family Tier (5% 2nd-Pet Shared-Run + 1-on-1 Enrichment Walk)'
     END AS year_2_loyalty_tier,
-    ROUND(h.boarding_spend_usd * 0.10, 2) AS est_annual_10pct_boarding_rebate_usd
+    ROUND(
+        CASE 
+            WHEN h.distinct_pets_booked >= 4 THEN 0.00
+            WHEN h.total_net_spend_usd >= 4500 OR h.distinct_pets_booked = 3 THEN (h.boarding_spend_usd * 0.10) + (h.distinct_pets_booked * 11.50 * 2)
+            ELSE (h.boarding_spend_usd * 0.05) + (h.distinct_pets_booked * 7.50 * 2)
+        END, 2
+    ) AS est_annual_hybrid_perk_cost_usd
 FROM household_agg h
 JOIN clients c ON h.client_id = c.client_id
 LEFT JOIN same_day_stays s ON h.client_id = s.client_id
