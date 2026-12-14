@@ -6,17 +6,17 @@
   <title>Pet Care Operations Governance — Interactive Prototypes</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 2rem; }
-    .container { max-width: 1040px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
     header { margin-bottom: 2rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem; }
     h1 { margin: 0 0 0.5rem 0; font-size: 1.85rem; }
     p.subtitle { color: #475569; margin: 0; font-size: 1.05rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 1.5rem; }
-    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
-    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .card h2 { margin: 0 0 0.75rem 0; font-size: 1.35rem; }
-    .card p { color: #334155; line-height: 1.55; margin: 0 0 1.25rem 0; }
-    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 1.5rem; background: #f1f5f9; padding: 0.75rem; border-radius: 8px; }
-    .btn { display: inline-block; text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; font-weight: 600; padding: 0.75rem 1.25rem; border-radius: 8px; transition: background 0.15s; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 0.75rem; text-transform: uppercase; }
+    .card h2 { margin: 0 0 0.65rem 0; font-size: 1.25rem; }
+    .card p { color: #334155; line-height: 1.5; margin: 0 0 1.1rem 0; font-size: 0.95rem; }
+    .meta { font-size: 0.82rem; color: #64748b; margin-bottom: 1.25rem; background: #f1f5f9; padding: 0.65rem; border-radius: 8px; }
+    .btn { display: inline-block; text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; font-weight: 600; padding: 0.7rem 1.1rem; border-radius: 8px; }
     .btn:hover { background: #1e293b; }
   </style>
 </head>
@@ -24,27 +24,37 @@
   <div class="container">
     <header>
       <h1>Pet Care Operations Governance</h1>
-      <p class="subtitle">Interactive Front-End Prototypes &amp; Operational Control Workflows (Portage Park, Chicago Hub)</p>
+      <p class="subtitle">Interactive Front-End Prototypes &amp; Illinois Regulatory Control Workflows (Portage Park, Chicago Hub)</p>
     </header>
     <div class="grid">
       <div class="card">
         <div>
           <span class="badge">Client &amp; Staff Portal</span>
-          <h2>🐾 Live Pet Service Progress &amp; Add-On Portal</h2>
-          <p>Dual-perspective operational workflow giving pet owners real-time milestone logs, care photos, and cutoff-enforced add-on requests while staff log service execution.</p>
-          <div class="meta"><strong>Data &amp; Schema:</strong> <code>sql/service_progress_schema.sql</code> • <code>pet_progress_prototype.html</code></div>
+          <h2>🐾 Live Pet Service Progress</h2>
+          <p>Milestone-driven care tracker giving owners live stage progress, care photos, and cutoff-enforced add-on requests.</p>
+          <div class="meta"><strong>Schema:</strong> <code>sql/service_progress_schema.sql</code></div>
         </div>
-        <a href="prototype/pet_progress_prototype.html" class="btn">Launch Service Progress Prototype →</a>
+        <a href="prototype/pet_progress_prototype.html" class="btn">Launch Service Progress →</a>
       </div>
 
       <div class="card">
         <div>
           <span class="badge">Logistics &amp; Fleet Dispatch</span>
-          <h2>🚐 Daily Transport &amp; Driver Dispatch Console</h2>
-          <p>Capacity-constrained pickup/dropoff route optimizer anchored at Portage Park, featuring pre-departure manifest locks and sequential mobile driver stop updates.</p>
-          <div class="meta"><strong>Data &amp; Schema:</strong> <code>sql/07_transport_routing.sql</code> • <code>scripts/optimize_daily_routes.py</code></div>
+          <h2>🚐 Transport &amp; Driver Dispatch</h2>
+          <p>Capacity-constrained pickup/dropoff loops anchored at Portage Park with pre-departure locks and sequential stop telemetry.</p>
+          <div class="meta"><strong>Schema:</strong> <code>sql/07_transport_routing.sql</code></div>
         </div>
-        <a href="prototype/driver_route_prototype.html" class="btn">Launch Live Transport Prototype →</a>
+        <a href="prototype/driver_route_prototype.html" class="btn">Launch Transport Dispatch →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Floor &amp; Manager Oversight</span>
+          <h2>📋 Staff Regimens &amp; Alerts</h2>
+          <p>Role-based progress bars for floor sanitation regimens (8 Ill. Adm. Code § 25.120), urgent alerts, and manager task dispatch.</p>
+          <div class="meta"><strong>Schema:</strong> <code>sql/08_staff_shift_regimens.sql</code></div>
+        </div>
+        <a href="prototype/staff_operations_prototype.html" class="btn">Launch Staff &amp; Manager Console →</a>
       </div>
     </div>
   </div>
