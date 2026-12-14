@@ -140,3 +140,17 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 - **2026 Synthetic Sample Datasets:** [`data/progress_samples/`](data/progress_samples/) — 5 relational CSVs covering Daycare, Grooming, Boarding, and Transport workflows.
 - **Interactive UX Prototype:** [`prototype/pet_progress_prototype.html`](prototype/pet_progress_prototype.html) — Standalone browser prototype with a **Client View / Staff View** toggle, stage cutoff enforcement, and real-time billing updates.
 - **Full Data Dictionary:** [`PROGRESS_TRACKER_README.md`](PROGRESS_TRACKER_README.md) — Detailed table specifications and cutoff rules.
+
+### Interactive Client & Staff Prototype (Live Web App)
+
+[![Launch Live Interactive Prototype](https://shields.io▶_Launch_Interactive_Prototype-Client_%26_Staff_Views-1f883d?style=for-the-badge)](https://github.io)
+[![View HTML Source](https://shields.io)](https://github.com)
+
+> **How to Test:** Click **Launch Interactive Prototype** above to switch between **Client View** and **Staff View**, advance live milestone stages (`20%` → `100%`), submit mid-service photo/add-on requests, and test stage-based cutoff rules across 4 active 2026 bookings:
+
+| Pet & Booking ID | Service | Active Stage | Interactive Test Scenario | 2026 Billing Impact |
+|---|---|---|---|---|
+| **Barnaby** (`BKG-2026-101`) | Daycare | Stage 3 (`60%`) | Fulfilled `Dremel Nail Grind` add-on (`+$22.00`) | `$52.00` → **`$74.00`** |
+| **Luna** (`BKG-2026-102`) | Grooming | Stage 2 (`40%`) | Fulfilled mid-bath `PHOTO_UPDATE` check-in | **`$95.00`** |
+| **Mateo** (`BKG-2026-103`) | Boarding | Stage 4 (`80%`) | Senior mobility ramp log + `CARE_NOTE_UPDATE` | **`$78.00`** |
+| **Cleo** (`BKG-2026-104`) | Transport | Stage 3 (`60%`) | Enforces `DECLINED_CUTOFF` on ineligible add-ons | **`$40.00`** |
