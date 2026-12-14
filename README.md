@@ -146,7 +146,11 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 [![Launch Live Interactive Prototype](https://shields.io▶_Launch_Interactive_Prototype-Client_%26_Staff_Views-1f883d?style=for-the-badge)](https://github.io)
 [![View HTML Source](https://shields.io)](https://github.com)
 
-> **How to Test:** Click **Launch Interactive Prototype** above to switch between **Client View** and **Staff View**, advance live milestone stages (`20%` → `100%`), submit mid-service photo/add-on requests, and test stage-based cutoff rules across 4 active 2026 bookings:
+[![Interactive Pet Service Progress Prototype Preview](https://githubusercontent.com)](https://github.io)
+
+*Click the badge or preview image above to launch the live interactive **Client View / Staff View** prototype.*
+
+> **How to Test:** Switch between **Client View** and **Staff View**, advance live milestone stages (`20%` → `100%`), submit mid-service photo/add-on requests, and test stage-based cutoff rules across 4 active 2026 bookings:
 
 | Pet & Booking ID | Service | Active Stage | Interactive Test Scenario | 2026 Billing Impact |
 |---|---|---|---|---|
@@ -154,7 +158,3 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 | **Luna** (`BKG-2026-102`) | Grooming | Stage 2 (`40%`) | Fulfilled mid-bath `PHOTO_UPDATE` check-in | **`$95.00`** |
 | **Mateo** (`BKG-2026-103`) | Boarding | Stage 4 (`80%`) | Senior mobility ramp log + `CARE_NOTE_UPDATE` | **`$78.00`** |
 | **Cleo** (`BKG-2026-104`) | Transport | Stage 3 (`60%`) | Enforces `DECLINED_CUTOFF` on ineligible add-ons | **`$40.00`** |
-
-[![Interactive Pet Service Progress Prototype Preview](https://github.com)](https://github.io)
-
-*Click the preview image above to open the live interactive **Client View / Staff View** prototype.*
