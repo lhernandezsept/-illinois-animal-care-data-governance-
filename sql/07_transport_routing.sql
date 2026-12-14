@@ -112,3 +112,76 @@ CREATE TRIGGER trg_enforce_stop_sequence_and_telemetry
 BEFORE UPDATE OF actual_completed_at ON transport_route_stops
 FOR EACH ROW
 EXECUTE FUNCTION fn_enforce_stop_sequence_and_telemetry();
+
+-- Supervisor Sequence Override Audit Table (Layer 4 Exception Governance)
+CREATE TABLE IF NOT EXISTS transport_sequence_overrides (
+    override_id VARCHAR(25) PRIMARY KEY,
+    manifest_id VARCHAR(25) NOT NULL REFERENCES transport_route_manifests(manifest_id) ON DELETE RESTRICT,
+    bypassed_stop_sequence INTEGER NOT NULL CHECK (bypassed_stop_sequence >= 1),
+    executed_stop_sequence INTEGER NOT NULL CHECK (executed_stop_sequence >= 1),
+    reason_code VARCHAR(30) NOT NULL CHECK (
+        reason_code IN ('TRAFFIC_CLOSURE', 'CLIENT_NO_ANSWER', 'PET_MEDICAL_PRIORITY', 'WEATHER_DETOUR')
+    ),
+    approved_by_staff_id VARCHAR(25) NOT NULL,
+    audit_notes VARCHAR(250),
+    approved_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE OR REPLACE FUNCTION fn_enforce_stop_sequence_and_telemetry()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_incomplete_prior INTEGER;
+    v_override_count INTEGER;
+    v_max_seq INTEGER;
+    v_exec_order INTEGER;
+BEGIN
+    IF OLD.actual_completed_at IS NULL AND NEW.actual_completed_at IS NOT NULL THEN
+        SELECT COUNT(*) INTO v_incomplete_prior
+        FROM transport_route_stops
+        WHERE manifest_id = NEW.manifest_id
+          AND stop_sequence < NEW.stop_sequence
+          AND actual_completed_at IS NULL;
+
+        IF v_incomplete_prior > 0 THEN
+            SELECT COUNT(*) INTO v_override_count
+            FROM transport_sequence_overrides
+            WHERE manifest_id = NEW.manifest_id
+              AND executed_stop_sequence = NEW.stop_sequence;
+
+            IF v_override_count = 0 THEN
+                RAISE EXCEPTION 'Sequence Lock Violation: Stop % on manifest % requires a supervisor record in transport_sequence_overrides before bypassing % prior stop(s).',
+                    NEW.stop_sequence, NEW.manifest_id, v_incomplete_prior;
+            END IF;
+
+            UPDATE transport_route_manifests
+            SET sequence_adherence_mode = 'OUT_OF_ORDER'
+            WHERE manifest_id = NEW.manifest_id;
+        END IF;
+
+        SELECT COALESCE(MAX(actual_execution_order), 0) + 1 INTO v_exec_order
+        FROM transport_route_stops
+        WHERE manifest_id = NEW.manifest_id;
+        NEW.actual_execution_order := v_exec_order;
+
+        SELECT MAX(stop_sequence) INTO v_max_seq
+        FROM transport_route_stops
+        WHERE manifest_id = NEW.manifest_id;
+
+        IF v_exec_order = 1 THEN
+            UPDATE transport_route_manifests
+            SET route_started_at = COALESCE(route_started_at, NEW.actual_completed_at),
+                route_status = 'IN_TRANSIT'
+            WHERE manifest_id = NEW.manifest_id;
+        END IF;
+
+        IF v_exec_order = v_max_seq THEN
+            UPDATE transport_route_manifests
+            SET route_finished_at = NEW.actual_completed_at,
+                route_status = 'COMPLETED'
+            WHERE manifest_id = NEW.manifest_id;
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
