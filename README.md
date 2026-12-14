@@ -51,7 +51,7 @@ End-to-end route optimization and driver dispatch workflow anchored at our **Por
 
 [![Launch Live Transport Prototype](https://img.shields.io/badge/Launch_Live_Transport_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comdriver_route_prototype.html)
 
-[![Daily Transport & Driver Dispatch UI Preview](diagrams/18_transport_dispatch_ui.png)](https://github.io)
+[![Daily Transport & Driver Dispatch UI Preview](diagrams/18_transport_dispatch_ui.png)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html)
 
 *Click the badge or preview image above to launch the live interactive **Driver Route & Dispatch Console**.*
 
@@ -68,7 +68,12 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 
 ### Interactive Staff & Manager Console (Live Web App)
 
-[![Launch Live Staff & Manager Console](https://img.shields.io/badge/Launch_Live_Staff_&_Manager_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff_operations_prototype.html)
+[![Launch Live Staff and Manager Console](https://img.shields.io/badge/Launch_Live_Staff_and_Manager_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff_operations_prototype.html)
+
+[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html)
+
+*Click the badge or preview image above to launch the live interactive **Staff View / Manager View** console.*
+
 
 > **How to Test:** Switch between **Staff View** (check off assigned sanitation regimens and urgent medication alerts to advance shift progress bars) and **Manager View** (assign new zone tasks or urgent alerts to floor staff).
 
