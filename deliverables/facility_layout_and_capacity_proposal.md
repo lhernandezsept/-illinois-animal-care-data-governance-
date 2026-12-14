@@ -63,7 +63,7 @@ The diagram below maps intake biosecurity gates (`vw_vaccine_compliance_audit`),
 flowchart TB
     subgraph INTAKE["1. Double-Gate Intake & Biosecurity (550 sq. ft. / 15.7%)"]
         direction LR
-        LOBBY["<b>Double-Gate Check-In Lobby</b><br/>Holiday Surge Staging: 6–8 Fold-Flat Crates (36&quot;–48&quot;)"]
+        LOBBY["<b>Double-Gate Check-In Lobby</b><br/>Holiday Surge Staging: 6–8 Fold-Flat Crates (36-48 in.)"]
         QA_GATE{"<b>Layer 4 QA Gate</b><br/>Rabies / Distemper & Weight Check"}
         ISO["<b>Biosecurity Isolation Room</b><br/>Negative-Pressure / Vaccine Exceptions (n = 8)"]
         MED["<b>Locked Med-Prep Station</b><br/>250 Active Med & Handling Alerts"]
@@ -74,17 +74,17 @@ flowchart TB
 
     subgraph PLAY["2. Cohort-Segmented Play & Enrichment Zones (2,050 sq. ft. / 58.6%)"]
         direction LR
-        YARD_A["<b>Yard A: Small & Senior Low-Impact</b><br/>650 sq. ft. (18.6%) | Cushioned Non-Slip Rubber<br/>Small (&lt;= 25 lbs: 54.7%) &amp; Seniors (&gt; 7 yrs: 19.5%)<br/>Cap: max_pet_capacity = 8"]
-        YARD_BC["<b>Zones B &amp; C: Main Adult Play Yards</b><br/>1,100 sq. ft. (31.4%) | 6-ft Solid Acoustic Divider<br/>Medium (26–60 lbs) &amp; Large (&gt; 60 lbs) Adults<br/>90-Min Staggered Rotation Blocks"]
-        PUPPY["<b>Puppy Socialization Pen</b><br/>300 sq. ft. (8.6%) | Non-Porous Epoxy Drain Floor<br/>Puppies (&lt; 1 yr: 15.3% / 29 pets)<br/>Booster-Protected Visual Barrier"]
+        YARD_A["<b>Yard A: Small & Senior Low-Impact</b><br/>650 sq. ft. (18.6%) | Cushioned Non-Slip Rubber<br/>Small (<= 25 lbs: 54.7%) and Seniors (> 7 yrs: 19.5%)<br/>Cap: max_pet_capacity = 8"]
+        YARD_BC["<b>Zones B and C: Main Adult Play Yards</b><br/>1,100 sq. ft. (31.4%) | 6-ft Solid Acoustic Divider<br/>Medium (26–60 lbs) and Large (> 60 lbs) Adults<br/>90-Min Staggered Rotation Blocks"]
+        PUPPY["<b>Puppy Socialization Pen</b><br/>300 sq. ft. (8.6%) | Non-Porous Epoxy Drain Floor<br/>Puppies (< 1 yr: 15.3% / 29 pets)<br/>Booster-Protected Visual Barrier"]
     end
 
     subgraph BOARD["3. Holiday Peak Boarding & Recovery Zone (900 sq. ft. / 25.7% — 50 Max Pets)"]
         direction LR
-        SM_BANK["<b>Small Tier (26 Pets / 52%)</b><br/>8× Double-Tier Stacks (16) + 10× RUN-SM-01 (10)<br/>153.0 net sq. ft. | Enforces &lt;= 25.0 lbs QA Cap"]
+        SM_BANK["<b>Small Tier (26 Pets / 52%)</b><br/>8× Double-Tier Stacks (16) + 10× RUN-SM-01 (10)<br/>153.0 net sq. ft. | Enforces <= 25.0 lbs QA Cap"]
         MD_RUN["<b>Medium Tier (11 Pets / 22%)</b><br/>11× RUN-MD-01 (3' × 4.5')<br/>148.5 net sq. ft. | Convertible Multi-Pet Dividers"]
-        LG_SUITE["<b>Large &amp; XL Tier (13 Pets / 26%)</b><br/>9× RUN-LG-01 (4' × 5') + 4× SUITE-XL-01 (4' × 6')<br/>276.0 net sq. ft. | Quiet Senior &amp; Giant-Breed Wing"]
-        AISLES["<b>Sanitation &amp; Transfer Aisles</b><br/>322.5 sq. ft. (35.8%) | 4-ft Wide Drain Corridors"]
+        LG_SUITE["<b>Large and XL Tier (13 Pets / 26%)</b><br/>9× RUN-LG-01 (4' × 5') + 4× SUITE-XL-01 (4' × 6')<br/>276.0 net sq. ft. | Quiet Senior and Giant-Breed Wing"]
+        AISLES["<b>Sanitation and Transfer Aisles</b><br/>322.5 sq. ft. (35.8%) | 4-ft Wide Drain Corridors"]
     end
 
     MED --> YARD_A
@@ -95,3 +95,25 @@ flowchart TB
     YARD_BC <--> LG_SUITE
     PUPPY <--> SM_BANK
 ```
+
+---
+
+## 6. Architectural Floor-Plan Blueprint, Shift Staffing & Peak Revenue Model
+
+![3,500 Sq. Ft. Facility Floor Plan & Holiday Max-Capacity Blueprint](../diagrams/12_facility_floorplan_blueprint.png)
+
+### Holiday Shift Staffing Ratios (Illinois Animal Welfare Alignment)
+* **Peak Daycare & Intake Windows (`7:00 AM – 7:00 PM`):** Maintain a **1:10 staff-to-pet ratio** in `Zones B & C` (2 handlers rotating staggered 90-minute play blocks) and a dedicated **1:8 ratio** in `Yard A` (1 senior/medication-certified specialist overseeing the `max_pet_capacity = 8` cap and `250` active medication/handling protocols).
+* **Overnight & Holiday Surge Coverage (`7:00 PM – 7:00 AM`):** Maintain on-site overnight supervision during 100% holiday occupancy (`50` boarded pets) with 2-hour wellness checks logged in `vw_active_shift_handoff` for `SUITE-XL-01` senior residents and post-medication stays.
+
+### Holiday Peak Nightly Revenue Capacity (Chicago Metro Benchmark)
+At 100% holiday occupancy across all **50 enclosures** (excluding optional daycare/grooming add-ons and holiday peak surcharges):
+
+| Enclosure Tier | Max Units | Nightly Holiday Rate (Chicago Benchmark) | Gross Nightly Revenue (100% Occupancy) | 10-Day Holiday Surge Total |
+| :--- | :---: | :---: | :---: | :---: |
+| **Small Double-Tier Bank (`CRATE-SM-STK`)** | 16 | $55 / night | $880 | $8,800 |
+| **Small Floor Run (`RUN-SM-01`)** | 10 | $65 / night | $650 | $6,500 |
+| **Medium Kennel Run (`RUN-MD-01`)** | 11 | $75 / night | $825 | $8,250 |
+| **Large Kennel Run (`RUN-LG-01`)** | 9 | $85 / night | $765 | $7,650 |
+| **X-Large Senior/Giant Suite (`SUITE-XL-01`)** | 4 | $105 / night | $420 | $4,200 |
+| **Total Boarding Capacity** | **50** | **$70.80 avg / night** | **$3,540 / night** | **$35,400** |
