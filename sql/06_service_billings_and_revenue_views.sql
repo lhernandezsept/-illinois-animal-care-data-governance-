@@ -56,3 +56,62 @@ GROUP BY sb.billing_month, sb.service_type, weight_tier
 ORDER BY sb.billing_month ASC, net_collected_revenue_usd DESC;
 
 GRANT SELECT ON vw_annual_revenue_summary TO store_manager;
+
+-- ============================================================================
+-- Layer 4 Multi-Pet Household LTV & Year 2 Loyalty View (store_manager)
+-- Purpose: Identifies households booking > 1 distinct pet and quantifies
+--          shared-run family boarding discount eligibility for Year 2 planning.
+-- ============================================================================
+DROP VIEW IF EXISTS vw_multi_pet_households;
+
+CREATE VIEW vw_multi_pet_households AS
+WITH household_agg AS (
+    SELECT 
+        sb.client_id,
+        COUNT(DISTINCT sb.pet_id) AS distinct_pets_booked,
+        STRING_AGG(DISTINCT sb.pet_id, ', ' ORDER BY sb.pet_id) AS pet_ids,
+        COUNT(sb.invoice_id) AS total_invoices,
+        SUM(sb.service_units) AS total_service_units,
+        SUM(CASE WHEN sb.service_type = 'Overnight Boarding' THEN sb.net_collected_usd ELSE 0 END) AS boarding_spend_usd,
+        SUM(sb.net_collected_usd) AS total_net_spend_usd
+    FROM service_billings sb
+    WHERE sb.payment_status = 'Paid'
+    GROUP BY sb.client_id
+    HAVING COUNT(DISTINCT sb.pet_id) > 1
+),
+same_day_stays AS (
+    SELECT 
+        client_id,
+        COUNT(*) AS concurrent_multi_pet_dates
+    FROM (
+        SELECT client_id, service_date
+        FROM service_billings
+        WHERE payment_status = 'Paid'
+        GROUP BY client_id, service_date
+        HAVING COUNT(DISTINCT pet_id) > 1
+    ) sub
+    GROUP BY client_id
+)
+SELECT 
+    h.client_id,
+    c.first_name || ' ' || c.last_name AS client_name,
+    c.newsletter_opt_in,
+    h.distinct_pets_booked,
+    h.pet_ids,
+    h.total_invoices,
+    h.total_service_units,
+    COALESCE(s.concurrent_multi_pet_dates, 0) AS concurrent_multi_pet_dates,
+    h.boarding_spend_usd,
+    h.total_net_spend_usd,
+    CASE 
+        WHEN h.total_net_spend_usd >= 2500 OR h.distinct_pets_booked >= 3 THEN 'Platinum Family Tier (15% Multi-Pet Boarding Discount)'
+        ELSE 'Gold Multi-Pet Tier (10% 2nd-Pet Shared-Run Discount)'
+    END AS year_2_loyalty_tier,
+    ROUND(h.boarding_spend_usd * 0.10, 2) AS est_annual_10pct_boarding_rebate_usd
+FROM household_agg h
+JOIN clients c ON h.client_id = c.client_id
+LEFT JOIN same_day_stays s ON h.client_id = s.client_id
+WHERE c.archived_at IS NULL
+ORDER BY h.total_net_spend_usd DESC;
+
+GRANT SELECT ON vw_multi_pet_households TO store_manager;
