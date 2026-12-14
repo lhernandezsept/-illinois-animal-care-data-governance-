@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHISPA360 — Staff Regimens & Manager Oversight</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #fff; --ink: #0f172a; --muted: #475569; --border: #cbd5e1; --blue: #0284c7; --green: #059669; --red: #dc2626; --amber: #d97706; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); margin: 0; padding: 1.5rem; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .topbar { background: #0f172a; color: #f8fafc; padding: 1.25rem; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .pill { background: #1e293b; color: #38bdf8; font-weight: 700; font-size: 0.78rem; padding: 0.35rem 0.75rem; border-radius: 999px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+    .pbar-bg { background: #e2e8f0; border-radius: 999px; height: 14px; overflow: hidden; margin: 0.5rem 0; }
+    .pbar-fill { background: var(--green); height: 100%; transition: width 0.25s ease; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+    .btn { border: none; border-radius: 8px; padding: 0.55rem 0.9rem; font-weight: 700; font-size: 0.83rem; cursor: pointer; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-outline { background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); }
+    .task { border: 1px solid var(--border); border-left: 5px solid var(--blue); border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 0.7rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; }
+    .task.ALERT { border-left-color: var(--red); background: #fef2f2; }
+    .task.DONE { border-left-color: var(--green); background: #f0fdf4; opacity: 0.85; }
+    .tag { font-size: 0.7rem; font-weight: 800; padding: 0.18rem 0.5rem; border-radius: 5px; text-transform: uppercase; margin-right: 0.4rem; }
+    .tag-san { background: #e0f2fe; color: #0369a1; }
+    .tag-alr { background: #fee2e2; color: #b91c1c; }
+    .tag-tsk { background: #f1f5f9; color: #334155; }
+    input, select { padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; }
+    .sql { background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 0.78rem; padding: 0.9rem; border-radius: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><h1 style="font-size:1.2rem;margin:0;">📋 CHISPA360 — Staff Regimens &amp; Manager Oversight</h1><div style="font-size:0.82rem;color:#94a3b8;">Portage Park Facility (3,500 Sq. Ft.) • Illinois 8 Ill. Adm. Code § 25.120 Compliance</div></div>
+    <div style="display:flex;gap:0.5rem;align-items:center;">
+      <button class="btn btn-blue" id="btnStaff" onclick="setRole('STAFF')">👷 Staff View</button>
+      <button class="btn btn-outline" id="btnMgr" onclick="setRole('MANAGER')">👔 Manager View</button>
+      <a href="../index.html" style="color:#e2e8f0;font-size:0.8rem;margin-left:0.5rem;">← Hub</a>
+    </div>
+  </div>
+
+  <div class="grid-2" id="progressSummary"></div>
+
+  <div class="card" id="mgrPanel" style="display:none;">
+    <div style="font-weight:800;margin-bottom:0.6rem;">👔 Manager Task, Sanitation Regimen &amp; Alert Assignment</div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+      <select id="newType"><option value="SANITATION">Sanitation Regimen</option><option value="ALERT">Urgent Alert</option><option value="TASK">Shift Task</option></select>
+      <select id="newZone"><option value="Yard A (Small/Senior)">Yard A (Small/Senior)</option><option value="Boarding Runs (1-50)">Boarding Runs (1–50)</option><option value="Med & Isolation Bay">Med &amp; Isolation Bay</option></select>
+      <select id="newStaff"><option value="STF-01 (Maya R.)">STF-01 (Maya R.)</option><option value="STF-02 (Devon K.)">STF-02 (Devon K.)</option><option value="STF-04 (Elena S.)">STF-04 (Elena S.)</option></select>
+      <input id="newTitle" placeholder="e.g., Quaternary wash + 10-min dwell time" style="flex:1;min-width:220px;" />
+      <button class="btn btn-dark" onclick="assignItem()">+ Assign to Floor</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+      <strong id="listHeader">Assigned Floor Regimens &amp; Active Alerts</strong>
+      <select id="staffFilter" onchange="render()"><option value="ALL">All Staff Members</option><option value="STF-01 (Maya R.)">STF-01 (Maya R.)</option><option value="STF-02 (Devon K.)">STF-02 (Devon K.)</option><option value="STF-04 (Elena S.)">STF-04 (Elena S.)</option></select>
+    </div>
+    <div id="taskList"></div>
+  </div>
+
+  <div class="sql" id="sqlAudit">-- Layer 4 Shift Compliance & Sanitation Audit Log</div>
+</div>
+<script>
+let role = 'STAFF';
+let items = [
+  { id: 'REG-101', type: 'SANITATION', zone: 'Yard A (Small/Senior)', staff: 'STF-01 (Maya R.)', title: 'Morning disinfectant wash & biosecurity footbath reset', done: true, ts: '07:30 AM' },
+  { id: 'ALR-102', type: 'ALERT', zone: 'Med & Isolation Bay', staff: 'STF-01 (Maya R.)', title: '09:00 AM Insulin & mobility ramp check — Mateo (PET-503)', done: false, ts: null },
+  { id: 'REG-103', type: 'SANITATION', zone: 'Boarding Runs (1-50)', staff: 'STF-02 (Devon K.)', title: 'RUN-SM-01..12 deep sanitize & water bowl sterilization', done: false, ts: null },
+  { id: 'TSK-104', type: 'TASK', zone: 'Yard A (Small/Senior)', staff: 'STF-04 (Elena S.)', title: 'Verify 8-pet capacity cap & senior rest rotation', done: true, ts: '08:15 AM' }
+];
+
+function setRole(r) {
+  role = r;
+  document.getElementById('mgrPanel').style.display = r === 'MANAGER' ? 'block' : 'none';
+  document.getElementById('btnStaff').className = r === 'STAFF' ? 'btn btn-blue' : 'btn btn-outline';
+  document.getElementById('btnMgr').className = r === 'MANAGER' ? 'btn btn-blue' : 'btn btn-outline';
+  render();
+}
+
+function assignItem() {
+  const title = document.getElementById('newTitle').value.trim();
+  if (!title) return;
+  const type = document.getElementById('newType').value;
+  const zone = document.getElementById('newZone').value;
+  const staff = document.getElementById('newStaff').value;
+  const id = (type === 'ALERT' ? 'ALR-' : type === 'SANITATION' ? 'REG-' : 'TSK-') + Math.floor(200 + Math.random() * 700);
+  items.unshift({ id, type, zone, staff, title, done: false, ts: null });
+  document.getElementById('newTitle').value = '';
+  document.getElementById('sqlAudit').textContent += `\nINSERT INTO staff_shift_regimens (item_id, item_type, facility_zone, assigned_staff, status) VALUES ('${id}', '${type}', '${zone}', '${staff}', 'PENDING');`;
+  render();
+}
+
+function toggleDone(id) {
+  const item = items.find(x => x.id === id);
+  if (!item || item.done) return;
+  item.done = true;
+  item.ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('sqlAudit').textContent += `\nUPDATE staff_shift_regimens SET status='COMPLETED', verified_at='${new Date().toISOString()}' WHERE item_id='${id}';`;
+  render();
+}
+
+function render() {
+  const filter = document.getElementById('staffFilter').value;
+  const visible = filter === 'ALL' ? items : items.filter(x => x.staff === filter);
+
+  // Render Progress Bars (Overall Facility + Sanitation/Alerts Breakdown)
+  const total = visible.length || 1;
+  const doneCount = visible.filter(x => x.done).length;
+  const pct = Math.round((doneCount / total) * 100);
+
+  const sanItems = items.filter(x => x.type === 'SANITATION');
+  const sanPct = Math.round((sanItems.filter(x => x.done).length / (sanItems.length || 1)) * 100);
+  const openAlerts = items.filter(x => x.type === 'ALERT' && !x.done).length;
+
+  document.getElementById('progressSummary').innerHTML = `
+    <div class="card" style="margin:0;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;">
+        <span>${filter === 'ALL' ? '👷 Floor Shift Completion' : '👷 ' + filter + ' Progress'}</span>
+        <span>${doneCount}/${visible.length} (${pct}%)</span>
+      </div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:${pct}%;"></div></div>
+      <div style="font-size:0.78rem;color:var(--muted);">Real-time execution progress across assigned shift checklist</div>
+    </div>
+    <div class="card" style="margin:0;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;">
+        <span>👔 Manager Biosecurity &amp; Alert Pulse</span>
+        <span style="color:${openAlerts > 0 ? '#dc2626' : '#059669'};">${openAlerts} Open Alert(s)</span>
+      </div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:${sanPct}%;background:#0284c7;"></div></div>
+      <div style="font-size:0.78rem;color:var(--muted);">Sanitation Regimen Compliance: <strong>${sanPct}%</strong> (IL § 25.120)</div>
+    </div>
+  `;
+
+  const list = document.getElementById('taskList');
+  list.innerHTML = '';
+  visible.forEach(x => {
+    const tagCls = x.type === 'ALERT' ? 'tag-alr' : x.type === 'SANITATION' ? 'tag-san' : 'tag-tsk';
+    list.innerHTML += `
+      <div class="task ${x.done ? 'DONE' : (x.type === 'ALERT' ? 'ALERT' : '')}">
+        <div>
+          <span class="tag ${tagCls}">${x.type}</span>
+          <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">${x.zone} • ${x.staff}</span>
+          <div style="font-weight:700;margin-top:0.25rem;">${x.title}</div>
+          ${x.done ? `<div style="font-size:0.78rem;color:#059669;margin-top:0.15rem;">✔ Verified at ${x.ts}</div>` : ''}
+        </div>
+        <div>
+          ${x.done
+            ? '<span style="color:#059669;font-weight:800;font-size:0.83rem;">COMPLETED</span>'
+            : `<button class="btn btn-green" onclick="toggleDone('${x.id}')">✓ Complete &amp; Sign Off</button>`}
+        </div>
+      </div>
+    `;
+  });
+}
+render();
+</script>
+</body>
+</html>
