@@ -73,6 +73,9 @@ for i in range(1, 191):
     cohort = random.choices(["puppy", "adult", "senior"], weights=[0.15, 0.65, 0.20], k=1)[0]
     age_days = random.randint(60, 364) if cohort == "puppy" else (random.randint(365, 2555) if cohort == "adult" else random.randint(2556, 5475))
     dob_iso = (BASE_DATE - timedelta(days=age_days)).date().isoformat()
+    wt_delta = random.uniform(-0.055, -0.015) if random.random() < 0.15 else random.uniform(-0.01, 0.015)
+    last_wt = round(weight_lbs * (1 + wt_delta), 1)
+    wt_delta_pct = round((last_wt - weight_lbs) / weight_lbs * 100, 2)
 
     pet_rec = {
         "pet_id": pet_id,
@@ -82,6 +85,8 @@ for i in range(1, 191):
         "species": species,
         "breed": breed,
         "weight_lbs": weight_lbs,
+        "last_recorded_weight_lbs": last_wt,
+        "weight_delta_pct": wt_delta_pct,
         "date_of_birth": dob_iso,
         "rabies_exp_date": (BASE_DATE + timedelta(days=random.randint(60, 700))).date().isoformat(),
         "distemper_verified": distemper_ok,

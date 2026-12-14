@@ -45,3 +45,23 @@ SELECT
     (SELECT COUNT(*) FROM vw_active_shift_handoff) AS active_shift_handoffs,
     (SELECT COUNT(*) FROM vw_vaccine_compliance_audit) AS vaccine_compliance_flags,
     (SELECT COUNT(*) FROM vw_medication_and_handling_alerts) AS high_care_alerts;
+
+
+-- 5. Long-Stay Finicky Eater & Weight-Loss Welfare Audit (8 Ill. Adm. Code § 25.120)
+SELECT 
+    p.pet_id,
+    p.client_id,
+    p.pet_name,
+    p.species,
+    p.weight_lbs AS baseline_weight_lbs,
+    p.last_recorded_weight_lbs,
+    p.weight_delta_pct,
+    CASE 
+        WHEN p.weight_delta_pct <= -5.0 THEN 'RED ALERT (>= 5% Loss — Vet/Owner Escalation)'
+        WHEN p.weight_delta_pct <= -3.0 THEN 'YELLOW ALERT (>= 3% Loss — Quiet Dining & Topper Protocol)'
+        ELSE 'Normal'
+    END AS welfare_alert_tier
+FROM pets p
+WHERE p.archived_at IS NULL
+  AND p.weight_delta_pct <= -3.0
+ORDER BY p.weight_delta_pct ASC;
