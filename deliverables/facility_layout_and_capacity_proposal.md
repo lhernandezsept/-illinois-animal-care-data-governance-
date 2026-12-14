@@ -35,3 +35,20 @@ Square footage is proportioned directly to cohort volume and our statistical car
 
 * **Nutrition & Sample Tiers:** Allocate **55% small-bite formulas** (`104` Small pets), **15% growth/puppy formulas** (`29` Puppies), and **20% senior/joint-support diets** (`37` Seniors) across monthly vendor shipments.
 * **Sanitation & Consumables Buffer:** Maintain a 14-day rolling buffer of veterinary-grade enzymatic cleaners for the 300 sq. ft. Puppy Pen and heavy-duty waste/bedding liners scaled to the `46` Large (`> 60 lbs`) profiles.
+
+---
+
+## 4. Holiday Peak Enclosure Schedule (50-Pet Max Capacity in 900 Sq. Ft.)
+
+To handle Thanksgiving and winter holiday surges without violating `XCHK_FACILITY_ENCLOSURE_CAP` (`RUN-SM-01 <= 25.0 lbs`) or Illinois enclosure floor standards (`8 Ill. Adm. Code § 25.120`), the 900 sq. ft. boarding zone allocates **577.5 net sq. ft.** to enclosures and **322.5 sq. ft. (35.8%)** to 4-foot sanitation aisles:
+
+| Enclosure Class & ID Prefix | Target Cohort | Dimensions (`W × L`) | Units | Max Pet Capacity | Net Sq. Ft. | Capacity Share |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Small Double-Tier Bank (`CRATE-SM-STK`)** | Toy/Small ($\le 15\text{ lbs}$) & Felines | `2' × 3'` (2-tier stack) | 8 stacks | **16** | 48.0 | **52.0% Small** |
+| **Small Floor Run (`RUN-SM-01`)** | Small ($16\text{–}25\text{ lbs}$) & Small Seniors | `3' × 3.5'` | 10 runs | **10** | 105.0 | *(Matches 54.7% snapshot)* |
+| **Medium Kennel Run (`RUN-MD-01`)** | Medium ($26\text{–}60\text{ lbs}$) | `3' × 4.5'` | 11 runs | **11** | 148.5 | **22.0% Medium** |
+| **Large Kennel Run (`RUN-LG-01`)** | Large ($61\text{–}85\text{ lbs}$) | `4' × 5'` | 9 runs | **9** | 180.0 | **26.0% Large/XL** |
+| **X-Large Suite (`SUITE-XL-01`)** | Giant Breeds ($> 85\text{ lbs}$) & Large Seniors | `4' × 6'` | 4 suites | **4** | 96.0 | *(Matches 24.2% snapshot)* |
+| **Total Boarding Capacity** | **All Cohorts** | — | **42 footprints** | **50 pets** | **577.5** | **100.0%** |
+
+* **Holiday Surge & Multi-Pet Flexibility:** Medium and Large runs feature removable solid PVC dividers to combine adjacent runs for `is_multi_pet_booking = TRUE` family stays, supplemented by **6–8 fold-flat heavy-duty crates (`36"` Medium & `42"–48"` XL)** in the intake/grooming holding area during peak holiday check-in waves.
