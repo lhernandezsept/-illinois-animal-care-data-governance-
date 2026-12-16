@@ -100,7 +100,6 @@ Interactive mobile-ready driver dispatch console with pre-departure manifest loc
 
 - **Transport Sequence Validation:** [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py) — Statistical validation of sequential stop execution (`data/transport_samples/transport_route_performance_eval.csv`).
 
-![Daily Transport & Driver Dispatch UI Preview](diagrams/18_transport_dispatch_ui.png)
 
 > **How to Test:** Inspect locked vehicle crate capacity (`Van #02`, `4/6` crates), step through sequential neighborhood stops (`Irving Park` → `Logan Square` → `Avondale` → `Portage Park Hub`), and test pre-departure manifest lock governance.
 
