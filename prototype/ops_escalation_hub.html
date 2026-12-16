@@ -176,6 +176,9 @@
 
   <div class="container">
     <div class="kpi-grid" id="kpiGrid"></div>
+    <p style="margin:-12px 0 18px 2px; font-size:12.5px; color:#475569;">
+      <strong>Metric Definition (Animal Care Governance):</strong> <em>Tasks</em> = scheduled care milestones, feeding/medication logs, grooming stages, sanitation checks, and transport stops. <em>First-Pass Yield (FPY)</em> = completed on schedule under 8 Ill. Adm. Code § 25.120 with zero rework or client recovery credits.
+    </p>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('floor', this)">1. Production Floor Whiteboard</button>
@@ -219,8 +222,8 @@
       const activeHolds = opsData.filter(r => r.status !== "GREEN").length;
 
       document.getElementById("kpiGrid").innerHTML =
-        '<div class="kpi-card"><div class="kpi-label">Shift Throughput</div><div class="kpi-val">' + totalUnits + ' Tasks</div><div class="kpi-sub">Across 5 operational zones</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">First-Pass Yield (FPY)</div><div class="kpi-val" style="color:var(--green)">' + fpy + '%</div><div class="kpi-sub">' + firstPass + ' of ' + totalUnits + ' zero-defect</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Shift Throughput</div><div class="kpi-val">' + totalUnits + ' Tasks</div><div class="kpi-sub">Care stages, med logs & stops (5 zones)</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">First-Pass Yield (FPY)</div><div class="kpi-val" style="color:var(--green)">' + fpy + '%</div><div class="kpi-sub">' + firstPass + ' of ' + totalUnits + ' on-time & protocol-compliant</div></div>' +
         '<div class="kpi-card"><div class="kpi-label">Rework Labor & COPQ</div><div class="kpi-val" style="color:var(--amber)">$' + copq + '</div><div class="kpi-sub">' + reworkHrs + ' hrs rework labor logged</div></div>' +
         '<div class="kpi-card"><div class="kpi-label">Active Holds (Y/R)</div><div class="kpi-val" style="color:' + (activeHolds > 0 ? 'var(--red)' : 'var(--green)') + '">' + activeHolds + ' Active</div><div class="kpi-sub">Toggle row status below to simulate</div></div>';
     }
