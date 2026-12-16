@@ -84,6 +84,10 @@ End-to-end route optimization and driver dispatch workflow anchored at our **Por
 - **2026 Synthetic Dispatch Datasets:** [`data/transport_samples/`](data/transport_samples/) — Sample route manifests, vehicle crate assignments, and sequential stop logs.
 - **Interactive Driver Console:** [`prototype/driver_route_prototype.html`](prototype/driver_route_prototype.html) — Mobile-ready driver dispatch prototype with pre-departure manifest locks and one-tap stop execution (`ARRIVED`, `PET_BOARDED`, `COMPLETED`).
 
+- **Transport Sequence Validation:** `scripts/analyze_transport_sequence.py` — Statistical validation of sequential stop execution (`data/transport_samples/transport_route_performance_eval.csv`).
+
+![Daily Transport & Driver Dispatch UI Preview](diagrams/18_transport_dispatch_ui.png)
+
 ### Interactive Driver Route & Dispatch Console (Live Web App)
 
 [![Launch Live Transport Prototype](https://img.shields.io/badge/Launch_Live_Transport_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comdriver_route_prototype.html)
