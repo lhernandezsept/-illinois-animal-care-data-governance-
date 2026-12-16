@@ -11,7 +11,7 @@
 
 ## 🚀 Interactive Operational Prototypes (Quick-Jump Hub)
 
-Explore all three live, browser-based operational workflows hosted on **[GitHub Pages Prototype Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/)**:
+Explore all four live, browser-based operational workflows hosted on **[GitHub Pages Prototype Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/)**:
 
 | Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
 | :--- | :--- | :--- | :--- |
@@ -19,6 +19,7 @@ Explore all three live, browser-based operational workflows hosted on **[GitHub 
 | **2. Daily Transport & Driver Dispatch** | **[Launch Transport Console](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html)** | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | [`data/transport_samples/`](data/transport_samples/) |
 | **3. Staff Regimens, Roster & Alerts** | **[Launch Staff & Manager Console](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html)** | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
 | **4. Transport Sequence Validation** | **[View Statistical Chart](diagrams/19_transport_sequence_validation.png)** | [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py) | [`transport_route_performance_eval.csv`](data/transport_samples/transport_route_performance_eval.csv) |
+| **5. Multi-Silo Ops & Escalation Hub** | [Launch Ops & Escalation Hub](https://github.io) | `sql/daily_ops_governance.sql` | `data/daily_ops_log.csv` |
 
 ---
 
@@ -91,6 +92,24 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 > **How to Test:** Switch between **Staff View** (check off assigned sanitation regimens and urgent medication alerts to advance shift progress bars) and **Manager View** (assign new zone tasks or urgent alerts to floor staff).
 
 ---
+
+
+## Multi-Silo Operational Visibility & Escalation Pipeline
+
+[![Launch Live Ops & Escalation Hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/ops_escalation_hub.html)
+
+![Hub-and-Spoke Operational Visibility Architecture](diagrams/hub_and_spoke_ops_governance.svg)
+
+
+To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
+
+### Architecture & Workflow
+* **Single Source of Truth (`data/daily_ops_log.csv`):** Tracks shift-level status (`GREEN` / `YELLOW` / `RED`), First-Pass Yield (`FPY`), Rework Labor Minutes, and Cost of Poor Quality (`COPQ`) linked directly to `booking_id`, `pet_id`, and `invoice_id`.
+* **Automated Multi-Silo Summaries (`scripts/generate_silo_summaries.py`):** Parses daily operational logs to generate three tailored views without manual re-typing:
+  1. **Support Silos Pulse (QA / Grooming / Dispatch):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
+  2. **Storefront & Client Ops Brief:** Flags customer-facing turnaround delays and live progress cutoff alerts.
+  3. **Senior Leadership Executive Rollup:** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
+* **Margin & Quality Governance View (`sql/daily_ops_governance.sql`):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
 
 ## 1. Repository Index
 
@@ -213,22 +232,3 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
   ![2026 vs. 2027 Growth Forecast](diagrams/16_yoy_2026_vs_2027_growth_forecast.png)
 
 ---
-
----
-
-## Multi-Silo Operational Visibility & Escalation Pipeline
-
-[![Launch Live Ops & Escalation Hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/ops_escalation_hub.html)
-
-![Hub-and-Spoke Operational Visibility Architecture](diagrams/hub_and_spoke_ops_governance.svg)
-
-
-To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
-
-### Architecture & Workflow
-* **Single Source of Truth (`data/daily_ops_log.csv`):** Tracks shift-level status (`GREEN` / `YELLOW` / `RED`), First-Pass Yield (`FPY`), Rework Labor Minutes, and Cost of Poor Quality (`COPQ`) linked directly to `booking_id`, `pet_id`, and `invoice_id`.
-* **Automated Multi-Silo Summaries (`scripts/generate_silo_summaries.py`):** Parses daily operational logs to generate three tailored views without manual re-typing:
-  1. **Support Silos Pulse (QA / Grooming / Dispatch):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
-  2. **Storefront & Client Ops Brief:** Flags customer-facing turnaround delays and live progress cutoff alerts.
-  3. **Senior Leadership Executive Rollup:** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
-* **Margin & Quality Governance View (`sql/daily_ops_governance.sql`):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
