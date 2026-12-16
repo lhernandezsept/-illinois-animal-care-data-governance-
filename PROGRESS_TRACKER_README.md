@@ -22,3 +22,32 @@ This module upgrades static end-of-day pet care reports into an **interactive, m
 | `booking_progress_logs` | `progress_log_id` | Links staff actions (`completed_by_staff_id`) and JSONB care metrics to live progress nodes. |
 | `client_live_requests` | `request_id` | Captures `PHOTO_UPDATE`, `ADD_ON_SERVICE`, and `CARE_NOTE_UPDATE` with stage-at-submission tracking. |
 | `service_billings` | `billing_id` | Syncs `FULFILLED` add-on fees into `total_billed` while excluding `DECLINED_CUTOFF` requests. |
+
+---
+
+## Multi-Silo Operational Governance Log (`data/daily_ops_log.csv`)
+
+Captures shift-level operational throughput, First-Pass Yield (FPY), rework labor, and Cost of Poor Quality (COPQ) across all five facility silos (`Daycare Floor`, `Grooming Bay`, `Boarding Wing`, `Transport Dispatch`, and `Front Desk / Storefront`). Feeds `scripts/generate_silo_summaries.py`, `prototype/ops_escalation_hub.html`, and `sql/daily_ops_governance.sql` (`vw_daily_ops_financial_impact`).
+
+### Table Field Specifications
+
+| Column Name | Data Type | Constraint / Key | Description & Governance Rule |
+| :--- | :--- | :--- | :--- |
+| `log_id` | `VARCHAR(20)` | `PRIMARY KEY` | Unique operational shift log identifier (e.g., `OPS-101`). |
+| `service_date` | `DATE` | `NOT NULL` | Operational shift date (`YYYY-MM-DD`), aligned with `service_billings.service_date`. |
+| `shift_window` | `VARCHAR(10)` | `NOT NULL` | Shift identifier (`AM` or `PM`), matching `floor_shift_roster` shift windows. |
+| `facility_zone` | `VARCHAR(50)` | `NOT NULL` | Operational silo (`Daycare Floor`, `Grooming Bay`, `Boarding Wing`, `Transport Dispatch`, `Front Desk / Storefront`). |
+| `service_type` | `VARCHAR(30)` | `NOT NULL` | Service line (`Daycare`, `Grooming`, `Boarding`, `Transport`), matching `porfolio_service_bookings.service_type`. |
+| `booking_id` | `VARCHAR(20)` | `FOREIGN KEY` (Nullable) | Optional link to `porfolio_service_bookings.booking_id` (e.g., `BK-901`); `NONE` for group-wide shift events. |
+| `pet_id` | `VARCHAR(20)` | `FOREIGN KEY` (Nullable) | Optional link to `portfolio_pets.pet_id` (e.g., `PET-501`); `NONE` for facility-wide operations. |
+| `invoice_id` | `VARCHAR(30)` | `FOREIGN KEY` (Nullable) | Optional link to `portfolio_service_billings.invoice_id` to calculate net margin after COPQ leakage. |
+| `status` | `VARCHAR(10)` | `CHECK (GREEN, YELLOW, RED)` | Traffic-light governance status: `GREEN` (standard flow), `YELLOW` (watch / donor micro-burst), `RED` (hold / executive SOR escalation). |
+| `ui_color_hex` | `VARCHAR(10)` | Hex Color Code | Standardized UI badge hex (`#16A34A` Green, `#D97706` Amber, `#DC2626` Red) synced across boards and dashboards. |
+| `blocker` | `TEXT` | — | Concise floor note describing active bottlenecks, donor flex actions, or client service-recovery adjustments. |
+| `owner` | `VARCHAR(50)` | — | Single accountable shift lead or coordinator assigned to resolve a `YELLOW` or `RED` item. |
+| `eta` | `VARCHAR(30)` | — | Target resolution or clearance timestamp (`On Track` for `GREEN` zones; explicit clock ETA for holds). |
+| `customer_impact` | `VARCHAR(5)` | `Yes` / `No` | Filter flag routing delays (`Yes`) directly to the **Storefront & Client Ops Brief**. |
+| `units_produced` | `INT` | `NOT NULL` | Total discrete animal care tasks completed (care milestones, feeding/med logs, grooming stages, sanitation checks, transport stops). |
+| `first_pass_units` | `INT` | `NOT NULL` | Tasks completed on schedule under **8 Ill. Adm. Code § 25.120** with zero rework or client recovery credits (`FPY % = first_pass_units / units_produced`). |
+| `rework_mins` | `INT` | `DEFAULT 0` | Staff labor minutes spent resolving delays, re-running equipment/checks, or handling client recovery. |
+| `copq_usd` | `NUMERIC(10,2)` | `DEFAULT 0.00` | Cost of Poor Quality in USD (complimentary add-on credits, route detour fuel/labor, or wasted supplies). |
