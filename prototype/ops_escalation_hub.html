@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Silo Ops & Escalation Hub | Portfolio Prototype</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-300: #cbd5e1;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--slate-900);
+      color: #fff;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; color: #94a3b8; font-size: 13px; }
+    .back-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--slate-600); text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--slate-600); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 180px;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--slate-800);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--slate-900);
+      color: #fff;
+      box-shadow: 0 2px 4px rgba(15,23,42,0.15);
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: var(--slate-600); }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .GREEN { background: var(--green-bg); color: var(--green); }
+    .YELLOW { background: var(--amber-bg); color: var(--amber); }
+    .RED { background: var(--red-bg); color: var(--red); }
+    .sor-box {
+      border: 1px solid var(--slate-300);
+      border-left: 5px solid var(--red);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fffafb;
+      margin-top: 14px;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .opt-card {
+      background: #fff;
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .btn-approve {
+      background: var(--slate-900);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    select.status-sim {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-300);
+      font-weight: 700;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>📊 Multi-Silo Ops & Escalation Hub</h1>
+      <p>Single Source of Truth (data/daily_ops_log.csv) → Role-Specific Silo Views & Executive Trade-Offs</p>
+    </div>
+    <a href="../index.html" class="back-link">← Back to Portfolio</a>
+  </header>
+
+  <div class="container">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('floor', this)">1. Production Floor Whiteboard</button>
+      <button class="tab-btn" onclick="switchTab('support', this)">2. Support Silos Pulse (QA/Inv)</button>
+      <button class="tab-btn" onclick="switchTab('storefront', this)">3. Storefront & Client Brief</button>
+      <button class="tab-btn" onclick="switchTab('exec', this)">4. Senior Leadership SOR Rollup</button>
+    </div>
+
+    <div class="panel" id="viewPanel"></div>
+  </div>
+  <script>
+    const opsData = [
+      { id: "OPS-101", shift: "AM", zone: "Daycare Floor", booking: "BK-901", pet: "PET-501 (Barnaby)", invoice: "INV-2026-501", status: "GREEN", blocker: "Standard group rotation; cleared for enrichment add-on", owner: "Floor Lead (Maya)", eta: "On Track", clientImpact: "No", units: 48, firstPass: 48, reworkMins: 0, copq: 0.00 },
+      { id: "OPS-102", shift: "AM", zone: "Grooming Bay", booking: "BK-902", pet: "PET-502 (Luna)", invoice: "INV-2026-502", status: "YELLOW", blocker: "Dryer station 2 thermostat drift; bath/trim running +25 mins", owner: "Groom Lead (Elena)", eta: "11:45 AM", clientImpact: "Yes", units: 14, firstPass: 12, reworkMins: 25, copq: 15.00 },
+      { id: "OPS-103", shift: "AM", zone: "Boarding Wing", booking: "BK-903", pet: "PET-503 (Mateo)", invoice: "INV-2026-503", status: "GREEN", blocker: "AM feeding & medication logs verified 100% on schedule", owner: "Boarding Lead (Sam)", eta: "On Track", clientImpact: "No", units: 32, firstPass: 32, reworkMins: 0, copq: 0.00 },
+      { id: "OPS-104", shift: "AM", zone: "Transport Dispatch", booking: "BK-904", pet: "PET-504 (Cleo)", invoice: "INV-2026-504", status: "RED", blocker: "Portage Park route detour + van ramp latch check; pickup delayed", owner: "Dispatch (Lis)", eta: "10:30 AM", clientImpact: "Yes", units: 18, firstPass: 15, reworkMins: 40, copq: 35.00 },
+      { id: "OPS-105", shift: "PM", zone: "Front Desk / Storefront", booking: "BK-902", pet: "PET-502 (Luna)", invoice: "INV-2026-502", status: "YELLOW", blocker: "Live progress cutoff alert triggered; complimentary nail grind issued", owner: "Storefront (Jordan)", eta: "12:00 PM", clientImpact: "Yes", units: 45, firstPass: 42, reworkMins: 15, copq: 25.00 },
+      { id: "OPS-106", shift: "PM", zone: "Daycare Floor", booking: "—", pet: "Group Flex", invoice: "—", status: "GREEN", blocker: "Sensory-safe playgroup split; 20-min donor flex returned to Boarding", owner: "Floor Lead (Maya)", eta: "On Track", clientImpact: "No", units: 50, firstPass: 49, reworkMins: 5, copq: 0.00 }
+    ];
+
+    let currentTab = "floor";
+    let sorApproved = false;
+
+    function updateStatus(idx, newStatus) {
+      opsData[idx].status = newStatus;
+      if (newStatus === "GREEN") {
+        opsData[idx].eta = "Cleared";
+        opsData[idx].clientImpact = "No";
+      } else {
+        opsData[idx].clientImpact = "Yes";
+      }
+      renderAll();
+    }
+
+    function renderKPIs() {
+      const totalUnits = opsData.reduce((s, r) => s + r.units, 0);
+      const firstPass = opsData.reduce((s, r) => s + r.firstPass, 0);
+      const fpy = ((firstPass / totalUnits) * 100).toFixed(1);
+      const reworkHrs = (opsData.reduce((s, r) => s + r.reworkMins, 0) / 60).toFixed(1);
+      const copq = opsData.reduce((s, r) => s + r.copq, 0).toFixed(2);
+      const activeHolds = opsData.filter(r => r.status !== "GREEN").length;
+
+      document.getElementById("kpiGrid").innerHTML =
+        '<div class="kpi-card"><div class="kpi-label">Shift Throughput</div><div class="kpi-val">' + totalUnits + ' Tasks</div><div class="kpi-sub">Across 5 operational zones</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">First-Pass Yield (FPY)</div><div class="kpi-val" style="color:var(--green)">' + fpy + '%</div><div class="kpi-sub">' + firstPass + ' of ' + totalUnits + ' zero-defect</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Rework Labor & COPQ</div><div class="kpi-val" style="color:var(--amber)">$' + copq + '</div><div class="kpi-sub">' + reworkHrs + ' hrs rework labor logged</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Active Holds (Y/R)</div><div class="kpi-val" style="color:' + (activeHolds > 0 ? 'var(--red)' : 'var(--green)') + '">' + activeHolds + ' Active</div><div class="kpi-sub">Toggle row status below to simulate</div></div>';
+    }
+    function renderPanel() {
+      const panel = document.getElementById("viewPanel");
+      const holds = opsData.filter(r => r.status !== "GREEN");
+
+      if (currentTab === "floor") {
+        let rows = opsData.map((r, i) =>
+          '<tr>' +
+            '<td><strong>' + r.shift + '</strong></td>' +
+            '<td><strong>' + r.zone + '</strong><br><span style="font-size:12px;color:var(--slate-600)">' + r.pet + '</span></td>' +
+            '<td><span class="pill ' + r.status + '">' + r.status + '</span></td>' +
+            '<td><select class="status-sim" onchange="updateStatus(' + i + ', this.value)">' +
+              '<option value="GREEN"' + (r.status === 'GREEN' ? ' selected' : '') + '>GREEN</option>' +
+              '<option value="YELLOW"' + (r.status === 'YELLOW' ? ' selected' : '') + '>YELLOW</option>' +
+              '<option value="RED"' + (r.status === 'RED' ? ' selected' : '') + '>RED</option>' +
+            '</select></td>' +
+            '<td>' + r.blocker + '</td>' +
+            '<td><strong>' + r.owner + '</strong><br><span style="font-size:12px;color:var(--slate-600)">ETA: ' + r.eta + '</span></td>' +
+          '</tr>'
+        ).join("");
+
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>Production Office Whiteboard (3-Min Shift-Change Huddle)</strong><div style="font-size:12.5px;color:var(--slate-600)">Calming visual board: every Yellow/Red flag shows an assigned owner & resolution ETA.</div></div><span class="pill GREEN">Donor Flex Rule: 20-Min Micro-Bursts Active</span></div>' +
+          '<table><thead><tr><th>Shift</th><th>Facility Zone</th><th>Status</th><th>Simulate</th><th>Active Blocker / Adjustment</th><th>Owner & ETA</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      } else if (currentTab === "support") {
+        let rows = holds.map(r =>
+          '<tr><td><span class="pill ' + r.status + '">' + r.status + '</span></td><td><strong>' + r.zone + '</strong></td><td>' + r.booking + ' • ' + r.pet + '</td><td>' + r.blocker + '</td><td>' + r.owner + ' (<strong>' + r.eta + '</strong>)</td></tr>'
+        ).join("");
+
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>Support Silos Daily Pulse (QA, Grooming, Inventory & Dispatch)</strong><div style="font-size:12.5px;color:var(--slate-600)">Noise-filtered view: isolates only active YELLOW/RED holds requiring cross-team action.</div></div><span class="pill ' + (holds.length ? 'YELLOW' : 'GREEN') + '">' + holds.length + ' Actionable Holds</span></div>' +
+          (holds.length === 0 ? '<p>All zones GREEN. No support silo holds active.</p>' : '<table><thead><tr><th>Severity</th><th>Zone</th><th>Booking / Pet</th><th>Action Required</th><th>Owner & ETA</th></tr></thead><tbody>' + rows + '</tbody></table>');
+      } else if (currentTab === "storefront") {
+        const clientHolds = holds.filter(r => r.clientImpact === "Yes");
+        let rows = clientHolds.map(r =>
+          '<tr><td><strong>' + r.pet + '</strong><br><span style="font-size:12px;color:var(--slate-600)">' + r.booking + '</span></td><td><code>' + r.invoice + '</code></td><td>' + r.blocker + '</td><td><strong>' + r.eta + '</strong></td></tr>'
+        ).join("");
+
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>Storefront & Client-Facing Pre-Shift Briefing</strong><div style="font-size:12.5px;color:var(--slate-600)">Translates back-of-house holds into clear customer turnaround expectations & recovery credits.</div></div><span class="pill ' + (clientHolds.length ? 'RED' : 'GREEN') + '">' + clientHolds.length + ' Client-Impacting Alerts</span></div>' +
+          (clientHolds.length === 0 ? '<p>All client pickups, groomings, and add-ons running on schedule (GREEN).</p>' : '<table><thead><tr><th>Client / Pet</th><th>Invoice Ref</th><th>Front-Desk Talking Point</th><th>Expected Clearance</th></tr></thead><tbody>' + rows + '</tbody></table>');
+      } else if (currentTab === "exec") {
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>Senior Leadership Executive Rollup & Escalation Protocol (SOR)</strong><div style="font-size:12.5px;color:var(--slate-600)">Separates minor self-correctable variance from high-COPQ leaks requiring executive sign-off.</div></div><span class="pill ' + (sorApproved ? 'GREEN' : 'RED') + '">' + (sorApproved ? 'Escalation Approved' : '1 Decision Pending') + '</span></div>' +
+          '<p style="margin-top:0;font-size:13.5px;"><strong>Governance Filter:</strong> Grooming dryer thermostat drift ($15 COPQ) and Transport ramp latch ($35 COPQ) are flagged for targeted CAPA maintenance; Daycare sensory split ($0 COPQ) remains within manageable floor variance.</p>' +
+          '<div class="sor-box">' +
+            '<strong>Executive Escalation (Situation → Options → Recommendation)</strong>' +
+            '<p style="font-size:13.5px;margin:6px 0;"><strong>Situation:</strong> Recurring Grooming dryer thermostat drift is causing +25 min delays and complimentary service credits ($40/day cumulative COPQ).</p>' +
+            '<div class="opt-grid">' +
+              '<div class="opt-card"><strong>Option A (Protect Timeline):</strong><br>Authorize $280 same-day HVAC/appliance tech dispatch during PM shift gap. Zero lost bookings tomorrow.</div>' +
+              '<div class="opt-card"><strong>Option B (Protect Budget):</strong><br>Wait for standard Tuesday vendor window ($0 rush fee) and cap Grooming bay at 80% capacity for 48 hours.</div>' +
+            '</div>' +
+            '<p style="font-size:13.5px;margin:8px 0 12px;"><strong>Recommendation:</strong> Approve <strong>Option A</strong>—$280 repair pays back in 7 days of avoided COPQ credits while protecting peak holiday grooming revenue.</p>' +
+            '<button class="btn-approve" onclick="sorApproved=true;renderAll();">' + (sorApproved ? 'Option A Approved — Dispatched to Maintenance' : 'Approve Option A') + '</button>' +
+          '</div>';
+      }
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPanel();
+    }
+
+    function renderAll() { renderKPIs(); renderPanel(); }
+    renderAll();
+  </script>
+</body>
+</html>
