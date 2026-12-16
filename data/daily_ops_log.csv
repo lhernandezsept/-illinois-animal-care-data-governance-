@@ -1,0 +1,7 @@
+log_id,service_date,shift_window,facility_zone,service_type,booking_id,pet_id,invoice_id,status,ui_color_hex,blocker,owner,eta,customer_impact,units_produced,first_pass_units,rework_mins,copq_usd
+OPS-101,2026-12-16,AM,Daycare Floor,Daycare,BK-901,PET-501,INV-2026-501,GREEN,#16A34A,Standard group rotation; Barnaby (PET-501) cleared for enrichment add-on,Floor Lead (Maya),On Track,No,48,48,0,0.00
+OPS-102,2026-12-16,AM,Grooming Bay,Grooming,BK-902,PET-502,INV-2026-502,YELLOW,#D97706,Dryer station 2 thermostat drift; Luna (PET-502) bath/trim running +25 mins,Groom Lead (Elena),11:45 AM,Yes,14,12,25,15.00
+OPS-103,2026-12-16,AM,Boarding Wing,Boarding,BK-903,PET-503,INV-2026-503,GREEN,#16A34A,AM feeding & medication logs verified 100% on schedule for Mateo (PET-503),Boarding Lead (Sam),On Track,No,32,32,0,0.00
+OPS-104,2026-12-16,AM,Transport Dispatch,Transport,BK-904,PET-504,INV-2026-504,RED,#DC2626,Portage Park route detour + van ramp latch check; Cleo (PET-504) pickup delayed,Dispatch (Lis),10:30 AM,Yes,18,15,40,35.00
+OPS-105,2026-12-16,PM,Front Desk / Storefront,Grooming,BK-902,PET-502,INV-2026-502,YELLOW,#D97706,Client live progress cutoff alert triggered; complimentary nail grind issued for groom delay,Storefront (Jordan),12:00 PM,Yes,45,42,15,25.00
+OPS-106,2026-12-16,PM,Daycare Floor,Daycare,NONE,NONE,NONE,GREEN,#16A34A,Afternoon sensory-safe playgroup split; 20-min donor flex staff returned to Boarding,Floor Lead (Maya),On Track,No,50,49,5,0.00

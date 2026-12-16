@@ -213,3 +213,17 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
   ![2026 vs. 2027 Growth Forecast](diagrams/16_yoy_2026_vs_2027_growth_forecast.png)
 
 ---
+
+---
+
+## Multi-Silo Operational Visibility & Escalation Pipeline
+
+To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
+
+### Architecture & Workflow
+* **Single Source of Truth (`data/daily_ops_log.csv`):** Tracks shift-level status (`GREEN` / `YELLOW` / `RED`), First-Pass Yield (`FPY`), Rework Labor Minutes, and Cost of Poor Quality (`COPQ`) linked directly to `booking_id`, `pet_id`, and `invoice_id`.
+* **Automated Multi-Silo Summaries (`scripts/generate_silo_summaries.py`):** Parses daily operational logs to generate three tailored views without manual re-typing:
+  1. **Support Silos Pulse (QA / Grooming / Dispatch):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
+  2. **Storefront & Client Ops Brief:** Flags customer-facing turnaround delays and live progress cutoff alerts.
+  3. **Senior Leadership Executive Rollup:** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
+* **Margin & Quality Governance View (`sql/daily_ops_governance.sql`):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
