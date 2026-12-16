@@ -34,6 +34,8 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 ![Interactive Ops & Escalation Hub UI Preview](diagrams/22_ops_escalation_hub_ui.png)
 
 
+**Daily Operations Pulse — Siloed Department Visibility & Executive Escalation:**
+
 To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
 
 ### Key Deliverables & Architecture
