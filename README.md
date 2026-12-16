@@ -218,8 +218,7 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
 
 ## Multi-Silo Operational Visibility & Escalation Pipeline
 
-[![Launch Live Ops & Escalation Hub](https://shields.io)](https://github.io)
-[![View HTML Source](https://shields.io)](prototype/ops_escalation_hub.html)
+[![Launch Live Ops & Escalation Hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/ops_escalation_hub.html)
 
 ![Hub-and-Spoke Operational Visibility Architecture](diagrams/hub_and_spoke_ops_governance.svg)
 
