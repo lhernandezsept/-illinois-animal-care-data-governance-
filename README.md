@@ -100,6 +100,10 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 
 ![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png)
 
+### Interactive Multi-Silo Ops & Escalation Hub (Live Web App)
+
+![Interactive Ops & Escalation Hub UI Preview](diagrams/22_ops_escalation_hub_ui.png)
+
 
 To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
 
