@@ -98,7 +98,7 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 
 [![Launch Live Ops & Escalation Hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/ops_escalation_hub.html)
 
-![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png)
+![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png?v=2)
 
 ### Interactive Multi-Silo Ops & Escalation Hub (Live Web App)
 
