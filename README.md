@@ -218,6 +218,12 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
 
 ## Multi-Silo Operational Visibility & Escalation Pipeline
 
+[![Launch Live Ops & Escalation Hub](https://shields.io)](https://github.io)
+[![View HTML Source](https://shields.io)](prototype/ops_escalation_hub.html)
+
+![Hub-and-Spoke Operational Visibility Architecture](diagrams/hub_and_spoke_ops_governance.svg)
+
+
 To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
 
 ### Architecture & Workflow
