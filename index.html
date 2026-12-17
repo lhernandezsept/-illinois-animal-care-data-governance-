@@ -269,7 +269,7 @@
         metrics: ["all", "capacity", "fpy"],
         protoUrl: "prototype/staff_operations_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/prototype/staff_operations_prototype.html`,
-        files: "prototype/staff_operations_prototype.html • data/daily_ops_log.csv • scripts/generate_silo_summaries.py",
+        files: "prototype/staff_operations_prototype.html • sql/08_staff_shift_regimens.sql • data/daily_ops_log.csv",
         nextStep: "Client & Staff Service Progress → Verify how shift roster coverage absorbs live floor volume.",
         auth: {
           frontline: { badge: "Read / Shift Ack", cls: "auth-rw", desc: "View assigned shift zones and acknowledge regimen alerts. Restricted from SLA edits or billing rates." },
@@ -282,7 +282,7 @@
         metrics: ["all", "fpy", "capacity", "copq"],
         protoUrl: "prototype/pet_progress_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/prototype/pet_progress_prototype.html`,
-        files: "prototype/pet_progress_prototype.html • sql/daily_ops_governance.sql • data/daily_ops_log.csv",
+        files: "prototype/pet_progress_prototype.html • sql/service_progress_schema.sql • data/progress_samples",
         nextStep: "Multi-Silo Ops & Escalation Hub → Inspect how Yellow/Red service flags trigger donor flexing.",
         auth: {
           frontline: { badge: "Read / Write Log", cls: "auth-rw", desc: "Log service milestones, check-in timestamps, and raise frontline bottleneck flags." },
@@ -295,7 +295,7 @@
         metrics: ["all", "transport", "copq"],
         protoUrl: "prototype/driver_route_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/sql/07_transport_routing.sql`,
-        files: "sql/07_transport_routing.sql • scripts/analyze_transport_sequence.py • data/daily_ops_log.csv",
+        files: "prototype/driver_route_prototype.html • sql/07_transport_routing.sql • scripts/analyze_transport_sequence.py • data/transport_samples",
         nextStep: "Multi-Silo Ops & Escalation Hub → Trace how transit delays cascade into floor intake bottlenecks.",
         auth: {
           frontline: { badge: "Driver Manifest", cls: "auth-rw", desc: "View assigned stop sequence and confirm pickup/dropoff timestamps (scoped to active route)." },
@@ -343,7 +343,7 @@
       inspBadge.className = `auth-badge ${roleDetail.cls}`;
       document.getElementById("inspAuth").textContent = roleDetail.desc;
       document.getElementById("inspNext").textContent = activeMod.nextStep;
-      document.getElementById("inspFiles").innerHTML = activeMod.files.split(" • ").map(f => `<code>${f}</code>`).join(" • ");
+      document.getElementById("inspFiles").innerHTML = activeMod.files.split(" • ").map(f => `<a href="${REPO_BASE}/blob/main/${f}" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;"><code>${f}</code></a>`).join(" &bull; ");
       document.getElementById("launchProtoBtn").href = activeMod.protoUrl;
       document.getElementById("viewCodeBtn").href = activeMod.codeUrl;
       document.getElementById("sugModule").value = activeMod.title;
