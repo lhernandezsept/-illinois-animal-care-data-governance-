@@ -15,7 +15,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 | Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
 | :--- | :--- | :--- | :--- |
-| **1. Multi-Silo Ops & Escalation Hub** | [Launch Ops & Escalation Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) | `sql/daily_ops_governance.sql` | `data/daily_ops_log.csv` |
+| **1. Multi-Silo Ops & Escalation Hub** | [Launch Ops & Escalation Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | `data/daily_ops_log.csv` |
 | **2. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
 | **3. Daily Transport & Driver Dispatch** | **[Launch Transport Console](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html)** | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | [`data/transport_samples/`](data/transport_samples/) |
 | **5. Staff Regimens, Roster & Alerts** | **[Launch Staff & Manager Console](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html)** | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
@@ -44,7 +44,7 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
   1. **Support Silos Pulse (QA / Grooming / Dispatch):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
   2. **Storefront & Client Ops Brief:** Flags customer-facing turnaround delays and live progress cutoff alerts.
   3. **Senior Leadership Executive Rollup:** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
-* **Margin & Quality Governance View (`sql/daily_ops_governance.sql`):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
+* **Margin & Quality Governance View ([`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql)):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
 
 ## Live Pet Service Progress & Client Request Module (2026)
 
