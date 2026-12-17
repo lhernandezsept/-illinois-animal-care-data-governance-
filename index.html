@@ -3,69 +3,433 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pet Care Operations Governance — Interactive Prototypes</title>
+  <title>Multi-Silo Operational Workflow & Governance Navigator</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 2rem; }
-    .container { max-width: 1140px; margin: 0 auto; }
-    header { margin-bottom: 2rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem; }
-    h1 { margin: 0 0 0.5rem 0; font-size: 1.85rem; }
-    p.subtitle { color: #475569; margin: 0; font-size: 1.05rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
-    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
-    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 0.75rem; text-transform: uppercase; }
-    .card h2 { margin: 0 0 0.65rem 0; font-size: 1.25rem; }
-    .card p { color: #334155; line-height: 1.5; margin: 0 0 1.1rem 0; font-size: 0.95rem; }
-    .meta { font-size: 0.82rem; color: #64748b; margin-bottom: 1.25rem; background: #f1f5f9; padding: 0.65rem; border-radius: 8px; }
-    .btn { display: inline-block; text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; font-weight: 600; padding: 0.7rem 1.1rem; border-radius: 8px; }
-    .btn:hover { background: #1e293b; }
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; max-width: 760px; margin-top: 4px; }
+    .controls {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .controls { grid-template-columns: 1fr; } }
+    .control-group label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.pill {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    button.pill.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    button.pill.role-active { background: rgba(168, 85, 247, 0.18); border-color: var(--purple); color: #e9d5ff; font-weight: 600; }
+    .workspace { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
+    .flow-board, .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .board-header { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 0.85rem; color: var(--muted); }
+    .legend { display: flex; gap: 12px; font-size: 0.78rem; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+    .hub-spoke-grid { display: grid; grid-template-columns: 1fr 44px 1.05fr; gap: 12px; align-items: center; }
+    @media (max-width: 720px) { .hub-spoke-grid { grid-template-columns: 1fr; } .connector-col { display: none; } }
+    .spokes-col { display: flex; flex-direction: column; gap: 14px; }
+    .connector-col { display: flex; flex-direction: column; justify-content: space-around; align-items: center; height: 100%; color: var(--accent); font-weight: bold; }
+    .node { background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 14px 16px; cursor: pointer; }
+    .node.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+    .node.dimmed { opacity: 0.35; }
+    .node.highlighted { border-color: var(--green); }
+    .node-hub { background: linear-gradient(160deg, #0f172a 0%, #172554 100%); min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; }
+    .node-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .stage-tag { font-size: 0.72rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .auth-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--surface-alt); border: 1px solid var(--border); }
+    .auth-rw { color: var(--green); }
+    .auth-audit { color: var(--yellow); }
+    .auth-exec { color: #c084fc; }
+    .auth-restricted { color: var(--red); }
+    .node-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .node-handoff { font-size: 0.82rem; color: var(--muted); }
+    .node-footer { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--accent); }
+    .side-panel { display: flex; flex-direction: column; gap: 20px; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem; }
+    .detail-list li { background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); }
+    .detail-label { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); font-weight: 600; display: block; margin-bottom: 2px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 8px; font-size: 0.83rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    form { display: flex; flex-direction: column; gap: 10px; }
+    input, select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 12px; border-radius: 8px; font-size: 0.85rem; font-family: inherit; }
+    textarea { min-height: 70px; resize: vertical; }
+    .queue-item { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--yellow); border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.82rem; }
+    .queue-meta { color: var(--muted); font-size: 0.74rem; margin-bottom: 4px; }
+    .queue-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .mini-btn { font-size: 0.74rem; padding: 4px 9px; border-radius: 6px; background: var(--surface-alt); color: var(--accent); border: 1px solid var(--border); cursor: pointer; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Pet Care Operations Governance</h1>
-      <p class="subtitle">Interactive Front-End Prototypes &amp; Illinois Regulatory Control Workflows (Portage Park, Chicago Hub)</p>
+      <div>
+        <h1>Multi-Silo Operational Workflow &amp; Governance Navigator</h1>
+        <p class="subtitle">Select an operational metric and authorization role to trace frontline floor execution, regulatory quality governance, and executive decision-making.</p>
+      </div>
+      <a id="repoRootLink" class="btn" href="#" target="_blank" rel="noopener">View GitHub Repository</a>
     </header>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <span class="badge">Ops &amp; Quality Governance</span>
-          <h2>📊 Multi-Silo Ops &amp; Escalation Hub</h2>
-          <p><strong>Daily Operations Pulse:</strong> Hub-and-Spoke governance pipeline translating live floor logs into R/Y/G status boards, silo alerts, and executive COPQ trade-offs.</p>
-          <div class="meta"><strong>Pipeline:</strong> <code>scripts/generate_silo_summaries.py</code></div>
-        </div>
-        <a href="diagrams/hub_and_spoke_ops_governance.svg" class="btn">View Architecture Diagram →</a>
-      </div>
-      <div class="card">
-        <div>
-          <span class="badge">Client &amp; Staff Portal</span>
-          <h2>🐾 Live Pet Service Progress</h2>
-          <p>Milestone-driven care tracker giving owners live stage progress, care photos, and cutoff-enforced add-on requests.</p>
-          <div class="meta"><strong>Schema:</strong> <code>sql/service_progress_schema.sql</code></div>
-        </div>
-        <a href="prototype/pet_progress_prototype.html" class="btn">Launch Service Progress →</a>
-      </div>
 
-      <div class="card">
-        <div>
-          <span class="badge">Logistics &amp; Fleet Dispatch</span>
-          <h2>🚐 Transport &amp; Driver Dispatch</h2>
-          <p>Capacity-constrained pickup/dropoff loops anchored at Portage Park with pre-departure locks and sequential stop telemetry.</p>
-          <div class="meta"><strong>Schema:</strong> <code>sql/07_transport_routing.sql</code></div>
+    <section class="controls">
+      <div class="control-group">
+        <label>1. Filter Workflow by Operational Metric</label>
+        <div class="pill-row" id="metricPills">
+          <button type="button" class="pill active" data-metric="all">All Multi-Silo Flows</button>
+          <button type="button" class="pill" data-metric="fpy">First-Pass Yield &amp; Bottlenecks</button>
+          <button type="button" class="pill" data-metric="transport">Route Delay &amp; Sequence</button>
+          <button type="button" class="pill" data-metric="capacity">Zero-Slack Capacity &amp; Roster</button>
+          <button type="button" class="pill" data-metric="copq">COPQ &amp; Executive Escalation</button>
         </div>
-        <a href="prototype/driver_route_prototype.html" class="btn">Launch Transport Dispatch →</a>
       </div>
+      <div class="control-group">
+        <label>2. Simulate Role-Based Authorization</label>
+        <div class="pill-row" id="rolePills">
+          <button type="button" class="pill role-active" data-role="frontline">Frontline Staff</button>
+          <button type="button" class="pill" data-role="qa">QA / Compliance</button>
+          <button type="button" class="pill" data-role="exec">Executive / Business Owner</button>
+        </div>
+      </div>
+    </section>
 
-      <div class="card">
-        <div>
-          <span class="badge">Floor &amp; Manager Oversight</span>
-          <h2>📋 Staff Regimens &amp; Alerts</h2>
-          <p>Role-based progress bars for floor sanitation regimens (8 Ill. Adm. Code § 25.120), urgent alerts, and manager task dispatch.</p>
-          <div class="meta"><strong>Schema:</strong> <code>sql/08_staff_shift_regimens.sql</code></div>
+    <main class="workspace">
+      <section class="flow-board">
+        <div class="board-header">
+          <span>Click any module node to inspect repo files and next review steps</span>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--green);"></i>Active</span>
+            <span><i class="dot" style="background:var(--accent);"></i>Selected</span>
+          </div>
         </div>
-        <a href="prototype/staff_operations_prototype.html" class="btn">Launch Staff &amp; Manager Console →</a>
-      </div>
-    </div>
+        <div class="hub-spoke-grid">
+          <div class="spokes-col">
+            <div class="node selected" data-node="roster" tabindex="0" role="button">
+              <div class="node-top">
+                <span class="stage-tag">1. Shift Readiness</span>
+                <span class="auth-badge auth-rw" id="badge-roster">Read / Shift Ack</span>
+              </div>
+              <div class="node-title">Staff Regimens, Roster &amp; Alerts</div>
+              <div class="node-handoff">Sets floor zone coverage, regimens &amp; zero-slack capacity alerts.</div>
+              <div class="node-footer"><span>Feeds roster &rarr;</span><span>Inspect &rarr;</span></div>
+            </div>
+            <div class="node" data-node="service" tabindex="0" role="button">
+              <div class="node-top">
+                <span class="stage-tag">2. Floor Execution</span>
+                <span class="auth-badge auth-rw" id="badge-service">Read / Write Log</span>
+              </div>
+              <div class="node-title">Client &amp; Staff Service Progress</div>
+              <div class="node-handoff">Tracks live fulfillment, check-in timestamps &amp; floor bottleneck flags.</div>
+              <div class="node-footer"><span>Raises flag &rarr;</span><span>Inspect &rarr;</span></div>
+            </div>
+            <div class="node" data-node="transport" tabindex="0" role="button">
+              <div class="node-top">
+                <span class="stage-tag">3. Route Control</span>
+                <span class="auth-badge auth-rw" id="badge-transport">Driver Dispatch</span>
+              </div>
+              <div class="node-title">Daily Transport &amp; Driver Dispatch</div>
+              <div class="node-handoff">Validates pickup/dropoff route sequence &amp; transit delay variances.</div>
+              <div class="node-footer"><span>Flags delay &rarr;</span><span>Inspect &rarr;</span></div>
+            </div>
+          </div>
+          <div class="connector-col"><span>&rarr;</span><span>&rarr;</span><span>&rarr;</span></div>
+          <div class="node node-hub" data-node="hub" tabindex="0" role="button">
+            <div>
+              <div class="node-top">
+                <span class="stage-tag">4. Governance Hub</span>
+                <span class="auth-badge auth-restricted" id="badge-hub">Read-Only Status</span>
+              </div>
+              <div class="node-title">Multi-Silo Ops &amp; Escalation Hub</div>
+              <div class="node-handoff" style="margin-top:8px;">Consolidates Red/Yellow/Green floor status, enforces QA deviation holds, triggers donor-department flexing, and surfaces COPQ trade-offs.</div>
+            </div>
+            <div class="node-footer"><span>&larr; Reallocates</span><span>Inspect Hub &rarr;</span></div>
+          </div>
+        </div>
+      </section>
+      <aside class="side-panel">
+        <div class="card">
+          <h2>
+            <span id="inspTitle">Staff Regimens, Roster &amp; Alerts</span>
+            <span class="auth-badge auth-rw" id="inspRoleBadge">Read / Shift Ack</span>
+          </h2>
+          <ul class="detail-list">
+            <li>
+              <span class="detail-label">Role Authorization &amp; Data Scope</span>
+              <span id="inspAuth">View assigned shift zones and acknowledge regimen alerts.</span>
+            </li>
+            <li>
+              <span class="detail-label">Recommended Next Module to Review</span>
+              <span id="inspNext">Client &amp; Staff Service Progress &rarr; Verify shift coverage.</span>
+            </li>
+            <li>
+              <span class="detail-label">Linked Repository Artifacts</span>
+              <span id="inspFiles"><code>prototype/staff_operations_prototype.html</code></span>
+            </li>
+          </ul>
+          <div class="btn-row">
+            <a id="launchProtoBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Launch Live Prototype</a>
+            <a id="viewCodeBtn" class="btn" href="#" target="_blank" rel="noopener">Open Source in GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Submit Suggestion for Business Owners</span>
+            <span class="auth-badge">Audit Queue</span>
+          </h2>
+          <form id="suggestionForm">
+            <select id="sugModule" required>
+              <option value="Staff Regimens, Roster & Alerts">Module 1: Roster &amp; Alerts</option>
+              <option value="Client & Staff Service Progress">Module 2: Service Progress</option>
+              <option value="Daily Transport & Driver Dispatch">Module 3: Transport Dispatch</option>
+              <option value="Multi-Silo Ops & Escalation Hub">Module 4: Escalation Hub</option>
+            </select>
+            <select id="sugPriority" required>
+              <option value="Bottleneck / FPY">Impact: Bottleneck / First-Pass Yield</option>
+              <option value="QA / Regulatory Compliance">Impact: QA / Regulatory Compliance</option>
+              <option value="Route / Capacity Flex">Impact: Route / Capacity Flex</option>
+              <option value="COPQ / Executive KPI">Impact: COPQ / Executive KPI</option>
+            </select>
+            <input type="text" id="sugAuthor" placeholder="Your Name or Role (e.g., QA Lead)" required />
+            <textarea id="sugText" placeholder="Describe workflow improvement or escalation rule..." required></textarea>
+            <div class="btn-row" style="margin-top:4px;">
+              <button type="submit" class="btn btn-primary">Add to Review Queue</button>
+              <button type="button" id="exportCsvBtn" class="btn">Export Queue (.csv)</button>
+            </div>
+          </form>
+          <div id="queueContainer"></div>
+        </div>
+      </aside>
+    </main>
   </div>
+  <script>
+    const GITHUB_USER = "lhernandezsept";
+    const GITHUB_REPO = "Pet-Care-Operations-Governance";
+    const REPO_BASE = `https://github.com/lhernandezsept/Pet-Care-Operations-Governance`;
+    document.getElementById("repoRootLink").href = REPO_BASE;
+
+    const MODULES = {
+      roster: {
+        title: "Staff Regimens, Roster & Alerts",
+        metrics: ["all", "capacity", "fpy"],
+        protoUrl: "prototype/staff_operations_prototype.html",
+        codeUrl: `${REPO_BASE}/blob/main/prototype/staff_operations_prototype.html`,
+        files: "prototype/staff_operations_prototype.html • data/daily_ops_log.csv • scripts/generate_silo_summaries.py",
+        nextStep: "Client & Staff Service Progress → Verify how shift roster coverage absorbs live floor volume.",
+        auth: {
+          frontline: { badge: "Read / Shift Ack", cls: "auth-rw", desc: "View assigned shift zones and acknowledge regimen alerts. Restricted from SLA edits or billing rates." },
+          qa: { badge: "Compliance Audit", cls: "auth-audit", desc: "Verify staff certification coverage and ratio compliance across regulated floor zones." },
+          exec: { badge: "Full Override", cls: "auth-exec", desc: "Approve overtime thresholds, cross-department donor flexing, and labor allocation rules." }
+        }
+      },
+      service: {
+        title: "Client & Staff Service Progress",
+        metrics: ["all", "fpy", "capacity", "copq"],
+        protoUrl: "prototype/pet_progress_prototype.html",
+        codeUrl: `${REPO_BASE}/blob/main/prototype/pet_progress_prototype.html`,
+        files: "prototype/pet_progress_prototype.html • sql/daily_ops_governance.sql • data/daily_ops_log.csv",
+        nextStep: "Multi-Silo Ops & Escalation Hub → Inspect how Yellow/Red service flags trigger donor flexing.",
+        auth: {
+          frontline: { badge: "Read / Write Log", cls: "auth-rw", desc: "Log service milestones, check-in timestamps, and raise frontline bottleneck flags." },
+          qa: { badge: "Deviation Hold", cls: "auth-audit", desc: "Place quality holds on incomplete regimens and audit First-Pass Yield (FPY) exceptions." },
+          exec: { badge: "KPI & SLA View", cls: "auth-exec", desc: "Monitor live throughput, queue wait times, and rework labor hours across service lines." }
+        }
+      },
+      transport: {
+        title: "Daily Transport & Driver Dispatch",
+        metrics: ["all", "transport", "copq"],
+        protoUrl: "prototype/driver_route_prototype.html",
+        codeUrl: `${REPO_BASE}/blob/main/sql/07_transport_routing.sql`,
+        files: "sql/07_transport_routing.sql • scripts/analyze_transport_sequence.py • data/daily_ops_log.csv",
+        nextStep: "Multi-Silo Ops & Escalation Hub → Trace how transit delays cascade into floor intake bottlenecks.",
+        auth: {
+          frontline: { badge: "Driver Manifest", cls: "auth-rw", desc: "View assigned stop sequence and confirm pickup/dropoff timestamps (scoped to active route)." },
+          qa: { badge: "Chain-of-Custody", cls: "auth-audit", desc: "Audit transit window compliance and validate foreign-key handoffs between transport and intake." },
+          exec: { badge: "Route & Cost Control", cls: "auth-exec", desc: "Review route efficiency variances, missed-window penalties, and fleet utilization." }
+        }
+      },
+      hub: {
+        title: "Multi-Silo Ops & Escalation Hub",
+        metrics: ["all", "fpy", "transport", "capacity", "copq"],
+        protoUrl: "prototype/ops_escalation_hub.html",
+        codeUrl: `${REPO_BASE}/blob/main/prototype/ops_escalation_hub.html`,
+        files: "prototype/ops_escalation_hub.html • sql/daily_ops_governance.sql • scripts/generate_silo_summaries.py",
+        nextStep: "Staff Regimens, Roster & Alerts → Close the loop by reviewing donor-staff reallocation.",
+        auth: {
+          frontline: { badge: "Read-Only Status", cls: "auth-restricted", desc: "View Red/Yellow/Green floor alerts and active donor-flex requests; COPQ metrics hidden." },
+          qa: { badge: "Governance Sign-Off", cls: "auth-audit", desc: "Approve containment actions, verify root-cause documentation, and clear regulatory holds." },
+          exec: { badge: "Executive Control", cls: "auth-exec", desc: "Full cross-silo visibility including Cost of Poor Quality (COPQ), rework labor, and SLA trade-offs." }
+        }
+      }
+    };
+    let selectedMetric = "all";
+    let selectedRole = "frontline";
+    let selectedNode = "roster";
+
+    function renderState() {
+      document.querySelectorAll(".node").forEach(el => {
+        const key = el.dataset.node;
+        const mod = MODULES[key];
+        const isMatch = mod.metrics.includes(selectedMetric);
+        el.classList.toggle("selected", key === selectedNode);
+        el.classList.toggle("dimmed", !isMatch);
+        el.classList.toggle("highlighted", selectedMetric !== "all" && isMatch);
+        const badgeEl = document.getElementById(`badge-${key}`);
+        const roleInfo = mod.auth[selectedRole];
+        badgeEl.textContent = roleInfo.badge;
+        badgeEl.className = `auth-badge ${roleInfo.cls}`;
+      });
+
+      const activeMod = MODULES[selectedNode];
+      const roleDetail = activeMod.auth[selectedRole];
+      document.getElementById("inspTitle").textContent = activeMod.title;
+      const inspBadge = document.getElementById("inspRoleBadge");
+      inspBadge.textContent = roleDetail.badge;
+      inspBadge.className = `auth-badge ${roleDetail.cls}`;
+      document.getElementById("inspAuth").textContent = roleDetail.desc;
+      document.getElementById("inspNext").textContent = activeMod.nextStep;
+      document.getElementById("inspFiles").innerHTML = activeMod.files.split(" • ").map(f => `<code>${f}</code>`).join(" • ");
+      document.getElementById("launchProtoBtn").href = activeMod.protoUrl;
+      document.getElementById("viewCodeBtn").href = activeMod.codeUrl;
+      document.getElementById("sugModule").value = activeMod.title;
+    }
+
+    document.getElementById("metricPills").addEventListener("click", e => {
+      if (!e.target.matches("button.pill")) return;
+      document.querySelectorAll("#metricPills .pill").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      selectedMetric = e.target.dataset.metric;
+      renderState();
+    });
+
+    document.getElementById("rolePills").addEventListener("click", e => {
+      if (!e.target.matches("button.pill")) return;
+      document.querySelectorAll("#rolePills .pill").forEach(b => b.classList.remove("role-active"));
+      e.target.classList.add("role-active");
+      selectedRole = e.target.dataset.role;
+      renderState();
+    });
+
+    document.querySelectorAll(".node").forEach(el => {
+      el.addEventListener("click", () => { selectedNode = el.dataset.node; renderState(); });
+    });
+
+    const STORAGE_KEY = "ops_navigator_suggestions_v1";
+    const loadSuggestions = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } };
+    const saveSuggestions = items => localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+
+    function buildGitHubIssueUrl(item) {
+      const title = encodeURIComponent(`[Ops Suggestion] ${item.module} — ${item.priority}`);
+      const body = encodeURIComponent(`### Business Owner Workflow Suggestion\n- **Module:** ${item.module}\n- **Impact:** ${item.priority}\n- **Submitted By:** ${item.author} (${item.role})\n- **Date:** ${item.timestamp}\n\n### Proposed Improvement\n${item.text}`);
+      return `${REPO_BASE}/issues/new?title=${title}&body=${body}`;
+    }
+
+    function renderQueue() {
+      const container = document.getElementById("queueContainer");
+      const items = loadSuggestions();
+      if (!items.length) {
+        container.innerHTML = `<p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">No pending suggestions in local session queue yet.</p>`;
+        return;
+      }
+      container.innerHTML = items.map((item, idx) => `
+        <div class="queue-item">
+          <div class="queue-meta"><strong>${item.module}</strong> &bull; ${item.priority} &bull; By ${item.author}</div>
+          <div>${item.text}</div>
+          <div class="queue-actions">
+            <a class="mini-btn" href="${buildGitHubIssueUrl(item)}" target="_blank" rel="noopener">Log to GitHub Issues &rarr;</a>
+            <button type="button" class="mini-btn" onclick="deleteSuggestion(${idx})">Dismiss</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.deleteSuggestion = idx => { const items = loadSuggestions(); items.splice(idx, 1); saveSuggestions(items); renderQueue(); };
+
+    document.getElementById("suggestionForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const items = loadSuggestions();
+      items.unshift({
+        module: document.getElementById("sugModule").value,
+        priority: document.getElementById("sugPriority").value,
+        author: document.getElementById("sugAuthor").value.trim(),
+        text: document.getElementById("sugText").value.trim(),
+        role: selectedRole,
+        timestamp: new Date().toISOString()
+      });
+      saveSuggestions(items);
+      document.getElementById("sugText").value = "";
+      renderQueue();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const items = loadSuggestions();
+      if (!items.length) { alert("Add at least one suggestion before exporting."); return; }
+      const headers = ["timestamp", "module", "priority", "author", "role", "suggestion"];
+      const rows = items.map(i => [i.timestamp, i.module, i.priority, i.author, i.role, i.text].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "business_owner_suggestions.csv";
+      a.click();
+    });
+
+    renderState();
+    renderQueue();
+  </script>
 </body>
 </html>
