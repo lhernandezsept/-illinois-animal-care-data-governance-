@@ -15,7 +15,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 | Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
 | :--- | :--- | :--- | :--- |
-| **1. Multi-Silo Ops & Escalation Hub** | [Launch Ops & Escalation Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | `data/daily_ops_log.csv` |
+| **1. Multi-Silo Ops & Escalation Hub** | [Launch Ops & Escalation Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
 | **2. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
 | **3. Daily Transport & Driver Dispatch** | **[Launch Transport Console](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html)** | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | [`data/transport_samples/`](data/transport_samples/) |
 | **5. Staff Regimens, Roster & Alerts** | **[Launch Staff & Manager Console](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html)** | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
@@ -39,7 +39,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
 
 ### Key Deliverables & Architecture
-* **Single Source of Truth (`data/daily_ops_log.csv`):** Tracks shift-level status (`GREEN` / `YELLOW` / `RED`), First-Pass Yield (`FPY`), Rework Labor Minutes, and Cost of Poor Quality (`COPQ`) linked directly to `booking_id`, `pet_id`, and `invoice_id`.
+* **Single Source of Truth ([`data/daily_ops_log.csv`](data/daily_ops_log.csv)):** Tracks shift-level status (`GREEN` / `YELLOW` / `RED`), First-Pass Yield (`FPY`), Rework Labor Minutes, and Cost of Poor Quality (`COPQ`) linked directly to `booking_id`, `pet_id`, and `invoice_id`.
 * **Automated Multi-Silo Summaries (`scripts/generate_silo_summaries.py`):** Parses daily operational logs to generate three tailored views without manual re-typing:
   1. **Support Silos Pulse (QA / Grooming / Dispatch):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
   2. **Storefront & Client Ops Brief:** Flags customer-facing turnaround delays and live progress cutoff alerts.
