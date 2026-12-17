@@ -9,6 +9,10 @@
 
 ---
 
+### 🧭 Interactive Multi-Silo Workflow & Governance Navigator
+> **[Launch Live Workflow & Role-Access Navigator →](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/)**  
+> Filter operations by **First-Pass Yield**, **Route Sequence**, **Zero-Slack Capacity**, or **COPQ**; simulate **Frontline**, **QA/Compliance**, and **Executive** access scopes; and submit workflow improvement suggestions directly to the Business Owner review queue.
+
 ## 🚀 Interactive Operational Prototypes (Quick-Jump Hub)
 
 Explore all four live, browser-based operational workflows hosted on **[GitHub Pages Prototype Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/)**:
