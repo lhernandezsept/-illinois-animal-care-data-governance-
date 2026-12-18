@@ -315,6 +315,7 @@ function focusVanStop(lat, lng, seq) {
               <option value="GROOM_RUSH">Holiday Grooming Rush (+25m Careful Coat Finish)</option>
               <option value="MED_HOLIDAY">Holiday Senior &amp; Medication Protocol Reassurance</option>
               <option value="LATE_PICKUP">Holiday Eve Early Close &amp; Grace Window Reminder</option>
+              <option value="BOARDING_WAITLIST">Holiday Boarding Waitlist (50-Unit Cap Reached)</option>
             </select>
             <button type="button" onclick="copyHolidayScript()" id="copyHolidayBtn" style="background:#b45309; color:#ffffff; border:none; border-radius:6px; padding:4px 10px; font-weight:700; font-size:0.76rem; cursor:pointer;">📋 Copy Script</button>
           </div>
@@ -869,7 +870,8 @@ const HOLIDAY_SCRIPTS = {
   WINTER_TRANSIT: "Our Portage Park dispatch van completed its winter safety inspection and is pacing carefully for Chicago road conditions—your updated curbside window is [ETA], and [Pet Name] is cozy and secure onboard.",
   GROOM_RUSH: "[Pet Name]’s holiday bath is complete! To keep their coat safe and stress-free during our peak schedule, we’re finishing on low heat for a [ETA] pickup—and we’ve included a complimentary nail grind.",
   MED_HOLIDAY: "Even during our holiday rush, [Pet Name] is in our dedicated Small & Senior care cohort—their [Time] medication and mobility ramp protocol are logged and verified on schedule.",
-  LATE_PICKUP: "Quick holiday hours reminder: our storefront closes at [Time] today for holiday eve. If travel runs behind, just reply here so our on-duty lead can coordinate your grace-window handoff smoothly."
+  LATE_PICKUP: "Quick holiday hours reminder: our storefront closes at [Time] today for holiday eve. If travel runs behind, just reply here so our on-duty lead can coordinate your grace-window handoff smoothly.",
+  BOARDING_WAITLIST: "Our 50-unit holiday boarding suites are currently at full safety capacity for those dates, so we’ve added [Pet Name] to our priority waitlist—we’ll notify you immediately if a suite opens and can also reserve daytime daycare or flexible drop-off windows in the meantime."
 };
 
 function updateHolidayScript() {
