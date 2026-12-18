@@ -60,7 +60,11 @@ function toggleVarianceDrawer(open) {
                <button type="button" onclick="resolveVariance('${v.id}', 'GRACE_APPROVED')" style="background:#059669;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:0.74rem;font-weight:700;cursor:pointer;">✔ Approve Grace &amp; Log Call</button>
                <button type="button" onclick="resolveVariance('${v.id}', 'POLICY_FEE_APPLIED')" style="background:#b45309;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:0.74rem;font-weight:700;cursor:pointer;">$ Apply Policy &amp; Log Call</button>
              </div>`
-          : `<div style="margin-top:6px;font-size:0.72rem;color:#92400e;font-weight:700;">🔒 Switch to Manager View for formal disposition &amp; client outreach logging</div>`);
+          : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+               <input type="text" id="note-${v.id}" placeholder="Client outreach note (e.g., Called owner, waived fee / confirmed 4pm pickup)..." style="flex:1;min-width:220px;padding:4px 8px;font-size:0.76rem;border:1px solid #cbd5e1;border-radius:6px;" />
+               <button type="button" onclick="resolveVariance('${v.id}', 'GRACE_APPROVED')" style="background:#059669;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:0.74rem;font-weight:700;cursor:pointer;">✔ Approve Grace &amp; Log Call</button>
+               <button type="button" onclick="resolveVariance('${v.id}', 'POLICY_FEE_APPLIED')" style="background:#b45309;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:0.74rem;font-weight:700;cursor:pointer;">$ Apply Policy &amp; Log Call</button>
+             </div>`);
 
     return `
       <div style="background:${bg};border:1.5px solid ${border};border-radius:8px;padding:10px 12px;">
@@ -270,12 +274,9 @@ function focusVanStop(lat, lng, seq) {
       </div>
       <a href="ops_escalation_hub.html" style="font-size:0.78rem; font-weight:700; color:#2563eb; text-decoration:none;">Open Full Escalation Hub →</a>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:8px;">
+    <div style="display:grid; grid-template-columns:1fr; gap:8px;">
       <button type="button" id="pulseRegimensPill" onclick="setTab('REGIMENS'); document.getElementById('taskList').scrollIntoView({behavior:'smooth', block:'center'});" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; font-size:0.78rem; font-weight:700; padding:6px 10px; border-radius:8px; cursor:pointer; text-align:left;">
         📋 Assigned Floor Regiments: <span id="pulseRegimensText">1 Open Alert(s) in Floor Regiments</span> →
-      </button>
-      <button type="button" onclick="setTab('ROSTER');" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:0.78rem; font-weight:700; padding:6px 10px; border-radius:8px; cursor:pointer; text-align:left;">
-        🐾 Live Operational Roster (Dec 13): 3 High-Care Flags &amp; Luna Dryer +25m →
       </button>
     </div>
     <div style="margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
@@ -284,7 +285,7 @@ function focusVanStop(lat, lng, seq) {
         <span id="pulseTriageLabel" style="color:#d97706;">1 / 2 Active Streams Stabilized (50%)</span>
       </div>
       <div class="pbar-bg" style="margin:6px 0 4px;"><div id="pulseTriageFill" class="pbar-fill" style="width:50%; background:#f59e0b;"></div></div>
-      <div id="pulseTriageSub" style="font-size:0.78rem; color:#64748b;">Live Roster (Dec 13) paced with ETAs; 1 open alert in Assigned Floor Regiments</div>
+      <div id="pulseTriageSub" style="font-size:0.78rem; color:#64748b;">Out-of-Window Service Windows active; 1 open alert in Assigned Floor Regiments</div>
       <div id="pulseOwnerOutreachOutput" style="margin-top:8px; padding:8px 10px; background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; font-size:0.78rem; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <span><strong>📣 Owner Review &amp; Outreach Output:</strong> 1 Out-of-Window Late Check-In (Grace Fee Waived • SMS Sent) • 1 Cancellation Hold Pending Owner Disposition</span>
               </div>
@@ -336,7 +337,6 @@ function focusVanStop(lat, lng, seq) {
 
   <div style="display:flex;gap:0.6rem;margin-bottom:1rem;">
     <button class="btn btn-dark" id="tabRegimens" onclick="setTab('REGIMENS')">📋 Assigned Floor Regiments</button>
-    <button class="btn btn-outline" id="tabRoster" onclick="setTab('ROSTER')">🐾 Live Operational Roster (Saturday, Dec 13, 2026)</button>
     <button class="btn btn-outline" id="tabNextDay" onclick="setTab('NEXTDAY')">📅 Next-Day Published Logistics (Sunday, Dec 14, 2026)</button>
   </div>
 
@@ -381,11 +381,6 @@ function focusVanStop(lat, lng, seq) {
     <div id="taskList"></div>
   </div>
 
-  </div>
-
-  <div id="rosterView" style="display:none;">
-    <div class="grid-2" id="zoneCapSummary"></div>
-    
   </div>
 
   <div class="sql" id="sqlAudit">-- Layer 4 Shift Compliance & Sanitation Audit Log</div>
@@ -598,12 +593,9 @@ function setTab(t) {
   const isRos = t === 'ROSTER';
   const isNext = t === 'NEXTDAY';
   document.getElementById('regimensView').style.display = isReg ? 'block' : 'none';
-  document.getElementById('rosterView').style.display = isRos ? 'block' : 'none';
   document.getElementById('nextDayView').style.display = isNext ? 'block' : 'none';
   document.getElementById('tabRegimens').className = isReg ? 'btn btn-dark' : 'btn btn-outline';
-  document.getElementById('tabRoster').className = isRos ? 'btn btn-dark' : 'btn btn-outline';
   document.getElementById('tabNextDay').className = isNext ? 'btn btn-dark' : 'btn btn-outline';
-  if (isRos) renderRoster();
 }
 
 function renderRoster() {
@@ -747,7 +739,7 @@ function syncTopPulseProgress() {
     lbl.textContent = "2 / 2 Active Streams Stabilized (100%)";
     fill.style.width = "100%";
     fill.style.background = "#16a34a";
-    if (sub) sub.textContent = "Assigned Floor Regiments & Live Operational Roster (Dec 13) 100% stabilized";
+    if (sub) sub.textContent = "Assigned Floor Regiments & Out-of-Window Service Windows 100% stabilized";
   } else {
     if (pill) { pill.style.background = "#fee2e2"; pill.style.color = "#991b1b"; pill.style.borderColor = "#fca5a5"; }
     if (txt) txt.textContent = openAlerts + " Open Alert(s) in Floor Regiments";
