@@ -474,5 +474,73 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<script id="manager-route-sla-badge">
+function renderManagerRouteSlaBadge() {
+  // Check localStorage for any live route SLA delay state from driver/staff consoles
+  const routeState = JSON.parse(localStorage.getItem("chispa_van02_sla") || "null") || {
+    vehicle: "VAN-02",
+    manifest: "RTE-2026-02",
+    crates: "4/6",
+    delayedStops: 0,
+    maxDelayMins: 0
+  };
+
+  const isDelayed = routeState.delayedStops > 0 || routeState.maxDelayMins > 15;
+
+  // Target Tab 2 (Manager KPI & Pulse) panel first, fallback to KPI container
+  const kpiSection =
+    document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi'], [id*='kpi']") ||
+    Array.from(document.querySelectorAll("section, div")).find(el =>
+      el.textContent && el.textContent.includes("Manager KPI") && el.querySelectorAll("div").length > 2
+    ) ||
+    document.querySelector("main, .container");
+
+  if (!kpiSection) return;
+
+  let badgeWrap = document.getElementById("manager-route-sla-wrap");
+  if (!badgeWrap) {
+    badgeWrap = document.createElement("div");
+    badgeWrap.id = "manager-route-sla-wrap";
+    badgeWrap.style.cssText = "display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:12px 0; padding:10px 14px; border-radius:10px; border:1px solid; font-size:13px;";
+    kpiSection.prepend(badgeWrap);
+  }
+
+  if (isDelayed) {
+    badgeWrap.style.background = "#fef3c7";
+    badgeWrap.style.borderColor = "#f59e0b";
+    badgeWrap.style.color = "#92400e";
+  } else {
+    badgeWrap.style.background = "#ecfdf5";
+    badgeWrap.style.borderColor = "#10b981";
+    badgeWrap.style.color = "#065f46";
+  }
+
+  const statusPill = isDelayed
+    ? `⚠️ ${routeState.delayedStops} Stop Delayed (>${routeState.maxDelayMins || 15}m)`
+    : `✅ On Schedule (Within 15m SLA)`;
+
+  badgeWrap.innerHTML = `
+    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="font-weight:700;">🚐 Route SLA Status:</span>
+      <span style="padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background:${isDelayed ? '#fde68a' : '#d1fae5'}; color:${isDelayed ? '#78350f' : '#064e3b'};">
+        ${routeState.vehicle} (${routeState.manifest}) • ${statusPill}
+      </span>
+      <span style="font-size:12px; opacity:0.9;">Crates: ${routeState.crates} • Hub: Portage Park (60641)</span>
+    </div>
+    <a href="driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map"
+       style="padding:5px 11px; border-radius:8px; background:${isDelayed ? '#d97706' : '#059669'}; color:#ffffff; font-size:12px; font-weight:600; text-decoration:none; white-space:nowrap;">
+      Inspect Live Driver Map →
+    </a>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderManagerRouteSlaBadge();
+  window.addEventListener("storage", renderManagerRouteSlaBadge);
+  document.querySelectorAll("button, [role='tab']").forEach(tab => {
+    tab.addEventListener("click", () => setTimeout(renderManagerRouteSlaBadge, 60));
+  });
+});
+</script>
 </body>
 </html>
