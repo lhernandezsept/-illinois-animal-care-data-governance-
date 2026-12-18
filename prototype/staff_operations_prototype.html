@@ -840,6 +840,186 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("storage", renderPulseRouteSlaBadge);
 });
 </script>
+<script id="storefront-roster-enhancer">
+document.addEventListener("DOMContentLoaded", () => {
+  const rosterHeading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span")).find(el =>
+    el.children.length <= 1 && el.textContent && el.textContent.includes("Live Operational Roster")
+  );
+  if (!rosterHeading) return;
+
+  const rosterSection = rosterHeading.closest("section, article, .card, div[style*='border']") || rosterHeading.parentElement;
+  if (!rosterSection) return;
+
+  const zoneSelect = rosterSection.querySelector("select");
+
+  // 1. Build One-Tap Zone Filter Pills + Instant Pet Search Bar
+  const toolbar = document.createElement("div");
+  toolbar.id = "storefront-quick-filter-bar";
+  toolbar.style.cssText = "display:flex; flex-direction:column; gap:10px; margin:12px 0; padding:12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;";
+
+  const zones = [
+    { label: "All (32)", value: "all" },
+    { label: "Yard A", value: "Yard A" },
+    { label: "Yard B", value: "Yard B" },
+    { label: "Yard C", value: "Yard C" },
+    { label: "Puppy Pen", value: "Puppy" },
+    { label: "Suites / Groom", value: "Suite" },
+    { label: "🚐 In Transit (Van #02)", value: "TRANSIT" }
+  ];
+
+  toolbar.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+      <div id="zone-pill-group" style="display:flex; flex-wrap:wrap; gap:6px;">
+        ${zones.map((z, idx) => `
+          <button type="button" data-zone-pill="${z.value}"
+            style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid ${idx === 0 ? '#1e293b' : '#cbd5e1'}; background:${idx === 0 ? '#1e293b' : '#ffffff'}; color:${idx === 0 ? '#ffffff' : '#334155'};">
+            ${z.label}
+          </button>
+        `).join("")}
+      </div>
+      <input type="search" id="storefront-pet-search" placeholder="🔍 Search pet name, PET-ID, crate, or med flag..."
+        style="min-width:240px; flex:1; max-width:340px; padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:12.5px; background:#ffffff;" />
+    </div>
+  `;
+
+  if (zoneSelect && zoneSelect.parentElement) {
+    zoneSelect.parentElement.insertAdjacentElement("afterend", toolbar);
+  } else {
+    rosterHeading.insertAdjacentElement("afterend", toolbar);
+  }
+
+  // Locate roster rows/cards inside rosterSection (excluding the Van #02 tracker drawer)
+  function getRosterRows() {
+    const tracker = Array.from(rosterSection.querySelectorAll("div")).find(d =>
+      d.textContent && d.textContent.includes("Live Driver Route & Drop-Off Tracker")
+    );
+    return Array.from(rosterSection.querySelectorAll("tr, li, .roster-row, .pet-row, div[data-pet], div")).filter(el => {
+      if (tracker && tracker.contains(el)) return false;
+      if (toolbar.contains(el)) return false;
+      const txt = el.textContent || "";
+      return /PET-\d{3}/.test(txt) && el.children.length >= 1 && el.children.length <= 8 && txt.length < 450;
+    });
+  }
+
+  let activeZone = "all";
+  let searchQuery = "";
+  const transitIds = ["PET-501", "PET-029", "PET-502", "PET-504"];
+
+  function applyRosterFilters() {
+    const rows = getRosterRows();
+    rows.forEach(row => {
+      const txt = row.textContent || "";
+      const matchesSearch = !searchQuery || txt.toLowerCase().includes(searchQuery.toLowerCase());
+      let matchesZone = true;
+
+      if (activeZone === "TRANSIT") {
+        matchesZone = transitIds.some(id => txt.includes(id)) || txt.toLowerCase().includes("van #02") || txt.toLowerCase().includes("transit");
+      } else if (activeZone !== "all") {
+        matchesZone = txt.toLowerCase().includes(activeZone.toLowerCase());
+      }
+
+      row.style.display = (matchesSearch && matchesZone) ? "" : "none";
+    });
+  }
+
+  toolbar.querySelectorAll("[data-zone-pill]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeZone = btn.getAttribute("data-zone-pill");
+      toolbar.querySelectorAll("[data-zone-pill]").forEach(b => {
+        const isSelected = b === btn;
+        b.style.background = isSelected ? "#1e293b" : "#ffffff";
+        b.style.color = isSelected ? "#ffffff" : "#334155";
+        b.style.borderColor = isSelected ? "#1e293b" : "#cbd5e1";
+      });
+
+      // Sync native dropdown if matching option exists
+      if (zoneSelect) {
+        const matchingOpt = Array.from(zoneSelect.options).find(o =>
+          activeZone === "all" ? o.value === "all" || o.text.includes("All") : o.text.toLowerCase().includes(activeZone.toLowerCase())
+        );
+        if (matchingOpt) zoneSelect.value = matchingOpt.value;
+      }
+
+      // Auto-open Van #02 tracker drawer if user clicks "In Transit (Van #02)"
+      if (activeZone === "TRANSIT") {
+        const openVanBtn = Array.from(document.querySelectorAll("button, a")).find(el =>
+          el.textContent && (el.textContent.includes("Van #02") || el.textContent.includes("live driver map"))
+        );
+        if (openVanBtn) openVanBtn.click();
+      }
+
+      applyRosterFilters();
+    });
+  });
+
+  const searchInput = document.getElementById("storefront-pet-search");
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value.trim();
+    applyRosterFilters();
+  });
+
+  // 2. Click-to-View Pet Care Card Drawer (Replaces Standalone Pet Directory)
+  const drawer = document.createElement("div");
+  drawer.id = "storefront-pet-care-drawer";
+  drawer.style.cssText = "display:none; position:fixed; top:0; right:0; width:360px; max-width:92vw; height:100vh; background:#ffffff; border-left:1px solid #cbd5e1; box-shadow:-8px 0 24px rgba(15,23,42,0.14); z-index:9999; padding:20px; overflow-y:auto;";
+  document.body.appendChild(drawer);
+
+  function openPetCareDrawer(rowText, petId) {
+    const isTransit = transitIds.includes(petId);
+    drawer.style.display = "block";
+    drawer.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:14px;">
+        <div>
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; color:#059669; background:#d1fae5; padding:2px 8px; border-radius:999px;">✓ IL § 25.120 QA Passed</span>
+          <h3 style="margin:6px 0 0 0; font-size:17px; color:#0f172a;">Pet Care & Shift Card (${petId})</h3>
+        </div>
+        <button type="button" id="close-pet-drawer-btn" style="border:1px solid #cbd5e1; background:#f8fafc; border-radius:8px; padding:4px 10px; font-weight:700; cursor:pointer;">✕</button>
+      </div>
+      <div style="padding:12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0; font-size:13px; color:#1e293b; line-height:1.5; margin-bottom:14px;">
+        <strong>Active Shift Assignment:</strong><br/>
+        ${rowText.replace(/\s+/g, " ").trim()}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:#334155; margin-bottom:16px;">
+        <div style="padding:8px 10px; border-radius:8px; background:#eff6ff; border:1px solid #bfdbfe;">
+          <strong>🛡️ Layer 4 Storefront Scope:</strong> Client billing & personal contact details masked; care, feeding, and handling protocols active.
+        </div>
+        ${isTransit ? `
+          <div style="padding:8px 10px; border-radius:8px; background:#f5f3ff; border:1px solid #ddd6fe; color:#4c1d95;">
+            <strong>🚐 Van #02 Manifest Linked:</strong> Assigned to Route RTE-2026-02 (Portage Park Hub 60641).
+          </div>
+        ` : ""}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a href="pet_progress_prototype.html?pet=${petId}"
+           style="text-align:center; padding:9px 12px; border-radius:8px; background:#2563eb; color:#ffffff; font-size:13px; font-weight:600; text-decoration:none;">
+          Open Live Service Milestone Tracker →
+        </a>
+        ${isTransit ? `
+          <a href="driver_route_prototype.html?vehicle=VAN-02"
+             style="text-align:center; padding:9px 12px; border-radius:8px; background:#6d28d9; color:#ffffff; font-size:13px; font-weight:600; text-decoration:none;">
+            Track Crate on Van #02 Map →
+          </a>
+        ` : ""}
+      </div>
+    `;
+
+    document.getElementById("close-pet-drawer-btn").addEventListener("click", () => {
+      drawer.style.display = "none";
+    });
+  }
+
+  getRosterRows().forEach(row => {
+    const match = (row.textContent || "").match(/PET-\d{3}/);
+    if (!match) return;
+    row.style.cursor = "pointer";
+    row.title = "Click to open Pet Care & Shift Card";
+    row.addEventListener("click", (e) => {
+      if (e.target.closest("button, a, input, select")) return;
+      openPetCareDrawer(row.textContent, match[0]);
+    });
+  });
+});
+</script>
 </body>
 </html>
 <script>
