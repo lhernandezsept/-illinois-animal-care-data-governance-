@@ -194,7 +194,7 @@
                 <span class="stage-tag">4. Governance Hub</span>
                 <span class="auth-badge auth-restricted" id="badge-hub">Read-Only Status</span>
               </div>
-              <div class="node-title">Multi-Silo Ops &amp; Escalation Hub</div>
+              <div class="node-title">Daily Operations Pulse: Service Checkout &amp; Escalation Hub</div>
               <div class="node-handoff" style="margin-top:8px;">Consolidates Red/Yellow/Green floor status, enforces QA deviation holds, triggers donor-department flexing, and surfaces COPQ trade-offs.</div>
             </div>
             <div class="node-footer"><span>&larr; Reallocates</span><span>Inspect Hub &rarr;</span></div>
@@ -237,7 +237,7 @@
               <option value="Staff Regimens, Roster & Alerts">Module 1: Roster &amp; Alerts</option>
               <option value="Client & Staff Service Progress">Module 2: Service Progress</option>
               <option value="Daily Transport & Driver Dispatch">Module 3: Transport Dispatch</option>
-              <option value="Multi-Silo Ops & Escalation Hub">Module 4: Escalation Hub</option>
+              <option value="Daily Operations Pulse: Service Checkout & Escalation Hub">Module 4: Escalation Hub</option>
             </select>
             <select id="sugPriority" required>
               <option value="Bottleneck / FPY">Impact: Bottleneck / First-Pass Yield</option>
@@ -283,7 +283,7 @@
         protoUrl: "prototype/pet_progress_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/prototype/pet_progress_prototype.html`,
         files: "prototype/pet_progress_prototype.html • sql/service_progress_schema.sql • data/progress_samples",
-        nextStep: "Multi-Silo Ops & Escalation Hub → Inspect how Yellow/Red service flags trigger donor flexing.",
+        nextStep: "Daily Operations Pulse: Service Checkout & Escalation Hub → Inspect how Yellow/Red service flags trigger donor flexing.",
         auth: {
           frontline: { badge: "Read / Write Log", cls: "auth-rw", desc: "Log service milestones, check-in timestamps, and raise frontline bottleneck flags." },
           qa: { badge: "Deviation Hold", cls: "auth-audit", desc: "Place quality holds on incomplete regimens and audit First-Pass Yield (FPY) exceptions." },
@@ -296,7 +296,7 @@
         protoUrl: "prototype/driver_route_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/sql/07_transport_routing.sql`,
         files: "prototype/driver_route_prototype.html • sql/07_transport_routing.sql • scripts/analyze_transport_sequence.py • data/transport_samples",
-        nextStep: "Multi-Silo Ops & Escalation Hub → Trace how transit delays cascade into floor intake bottlenecks.",
+        nextStep: "Daily Operations Pulse: Service Checkout & Escalation Hub → Trace how transit delays cascade into floor intake bottlenecks.",
         auth: {
           frontline: { badge: "Driver Manifest", cls: "auth-rw", desc: "View assigned stop sequence and confirm pickup/dropoff timestamps (scoped to active route)." },
           qa: { badge: "Chain-of-Custody", cls: "auth-audit", desc: "Audit transit window compliance and validate foreign-key handoffs between transport and intake." },
@@ -304,7 +304,7 @@
         }
       },
       hub: {
-        title: "Multi-Silo Ops & Escalation Hub",
+        title: "Daily Operations Pulse: Service Checkout & Escalation Hub",
         metrics: ["all", "fpy", "transport", "capacity", "copq"],
         protoUrl: "prototype/ops_escalation_hub.html",
         codeUrl: `${REPO_BASE}/blob/main/prototype/ops_escalation_hub.html`,

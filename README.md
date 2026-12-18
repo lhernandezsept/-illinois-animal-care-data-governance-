@@ -24,7 +24,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 | Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
 | :--- | :--- | :--- | :--- |
-| **1. Multi-Silo Ops & Escalation Hub** | [**Launch Ops & Escalation Hub**](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
+| **1. Daily Operations Pulse: Service Checkout & Escalation Hub** | [**Launch Ops & Escalation Hub**](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
 | **2. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
 | **3. Daily Transport & Driver Dispatch** | [**Launch Transport Console**](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html) | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | `data/transport_samples/` |
 | **4. Transport Sequence Validation** | **[View Statistical Chart](diagrams/19_transport_sequence_validation.png)** | [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py) | [`transport_route_performance_eval.csv`](data/transport_samples/transport_route_performance_eval.csv) |
@@ -38,9 +38,9 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 ![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png?v=2)
 
-### Interactive Multi-Silo Ops & Escalation Hub (Live Web App)
+### Interactive Daily Operations Pulse: Service Checkout & Escalation Hub (Live Web App)
 
-![Interactive Ops & Escalation Hub UI Preview](diagrams/22_ops_escalation_hub_ui.png?v=4)
+![Interactive Ops & Escalation Hub UI Preview](diagrams/22_ops_escalation_hub_ui.png?v=5)
 
 
 **Daily Operations Pulse — Siloed Department Visibility & Executive Escalation:**
