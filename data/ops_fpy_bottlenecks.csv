@@ -1,0 +1,9 @@
+metric_id,service_date,shift_window,facility_zone,workflow_stage,booking_id,assigned_staff_id,units_inspected,first_pass_units,fpy_pct,is_bottleneck,bottleneck_type,queue_delay_mins,rework_mins,copq_usd,resolution_action,governance_tier
+FPY-201,2026-12-16,AM,Daycare Floor,Group Intake & Yard Rotation,BK-901,STF-02,48,48,100.0,No,NONE,0,0,0.00,Standard flow; zero queue hold,GREEN
+FPY-202,2026-12-16,AM,Grooming Bay,Coat Drying & Finishing,BK-902,STF-03,14,12,85.7,Yes,EQUIPMENT_DRIFT,25,25,15.00,Dryer Station 2 thermostat drift; escalated via SOR Option A,YELLOW
+FPY-203,2026-12-16,AM,Boarding Wing,AM Feeding & Insulin Med Gate,BK-903,STF-01,32,32,100.0,No,NONE,0,0,0.00,100% protocol-compliant under 8 Ill. Adm. Code 25.120,GREEN
+FPY-204,2026-12-16,AM,Transport Dispatch,Morning Pickup Loop (Portage Park),BK-904,STF-04,18,15,83.3,Yes,ROUTE_AND_HARDWARE_HOLD,35,40,35.00,Van ramp latch check + route detour; storefront ETA alert sent,RED
+FPY-205,2026-12-16,PM,Front Desk / Storefront,Client Progress Photo & Cutoff Gate,BK-902,STF-02,45,42,93.3,Yes,HANDOFF_CUTOFF_LAG,15,15,25.00,Mid-bath photo cutoff alert triggered; complimentary nail grind issued,YELLOW
+FPY-206,2026-12-16,PM,Daycare Floor,PM Sensory-Safe Split & Yard Handoff,BK-905,STF-01,50,49,98.0,No,MINOR_SELF_CORRECTED,4,5,0.00,20-min donor micro-burst absorbed handoff; within manageable variance,GREEN
+FPY-207,2026-12-17,AM,Grooming Bay,Pre-Bath Intake & Coat Check,BK-906,STF-03,16,13,81.3,Yes,STAFFING_CONGESTION,20,30,20.00,Deployed 20-min donor flex from Daycare Floor to clear intake queue,YELLOW
+FPY-208,2026-12-17,AM,Boarding Wing,Discharge & Med Reconciliation,BK-907,STF-01,30,30,100.0,No,NONE,0,0,0.00,Zero discharge bottlenecks; all meds reconciled on first pass,GREEN
