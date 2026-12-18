@@ -425,7 +425,7 @@ function renderRoster() {
     <div class="card" onclick="toggleVanDrawer(true)" style="margin:0;cursor:pointer;border:1.5px solid #c4b5fd;transition:transform 0.15s;" title="Click to inspect live driver map & drop-off stop list">
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>🚐 Transportation (Van #02)</span><span>4 / 6 (66.7%)</span></div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:66.7%;background:#7c3aed;"></div></div>
-      <div style="font-size:0.78rem;color:#6d28d9;font-weight:700;">📍 Click to view live driver map &amp; stop list &rarr;</div>
+      <div onclick="event.stopPropagation(); toggleVanDrawer(true);" style="font-size:0.78rem;color:#6d28d9;font-weight:700;cursor:pointer;text-decoration:underline;">📍 Click to view live driver map &amp; stop list &rarr;</div>
     </div>
   `;
 
