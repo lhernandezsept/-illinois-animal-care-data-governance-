@@ -217,7 +217,7 @@
     </p>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('floor', this)">1. Production Floor Whiteboard</button>
+      <button class="tab-btn active" onclick="switchTab('floor', this)">1. Service Checkout &amp; Handoff Board</button>
       <button class="tab-btn" onclick="switchTab('support', this)">2. Support &amp; Storefront Pulse (QA / Client Brief)</button>
       <button class="tab-btn" onclick="switchTab('exec', this)">3. Senior Leadership SOR Rollup</button>
     </div>
@@ -226,12 +226,12 @@
   </div>
   <script>
     const opsData = [
-      { id: "OPS-101", shift: "AM", zone: "Daycare Floor", booking: "BK-901", pet: "PET-501 (Barnaby)", invoice: "INV-2026-501", status: "GREEN", blocker: "Standard group rotation; cleared for enrichment add-on", owner: "Floor Lead (Maya)", eta: "On Track", clientImpact: "No", units: 48, firstPass: 48, reworkMins: 0, copq: 0.00 },
-      { id: "OPS-102", shift: "AM", zone: "Grooming Bay", booking: "BK-902", pet: "PET-502 (Luna)", invoice: "INV-2026-502", status: "YELLOW", blocker: "Dryer station 2 thermostat drift; bath/trim running +25 mins", owner: "Groom Lead (Elena)", eta: "11:45 AM", clientImpact: "Yes", units: 14, firstPass: 12, reworkMins: 25, copq: 15.00 },
-      { id: "OPS-103", shift: "AM", zone: "Boarding Wing", booking: "BK-903", pet: "PET-503 (Mateo)", invoice: "INV-2026-503", status: "GREEN", blocker: "AM feeding & medication logs verified 100% on schedule", owner: "Boarding Lead (Sam)", eta: "On Track", clientImpact: "No", units: 32, firstPass: 32, reworkMins: 0, copq: 0.00 },
-      { id: "OPS-104", shift: "AM", zone: "Transport Dispatch", booking: "BK-904", pet: "PET-504 (Cleo)", invoice: "INV-2026-504", status: "RED", blocker: "Portage Park route detour + van ramp latch check; pickup delayed", owner: "Dispatch (Lis)", eta: "10:30 AM", clientImpact: "Yes", units: 18, firstPass: 15, reworkMins: 40, copq: 35.00 },
-      { id: "OPS-105", shift: "PM", zone: "Front Desk / Storefront", booking: "BK-902", pet: "PET-502 (Luna)", invoice: "INV-2026-502", status: "YELLOW", blocker: "Live progress cutoff alert triggered; complimentary nail grind issued", owner: "Storefront (Jordan)", eta: "12:00 PM", clientImpact: "Yes", units: 45, firstPass: 42, reworkMins: 15, copq: 25.00 },
-      { id: "OPS-106", shift: "PM", zone: "Health & Isolation", booking: "BK-905", pet: "PET-067 (Gigi)", invoice: "INV-2026-505", status: "YELLOW", blocker: "Not feeling well (mild lethargy/appetite dip); moved to Quiet Observation Suite & owner check-in sent", owner: "Care Lead (Maya)", eta: "11:30 AM", clientImpact: "Yes", units: 12, firstPass: 11, reworkMins: 15, copq: 0.00 }
+      { id: "OPS-101", shift: "AM", zone: "Daycare Floor", booking: "BK-901", pet: "PET-501 (Barnaby)", invoice: "INV-2026-501", status: "GREEN", blocker: "Standard group rotation; cleared for enrichment add-on", owner: "Floor Lead (Maya)", eta: "On Track", clientImpact: "No", script: "✅ Ready for checkout: [Pet] had a great playgroup session—all care logs & belongings are packed at the front desk.", units: 48, firstPass: 48, reworkMins: 0, copq: 0.00 },
+      { id: "OPS-102", shift: "AM", zone: "Grooming Bay", booking: "BK-902", pet: "PET-502 (Luna)", invoice: "INV-2026-502", status: "YELLOW", blocker: "Dryer station 2 thermostat drift; bath/trim running +25 mins", owner: "Groom Lead (Elena)", eta: "11:45 AM", clientImpact: "Yes", script: "🎄 Holiday Grooming Rush: Luna’s bath is done; we’re finishing on low heat for safety (ready at 11:45 AM) with a complimentary nail grind.", units: 14, firstPass: 12, reworkMins: 25, copq: 15.00 },
+      { id: "OPS-103", shift: "AM", zone: "Boarding Wing", booking: "BK-903", pet: "PET-503 (Mateo)", invoice: "INV-2026-503", status: "GREEN", blocker: "AM feeding & medication logs verified 100% on schedule", owner: "Boarding Lead (Sam)", eta: "On Track", clientImpact: "No", script: "✅ Ready for checkout: [Pet] had a great playgroup session—all care logs & belongings are packed at the front desk.", units: 32, firstPass: 32, reworkMins: 0, copq: 0.00 },
+      { id: "OPS-104", shift: "AM", zone: "Transport Dispatch", booking: "BK-904", pet: "PET-504 (Cleo)", invoice: "INV-2026-504", status: "RED", blocker: "Portage Park route detour + van ramp latch check; pickup delayed", owner: "Dispatch (Lis)", eta: "10:30 AM", clientImpact: "Yes", script: "❄️ Winter Transit Buffer: Van #02 completed its safety check and is pacing carefully via Portage Park (updated curbside ETA: 10:30 AM).", units: 18, firstPass: 15, reworkMins: 40, copq: 35.00 },
+      { id: "OPS-105", shift: "PM", zone: "Front Desk / Storefront", booking: "BK-902", pet: "PET-502 (Luna)", invoice: "INV-2026-502", status: "YELLOW", blocker: "Live progress cutoff alert triggered; complimentary nail grind issued", owner: "Storefront (Jordan)", eta: "12:00 PM", clientImpact: "Yes", script: "📸 Progress Cutoff Script: We’ve completed your service add-on and waived today’s rush window fee—ready for pickup at 12:00 PM.", units: 45, firstPass: 42, reworkMins: 15, copq: 25.00 },
+      { id: "OPS-106", shift: "PM", zone: "Health & Isolation", booking: "BK-905", pet: "PET-067 (Gigi)", invoice: "INV-2026-505", status: "YELLOW", blocker: "Not feeling well (mild lethargy/appetite dip); moved to Quiet Observation Suite & owner check-in sent", owner: "Care Lead (Maya)", eta: "11:30 AM", clientImpact: "Yes", script: "🩺 Health Observation Hold: Gigi had a mild appetite dip, so she’s resting comfortably in our Quiet Suite—our lead is reviewing vitals before 11:30 AM discharge.", units: 12, firstPass: 11, reworkMins: 15, copq: 0.00 }
     ];
 
     let currentTab = "floor";
@@ -277,14 +277,14 @@
               '<option value="YELLOW"' + (r.status === 'YELLOW' ? ' selected' : '') + '>YELLOW</option>' +
               '<option value="RED"' + (r.status === 'RED' ? ' selected' : '') + '>RED</option>' +
             '</select></td>' +
-            '<td>' + r.blocker + '</td>' +
+            '<td><div>' + r.blocker + '</div><div style="margin-top:5px;padding:5px 8px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;font-size:11.5px;color:#78350f;">' + (r.script || "") + '</div></td>' +
             '<td><strong>' + r.owner + '</strong><br><span style="font-size:12px;color:var(--slate-600)">ETA: ' + r.eta + '</span></td>' +
           '</tr>'
         ).join("");
 
         panel.innerHTML =
-          '<div class="panel-header"><div><strong>Production Office Whiteboard (3-Min Shift-Change Huddle)</strong><div style="font-size:12.5px;color:var(--slate-600)">Calming visual board: every Yellow/Red flag shows an assigned owner & resolution ETA.</div></div><span class="pill GREEN">Donor Flex Rule: 20-Min Micro-Bursts Active</span></div>' +
-          '<table><thead><tr><th>Shift</th><th>Facility Zone</th><th>Status</th><th>Simulate</th><th>Active Blocker / Adjustment</th><th>Owner & ETA</th></tr></thead><tbody>' + rows + '</tbody></table>';
+          '<div class="panel-header"><div><strong>Service Checkout &amp; Live Handoff Board (3-Min Shift-Change Huddle)</strong><div style="font-size:12.5px;color:var(--slate-600)">Tracks checkout readiness, live status simulation, and customer-safe holiday front-desk scripts.</div></div><span class="pill GREEN">Donor Flex Rule: 20-Min Micro-Bursts Active</span></div>' +
+          '<table><thead><tr><th>Shift</th><th>Checkout / Zone</th><th>Status</th><th>Simulate</th><th>Operational Status &amp; Front-Desk / Holiday Script</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + rows + '</tbody></table>';
       } else if (currentTab === "support") {
         let supportRows = holds.map(r =>
           '<tr><td><span class="pill ' + r.status + '">' + r.status + '</span></td><td><strong>' + r.zone + '</strong></td><td>' + r.booking + ' / ' + r.pet + '</td><td>' + r.blocker + '</td><td><strong>' + r.owner + '</strong> (ETA: ' + r.eta + ')</td></tr>'
