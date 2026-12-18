@@ -43,6 +43,23 @@ function openMedGroomSuiteFilter() {
   if (rosterCard) rosterCard.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+
+function markPetCareComplete(petId, btn) {
+  const doneSet = new Set(JSON.parse(localStorage.getItem("chispa_completed_pet_tasks") || "[]"));
+  doneSet.add(petId);
+  localStorage.setItem("chispa_completed_pet_tasks", JSON.stringify([...doneSet]));
+  if (btn) {
+    btn.textContent = "✓ Completed & Logged to Shift Audit";
+    btn.style.background = "#047857";
+    btn.disabled = true;
+  }
+  const card = document.querySelector(`.roster-pet-card[data-pet-id="${petId}"]`);
+  if (card) {
+    card.style.background = "#ecfdf5";
+    card.style.borderColor = "#10b981";
+  }
+}
+
 </script>
   <script>
 const varianceItems = [
@@ -933,6 +950,7 @@ function jumpToPulsePet(petId) {
           <strong>Active Shift Assignment:</strong><br/>${card.textContent.replace(/\s+/g, " ").trim()}
         </div>
         <a href="pet_progress_prototype.html?pet=${petId}" style="display:block;text-align:center;padding:9px 12px;border-radius:8px;background:#2563eb;color:#fff;font-size:13px;font-weight:600;text-decoration:none;margin-bottom:8px;">Open Live Service Milestone Tracker →</a>
+        <button type="button" onclick="markPetCareComplete('${petId}', this)" style="display:block;width:100%;text-align:center;padding:9px 12px;border-radius:8px;background:#059669;color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px;">✓ Mark Station / Care Task Complete</button>
         ${isTransit ? `<a href="driver_route_prototype.html?vehicle=VAN-02" style="display:block;text-align:center;padding:9px 12px;border-radius:8px;background:#6d28d9;color:#fff;font-size:13px;font-weight:600;text-decoration:none;">Track Crate on Van #02 Map →</a>` : ""}
       `;
     });
