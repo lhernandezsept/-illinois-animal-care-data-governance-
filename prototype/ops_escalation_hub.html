@@ -280,7 +280,8 @@
         '<div class="kpi-card"><div class="kpi-label">Shift Throughput</div><div class="kpi-val">' + totalUnits + ' Tasks</div><div class="kpi-sub">Care stages, med logs & stops (5 zones)</div></div>' +
         '<div class="kpi-card"><div class="kpi-label">First-Pass Yield (FPY)</div><div class="kpi-val" style="color:var(--green)">' + fpy + '%</div><div class="kpi-sub">' + firstPass + ' of ' + totalUnits + ' on-time & protocol-compliant</div></div>' +
         '<div class="kpi-card"><div class="kpi-label">Rework Labor & COPQ</div><div class="kpi-val" style="color:var(--amber)">$' + copq + '</div><div class="kpi-sub">' + reworkHrs + ' hrs rework labor logged</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">Active Holds (Y/R)</div><div class="kpi-val" style="color:' + (activeHolds > 0 ? 'var(--red)' : 'var(--green)') + '">' + activeHolds + ' Active</div><div class="kpi-sub">Toggle row status below to simulate</div></div>';
+        '<div class="kpi-card"><div class="kpi-label">Active Holds (Y/R)</div><div class="kpi-val" style="color:' + (activeHolds > 0 ? 'var(--red)' : 'var(--green)') + '">' + activeHolds + ' Active</div><div class="kpi-sub">Toggle row status below to simulate</div></div>' +
+        '<div class="kpi-card" style="grid-column: 1 / -1; background:#eff6ff; border-color:#bfdbfe;"><div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#1e3a8a;"><span>👔 Manager Biosecurity &amp; 8 Ill. Adm. Code § 25.120 Compliance</span><span>3 / 4 Audits Verified (75%)</span></div><div style="height:8px;background:#dbeafe;border-radius:999px;overflow:hidden;margin:6px 0;"><div style="width:75%;height:100%;background:#2563eb;"></div></div><div class="kpi-sub">Play-yard sanitation logs, alert broadcasts &amp; shift sign-offs synced from Storefront Console</div></div>';
     }
     function renderPanel() {
       const panel = document.getElementById("viewPanel");
