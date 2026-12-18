@@ -28,7 +28,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 | **2. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
 | **3. Daily Transport & Driver Dispatch** | [**Launch Transport Console**](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/driver_route_prototype.html) | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | `data/transport_samples/` |
 | **4. Transport Sequence Validation** | **[View Statistical Chart](diagrams/19_transport_sequence_validation.png)** | [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py) | [`transport_route_performance_eval.csv`](data/transport_samples/transport_route_performance_eval.csv) |
-| **5. Staff Regimens, Roster & Alerts** | [**Launch Staff & Manager Console**](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html) | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
+| **5. Assigned Floor Regiments & Roster** | [**Launch Staff & Manager Console**](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html) | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
 
 ---
 
