@@ -574,43 +574,57 @@ render();
 document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   const targetPet = params.get("pet");
+  const isQueueLink = window.location.hash === "#alert-pulse-queue" || Boolean(targetPet);
 
-  if (targetPet) {
-    const marker = document.querySelector(`[data-pet-id="${targetPet}"]`);
-    const card = marker ? (marker.closest("div[style], .card, .alert-card, li, tr") || marker.parentElement) : null;
-    if (card) {
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
-      card.style.outline = "3px solid #2563eb";
-      card.style.boxShadow = "0 0 0 6px rgba(37, 99, 235, 0.15)";
-      card.style.borderRadius = "8px";
+  // Locate the Out-of-Window Check-Ins/Outs & Cancellations drawer/section
+  const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, summary, button, div, span"));
+  const queueHeader = headings.find(el =>
+    el.textContent && el.textContent.includes("Out-of-Window Check-Ins/Outs & Cancellations")
+  );
+
+  if (queueHeader) {
+    queueHeader.id = "alert-pulse-queue";
+    if (isQueueLink) {
+      // Auto-expand if inside a <details> or collapsible button toggle
+      const details = queueHeader.closest("details");
+      if (details) details.open = true;
+
+      const toggleBtn = queueHeader.closest("button") || queueHeader.querySelector("button");
+      if (toggleBtn && toggleBtn.getAttribute("aria-expanded") === "false") {
+        toggleBtn.click();
+      } else {
+        // Check for hidden sibling container
+        const wrapper = queueHeader.closest("section, .card, div[style]") || queueHeader.parentElement;
+        if (wrapper) {
+          wrapper.querySelectorAll("[style*='display: none'], [style*='display:none'], .hidden").forEach(hiddenEl => {
+            hiddenEl.style.display = "block";
+            hiddenEl.classList.remove("hidden");
+          });
+        }
+      }
     }
   }
 
-  const petIds = ["PET-112", "PET-084", "PET-140"];
-  function syncCount() {
-    const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
-    const remaining = petIds.filter(id => !resolved.includes(id)).length;
-    localStorage.setItem("chispa_active_alert_count", remaining);
+  // Scroll & highlight specific pet card (Toby PET-112, Bella PET-084, Rocky PET-140)
+  if (targetPet) {
+    setTimeout(() => {
+      const targetEl = Array.from(document.querySelectorAll("div, li, tr")).find(el =>
+        el.textContent && el.textContent.includes(targetPet) && el.querySelector("button")
+      );
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        targetEl.style.outline = "3px solid #2563eb";
+        targetEl.style.boxShadow = "0 0 0 6px rgba(37, 99, 235, 0.18)";
+        targetEl.style.borderRadius = "8px";
+      } else if (queueHeader) {
+        queueHeader.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 150);
+  } else if (window.location.hash === "#alert-pulse-queue" && queueHeader) {
+    setTimeout(() => queueHeader.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
   }
-
-  petIds.forEach(id => {
-    const marker = document.querySelector(`[data-pet-id="${id}"]`);
-    const container = marker ? (marker.closest("div[style], .card, .alert-card, li, tr") || marker.parentElement) : null;
-    if (!container) return;
-    container.querySelectorAll("button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const resolved = new Set(JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]"));
-        resolved.add(id);
-        localStorage.setItem("chispa_resolved_pets", JSON.stringify([...resolved]));
-        syncCount();
-      });
-    });
-  });
-
-  syncCount();
 });
 </script>
-
 </body>
 </html>
 <script>

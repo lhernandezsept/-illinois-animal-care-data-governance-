@@ -432,97 +432,83 @@
     renderQueue();
   </script>
 
-<script id="index-pulse-sync">
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("a, div, section").forEach(el => {
-    if (el.textContent && el.textContent.includes("Active Service Alert Pulse")) {
-      const link = el.tagName === "A" ? el : el.querySelector("a");
-      if (link && !link.getAttribute("href").includes("staff_operations_prototype.html")) {
-        link.setAttribute("href", "prototype/staff_operations_prototype.html?role=owner#alert-pulse-queue");
-      }
-    }
-  });
-
-  function refreshPulseCount() {
-    const saved = localStorage.getItem("chispa_active_alert_count");
-    if (saved === null) return;
-    const badge = document.getElementById("pulse-alert-badge");
-    if (badge) {
-      badge.textContent = Number(saved) === 0 ? "0 Active • All Clear" : `${saved} Active`;
-    }
-  }
-
-  refreshPulseCount();
-  window.addEventListener("storage", refreshPulseCount);
-});
-</script>
-
-
 <script id="out-of-window-pulse-override">
-document.addEventListener("DOMContentLoaded", () => {
-  // Remove any dynamically injected red Assigned Floor Regiments pill/banner
-  document.querySelectorAll("a, div, li, span, p").forEach(el => {
-    if (el.children.length === 0 && el.textContent && el.textContent.includes("Assigned Floor Regiments:")) {
-      const box = el.closest("a, div, li") || el;
-      box.remove();
+function renderOutOfWindowPulse() {
+  // 1. Remove any red Assigned Floor Regiments alert bar anywhere on the page
+  document.querySelectorAll("a, div, li, p, span").forEach(el => {
+    if (el.textContent && el.textContent.includes("Assigned Floor Regiments:") && el.textContent.includes("Open Alert")) {
+      const container = el.closest("a, li, div") || el;
+      container.remove();
     }
   });
 
-  // Ensure Active Service Alert Pulse renders only Out-of-Window Check-In/Out & Cancellation items
-  const pulseContainers = Array.from(document.querySelectorAll("div, section")).filter(el =>
-    el.textContent && el.textContent.includes("Active Service Alert Pulse") && el.querySelector("a")
+  // 2. Find the Active Service Alert Pulse header
+  const pulseTitle = Array.from(document.querySelectorAll("*")).find(el =>
+    el.children.length === 0 && el.textContent && el.textContent.trim().includes("Active Service Alert Pulse")
   );
-  const pulseCard = pulseContainers.sort((a, b) => a.textContent.length - b.textContent.length)[0];
+  if (!pulseTitle) return;
 
-  if (pulseCard && !document.getElementById("out-of-window-pulse-list")) {
-    const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
-    const items = [
-      {
-        id: "PET-112",
-        tag: "LATE CHECK-IN (+45m)",
-        text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM",
-        bg: "#fef3c7",
-        border: "#f59e0b",
-        color: "#92400e"
-      },
-      {
-        id: "PET-084",
-        tag: "EARLY PICKUP (-90m)",
-        text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM",
-        bg: "#fef3c7",
-        border: "#f59e0b",
-        color: "#92400e"
-      },
-      {
-        id: "PET-140",
-        tag: "SAME-DAY CANCELLATION",
-        text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)",
-        bg: "#fee2e2",
-        border: "#ef4444",
-        color: "#991b1b"
-      }
-    ].filter(item => !resolved.includes(item.id));
+  const pulseCard = pulseTitle.closest("div[style], section, article, .card") || pulseTitle.parentElement.parentElement;
+  if (!pulseCard) return;
 
-    const list = document.createElement("div");
-    list.id = "out-of-window-pulse-list";
-    list.style.cssText = "display:flex; flex-direction:column; gap:8px; margin-top:10px;";
-
-    if (items.length === 0) {
-      list.innerHTML = `<div style="padding:8px 12px; border-radius:8px; background:#ecfdf5; border:1px solid #10b981; color:#065f46; font-size:13px; font-weight:600;">✓ All Out-of-Window Check-Ins/Outs Cleared</div>`;
-    } else {
-      items.forEach(item => {
-        const a = document.createElement("a");
-        a.href = `prototype/staff_operations_prototype.html?role=owner&pet=${item.id}`;
-        a.style.cssText = `display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-radius:8px; background:${item.bg}; border:1px solid ${item.border}; color:${item.color}; text-decoration:none; font-size:13px; font-weight:600;`;
-        a.innerHTML = `<span><strong>${item.tag}:</strong> ${item.text}</span><span>Review →</span>`;
-        list.appendChild(a);
-      });
+  // 3. Fix subtitle & primary link inside the Active Service Alert Pulse card
+  pulseCard.querySelectorAll("a").forEach(a => {
+    if (a.textContent.includes("Escalation Hub") || a.textContent.includes("Review Queue")) {
+      a.textContent = "Open Out-of-Window Review Queue →";
+      a.href = "prototype/staff_operations_prototype.html?role=owner#alert-pulse-queue";
     }
+  });
 
+  // 4. Render the 3 Out-of-Window Check-In/Out & Cancellation links directly inside the card
+  let list = document.getElementById("out-of-window-pulse-list");
+  if (!list) {
+    list = document.createElement("div");
+    list.id = "out-of-window-pulse-list";
+    list.style.cssText = "display:flex; flex-direction:column; gap:8px; margin-top:12px; width:100%;";
     pulseCard.appendChild(list);
   }
+
+  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
+  const items = [
+    {
+      id: "PET-112",
+      tag: "LATE CHECK-IN (+45m)",
+      text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM",
+      bg: "#fef3c7",
+      border: "#f59e0b",
+      color: "#92400e"
+    },
+    {
+      id: "PET-084",
+      tag: "EARLY PICKUP (-90m)",
+      text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM",
+      bg: "#fef3c7",
+      border: "#f59e0b",
+      color: "#92400e"
+    },
+    {
+      id: "PET-140",
+      tag: "SAME-DAY CANCELLATION",
+      text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)",
+      bg: "#fee2e2",
+      border: "#ef4444",
+      color: "#991b1b"
+    }
+  ].filter(item => !resolved.includes(item.id));
+
+  list.innerHTML = items.map(item => `
+    <a href="prototype/staff_operations_prototype.html?role=owner&pet=${item.id}"
+       style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-radius:8px; background:${item.bg}; border:1px solid ${item.border}; color:${item.color}; text-decoration:none; font-size:13px; font-weight:600;">
+      <span><strong>${item.tag}:</strong> ${item.text}</span>
+      <span style="white-space:nowrap;">Review →</span>
+    </a>
+  `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderOutOfWindowPulse();
+  setTimeout(renderOutOfWindowPulse, 250);
 });
 </script>
-
 </body>
 </html>
