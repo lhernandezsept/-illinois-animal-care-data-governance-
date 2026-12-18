@@ -48,9 +48,15 @@ function toggleVanDrawer(open) {
   const listEl = document.getElementById("vanStopList");
   listEl.innerHTML = vanStops.map(st => {
     const isNext = st.status === "IN_TRANSIT";
-    const bg = isNext ? "#ede9fe" : "#ffffff";
-    const border = isNext ? "#7c3aed" : "#cbd5e1";
-    const badgeColor = st.status === "COMPLETED" ? "#059669" : (isNext ? "#7c3aed" : "#64748b");
+    const isDone = st.status === "COMPLETED";
+    const bg = isNext ? "#ede9fe" : (isDone ? "#f0fdf4" : "#ffffff");
+    const border = isNext ? "#7c3aed" : (isDone ? "#86efac" : "#cbd5e1");
+    const badgeColor = isDone ? "#059669" : (isNext ? "#7c3aed" : "#64748b");
+    const actionHtml = isNext
+      ? (role === "MANAGER"
+          ? `<button type="button" onclick="event.stopPropagation(); completeVanStop(${st.seq})" style="margin-top:6px;background:#059669;color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:0.74rem;font-weight:800;cursor:pointer;">✔ Mark Drop-Off Complete</button>`
+          : `<div style="margin-top:5px;font-size:0.71rem;color:#6d28d9;font-weight:700;">🔒 Switch to Manager View to confirm drop-off</div>`)
+      : (isDone ? `<div style="margin-top:4px;font-size:0.71rem;color:#059669;font-weight:700;">✔ Verified Complete</div>` : ``);
     return `
       <div onclick="focusVanStop(${st.lat}, ${st.lng}, ${st.seq})" style="background:${bg};border:1.5px solid ${border};border-radius:8px;padding:8px 10px;cursor:pointer;">
         <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:800;">
@@ -59,6 +65,7 @@ function toggleVanDrawer(open) {
         </div>
         <div style="font-weight:800;font-size:0.84rem;color:#0f172a;margin-top:2px;">${st.pet}</div>
         <div style="font-size:0.76rem;color:#475569;">${st.area} • <strong>${st.crate}</strong></div>
+        ${actionHtml}
       </div>
     `;
   }).join("");
@@ -85,6 +92,25 @@ function toggleVanDrawer(open) {
       vanMap.invalidateSize();
     }
   }, 60);
+}
+
+function completeVanStop(seq) {
+  if (role !== "MANAGER") return;
+  const idx = vanStops.findIndex(x => x.seq === seq);
+  if (idx === -1) return;
+  const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  vanStops[idx].status = "COMPLETED";
+  vanStops[idx].eta = `Completed ${nowStr}`;
+  if (idx + 1 < vanStops.length && vanStops[idx + 1].status === "LOCKED_NEXT") {
+    vanStops[idx + 1].status = "IN_TRANSIT";
+    vanStops[idx + 1].type = "NEXT DROP-OFF";
+  }
+  const auditEl = document.getElementById("sqlAudit");
+  if (auditEl) {
+    auditEl.textContent = `-- [MANAGER SIGN-OFF ${nowStr}] UPDATE transport_route_stops SET status = 'COMPLETED', actual_completed_at = NOW() WHERE manifest_id = 'RTE-2026-02' AND stop_sequence = ${seq};`;
+  }
+  if (vanMap) { vanMap.remove(); vanMap = null; }
+  toggleVanDrawer(true);
 }
 
 function focusVanStop(lat, lng, seq) {
@@ -237,6 +263,7 @@ function setRole(r) {
   role = r;
   document.getElementById('staffFlagPanel').style.display = r === 'STAFF' ? 'block' : 'none';
   document.getElementById('mgrPanel').style.display = r === 'MANAGER' ? 'block' : 'none';
+  if (document.getElementById('vanLiveDrawer') && document.getElementById('vanLiveDrawer').style.display === 'block') toggleVanDrawer(true);
   document.getElementById('btnStaff').className = r === 'STAFF' ? 'btn btn-blue' : 'btn btn-outline';
   document.getElementById('btnMgr').className = r === 'MANAGER' ? 'btn btn-blue' : 'btn btn-outline';
   render();
