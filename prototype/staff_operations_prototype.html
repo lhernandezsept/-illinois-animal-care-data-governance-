@@ -314,6 +314,7 @@ function focusVanStop(lat, lng, seq) {
         <div style="display:flex; gap:6px;">
           <input id="pulseNoteInput" type="text" placeholder="Add quick 1-line shift note (e.g., 10:15 AM — Owner confirmed ETA)..." style="flex:1; padding:5px 8px; border:1px solid #94a3b8; border-radius:6px; font-size:0.78rem;" />
           <button onclick="addPulseStaffNote()" style="background:#0f172a; color:#ffffff; border:none; border-radius:6px; padding:5px 10px; font-weight:700; font-size:0.76rem; cursor:pointer;">+ Log Note</button>
+          <button onclick="resetPulseStaffNotes()" title="Clear saved demo notes" style="background:#e2e8f0; color:#334155; border:none; border-radius:6px; padding:5px 8px; font-weight:700; font-size:0.74rem; cursor:pointer;">↺ Reset</button>
         </div>
       </div>
     </div>
@@ -783,7 +784,7 @@ function syncOwnerPulseOutput(customSummary) {
 
   outEl.innerHTML = `
     <span><strong>📣 Owner Review &amp; Outreach Output:</strong> ${summaryText}</span>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><a href="javascript:void(0)" onclick="togglePulseNotes()" style="color:#0f172a; font-weight:700; text-decoration:none; background:#ffffff; border:1px solid #cbd5e1; padding:3px 9px; border-radius:6px;">💬 Scripts &amp; Staff Notes (<span id="pulseNoteCount">2</span>)</a><a href="javascript:void(0)" onclick="openOwnerReviewPulse()" style="color:inherit; font-weight:700; text-decoration:underline;">Inspect &amp; Log Outreach →</a></div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><a href="javascript:void(0)" onclick="openOwnerReviewPulse()" style="color:inherit; font-weight:700; text-decoration:underline;">Inspect &amp; Log Outreach →</a></div>
   `;
 }
 
@@ -841,7 +842,7 @@ function resetPulseStaffNotes() {
   const list = document.getElementById("pulseNotesList");
   const cnt = document.getElementById("pulseNoteCount");
   if (!list) return;
-  list.querySelectorAll("[data-saved="1"]").forEach(el => el.remove());
+  list.querySelectorAll('[data-saved="1"]').forEach(el => el.remove());
   if (cnt) cnt.textContent = String(list.children.length);
 }
 
