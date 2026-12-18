@@ -29,6 +29,68 @@
     input, select { padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; }
     .sql { background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 0.78rem; padding: 0.9rem; border-radius: 10px; white-space: pre-wrap; }
   </style>
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <script src="https://unpkg.com">
+const vanStops = [
+  { seq: 1, type: "PICKUP", pet: "Barnaby (PET-501)", area: "Irving Park (3800 W Addison)", eta: "08:20 AM", status: "COMPLETED", crate: "Crate #1 (Med)", lat: 41.9468, lng: -87.7231 },
+  { seq: 2, type: "PICKUP", pet: "Mochi (PET-029)", area: "Logan Square (2700 N Milwaukee)", eta: "08:38 AM", status: "COMPLETED", crate: "Crate #2 (Sm)", lat: 41.9306, lng: -87.7094 },
+  { seq: 3, type: "NEXT DROP-OFF", pet: "Luna (PET-502) & Cleo (PET-504)", area: "Avondale → Portage Park Hub (4800 W Irving Park)", eta: "08:55 AM (En Route)", status: "IN_TRANSIT", crate: "Crates #3–#4", lat: 41.9536, lng: -87.7485 },
+  { seq: 4, type: "HUB ARRIVAL", pet: "Portage Park Facility (60641)", area: "4912 W Belmont Ave Bay", eta: "09:05 AM", status: "LOCKED_NEXT", crate: "4/6 Crates Unload", lat: 41.9389, lng: -87.7502 }
+];
+
+let vanMap = null;
+function toggleVanDrawer(open) {
+  const drawer = document.getElementById("vanLiveDrawer");
+  if (!drawer) return;
+  drawer.style.display = open ? "block" : "none";
+  if (!open) return;
+
+  const listEl = document.getElementById("vanStopList");
+  listEl.innerHTML = vanStops.map(st => {
+    const isNext = st.status === "IN_TRANSIT";
+    const bg = isNext ? "#ede9fe" : "#ffffff";
+    const border = isNext ? "#7c3aed" : "#cbd5e1";
+    const badgeColor = st.status === "COMPLETED" ? "#059669" : (isNext ? "#7c3aed" : "#64748b");
+    return `
+      <div onclick="focusVanStop(${st.lat}, ${st.lng}, ${st.seq})" style="background:${bg};border:1.5px solid ${border};border-radius:8px;padding:8px 10px;cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:800;">
+          <span style="color:${badgeColor};">STOP ${st.seq} • ${st.type}</span>
+          <span>${st.eta}</span>
+        </div>
+        <div style="font-weight:800;font-size:0.84rem;color:#0f172a;margin-top:2px;">${st.pet}</div>
+        <div style="font-size:0.76rem;color:#475569;">${st.area} • <strong>${st.crate}</strong></div>
+      </div>
+    `;
+  }).join("");
+
+  setTimeout(() => {
+    if (!vanMap && typeof L !== "undefined") {
+      vanMap = L.map("vanRouteMap").setView([41.9435, -87.7340], 13);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(vanMap);
+      const latlngs = vanStops.map(s => [s.lat, s.lng]);
+      L.polyline(latlngs, { color: "#7c3aed", weight: 4, dashArray: "6, 6" }).addTo(vanMap);
+      vanStops.forEach(s => {
+        const marker = L.circleMarker([s.lat, s.lng], {
+          radius: s.status === "IN_TRANSIT" ? 9 : 7,
+          color: s.status === "IN_TRANSIT" ? "#7c3aed" : "#0f172a",
+          fillColor: s.status === "COMPLETED" ? "#10b981" : (s.status === "IN_TRANSIT" ? "#a855f7" : "#38bdf8"),
+          fillOpacity: 0.95
+        }).addTo(vanMap);
+        marker.bindPopup(`<strong>Stop ${s.seq}: ${s.pet}</strong><br/>${s.area}<br/>ETA: ${s.eta}`);
+        if (s.status === "IN_TRANSIT") marker.openPopup();
+      });
+    } else if (vanMap) {
+      vanMap.invalidateSize();
+    }
+  }, 60);
+}
+
+function focusVanStop(lat, lng, seq) {
+  if (vanMap) vanMap.setView([lat, lng], 15);
+}
+</script>
 </head>
 <body>
 <div id="nav-breadcrumb" style="background:#0f172a;color:#f8fafc;padding:8px 18px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">&larr; Back to Multi-Silo Workflow Navigator</a><span id="nav-context-badge" style="color:#94a3b8;font-size:12px;"></span><script>
@@ -139,6 +201,22 @@
           <option value="Med & Grooming">Med, Grooming &amp; Quiet Suites (2/4)</option>
           <option value="Transportation">Transportation Dispatch — Van #02 (4/6 Crates)</option>
         </select>
+      </div>
+      <div id="vanLiveDrawer" style="display:none;background:#f8fafc;border:1.5px solid #7c3aed;border-radius:10px;padding:14px;margin-bottom:1rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.95rem;color:#1e1b4b;">🚐 Live Driver Route &amp; Drop-Off Tracker — Van #02 (DRV-02: Marcus T.)</strong>
+            <div style="font-size:0.78rem;color:#475569;">Route RTE-2026-02 • Portage Park Hub (60641) • 4/6 Crates Active • 15-Min SLA Window</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a href="driver_route_prototype.html?role=frontline&metric=transport" style="background:#7c3aed;color:#fff;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;text-decoration:none;">Open Full Driver Console &rarr;</a>
+            <button type="button" onclick="toggleVanDrawer(false)" style="background:#e2e8f0;border:none;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close &times;</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:stretch;">
+          <div id="vanStopList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="vanRouteMap" style="min-height:240px;border-radius:8px;border:1px solid #cbd5e1;z-index:1;"></div>
+        </div>
       </div>
       <div id="rosterList"></div>
     </div>
@@ -303,10 +381,10 @@ function renderRoster() {
       <div class="pbar-bg"><div class="pbar-fill" style="width:50%;background:#0284c7;"></div></div>
       <div style="font-size:0.78rem;color:var(--muted);">Luna (Grooming Stn 1) • Cleo (Quiet Suite) • 2 Buffer Held</div>
     </div>
-    <div class="card" style="margin:0;">
+    <div class="card" onclick="toggleVanDrawer(true)" style="margin:0;cursor:pointer;border:1.5px solid #c4b5fd;transition:transform 0.15s;" title="Click to inspect live driver map & drop-off stop list">
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>🚐 Transportation (Van #02)</span><span>4 / 6 (66.7%)</span></div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:66.7%;background:#7c3aed;"></div></div>
-      <div style="font-size:0.78rem;color:var(--muted);">Portage Park Hub • Manifest Locked • 15-Min SLA On-Time</div>
+      <div style="font-size:0.78rem;color:#6d28d9;font-weight:700;">📍 Click to view live driver map &amp; stop list &rarr;</div>
     </div>
   `;
 
@@ -314,7 +392,7 @@ function renderRoster() {
   box.innerHTML = '';
   rows.forEach(r => {
     box.innerHTML += `
-      <div class="task ${r.alert ? 'ALERT' : ''}">
+      <div class="task ${r.alert ? 'ALERT' : ''}" ${r.slot === 'VAN-02' ? 'onclick="toggleVanDrawer(true)" style="cursor:pointer;border-left:4px solid #7c3aed;" title="Click to view live driver map & drop-off sequence"' : ''}>
         <div>
           <span class="tag ${r.alert ? 'tag-alr' : 'tag-san'}">${r.zone} (${r.cap})</span>
           <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">Slot ${r.slot} • ${r.staff}</span>
