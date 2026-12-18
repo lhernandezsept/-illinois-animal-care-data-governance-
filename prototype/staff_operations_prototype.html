@@ -13,7 +13,7 @@
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
     .pbar-bg { background: #e2e8f0; border-radius: 999px; height: 14px; overflow: hidden; margin: 0.5rem 0; }
     .pbar-fill { background: var(--green); height: 100%; transition: width 0.25s ease; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
     .btn { border: none; border-radius: 8px; padding: 0.55rem 0.9rem; font-weight: 700; font-size: 0.83rem; cursor: pointer; }
     .btn-dark { background: #0f172a; color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
@@ -30,7 +30,78 @@
     .sql { background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 0.78rem; padding: 0.9rem; border-radius: 10px; white-space: pre-wrap; }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+const varianceItems = [
+  { id: "EXC-301", type: "LATE CHECK-IN (+45m)", pet: "Toby (PET-112)", owner: "Jordan M. • (312) 555-0148", bkg: "BKG-2026-251", window: "Sched 08:00 AM → Arrived 08:45 AM", floorImpact: "Yard B slot held; morning group intro delayed to 09:00 AM", status: "PENDING_REVIEW", disposition: null, outreachNote: "" },
+  { id: "EXC-302", type: "EARLY PICKUP (-90m)", pet: "Bella (PET-084)", owner: "Priya S. • (773) 555-0192", bkg: "BKG-2026-239", window: "Sched 05:30 PM → Requested 04:00 PM", floorImpact: "Move bath/brush-out ahead to 02:15 PM buffer slot", status: "PENDING_REVIEW", disposition: null, outreachNote: "" },
+  { id: "EXC-303", type: "SAME-DAY CANCELLATION", pet: "Rocky (PET-140)", owner: "Marcus D. • (872) 555-0164", bkg: "BKG-2026-260", window: "Cancelled 07:10 AM (Weather / Travel)", floorImpact: "RUN-SM-08 & Yard A spot released for waitlist", status: "PENDING_REVIEW", disposition: null, outreachNote: "" }
+];
+
+function toggleVarianceDrawer(open) {
+  const drawer = document.getElementById("varianceReviewDrawer");
+  if (!drawer) return;
+  drawer.style.display = open ? "block" : "none";
+  if (!open) return;
+
+  const listEl = document.getElementById("varianceList");
+  listEl.innerHTML = varianceItems.map(v => {
+    const isResolved = v.status !== "PENDING_REVIEW";
+    const bg = isResolved ? "#f0fdf4" : "#ffffff";
+    const border = isResolved ? "#86efac" : "#fcd34d";
+    const tagBg = v.type.includes("CANCEL") ? "#fee2e2" : "#fef3c7";
+    const tagColor = v.type.includes("CANCEL") ? "#b91c1c" : "#b45309";
+
+    const controlsHtml = isResolved
+      ? `<div style="margin-top:6px;font-size:0.75rem;color:#059669;font-weight:800;">✔ ${v.disposition} — Outreach Logged: "${v.outreachNote}"</div>`
+      : (role === "MANAGER"
+          ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+               <input type="text" id="note-${v.id}" placeholder="Client outreach note (e.g., Called owner, waived fee / confirmed 4pm pickup)..." style="flex:1;min-width:220px;padding:4px 8px;font-size:0.76rem;border:1px solid #cbd5e1;border-radius:6px;" />
+               <button type="button" onclick="resolveVariance('${v.id}', 'GRACE_APPROVED')" style="background:#059669;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:0.74rem;font-weight:700;cursor:pointer;">✔ Approve Grace &amp; Log Call</button>
+               <button type="button" onclick="resolveVariance('${v.id}', 'POLICY_FEE_APPLIED')" style="background:#b45309;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:0.74rem;font-weight:700;cursor:pointer;">$ Apply Policy &amp; Log Call</button>
+             </div>`
+          : `<div style="margin-top:6px;font-size:0.72rem;color:#92400e;font-weight:700;">🔒 Switch to Manager View for formal disposition &amp; client outreach logging</div>`);
+
+    return `
+      <div style="background:${bg};border:1.5px solid ${border};border-radius:8px;padding:10px 12px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center;">
+          <div>
+            <span style="background:${tagBg};color:${tagColor};font-size:0.7rem;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:6px;">${v.type}</span>
+            <strong style="font-size:0.86rem;color:#0f172a;">${v.pet}</strong> <span style="font-size:0.78rem;color:#475569;">(${v.bkg} • ${v.owner})</span>
+          </div>
+          <span style="font-size:0.75rem;font-weight:700;color:#334155;">${v.window}</span>
+        </div>
+        <div style="font-size:0.77rem;color:#334155;margin-top:4px;"><strong>Floor Impact:</strong> ${v.floorImpact}</div>
+        ${controlsHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+function resolveVariance(id, decision) {
+  if (role !== "MANAGER") return;
+  const item = varianceItems.find(x => x.id === id);
+  if (!item) return;
+  const inputEl = document.getElementById(`note-${id}`);
+  const note = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : "Owner contacted via phone/SMS; schedule updated.";
+  const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+  item.status = "RESOLVED";
+  item.disposition = `${decision} (${nowStr})`;
+  item.outreachNote = note;
+
+  const remaining = varianceItems.filter(x => x.status === "PENDING_REVIEW").length;
+  const badgeEl = document.getElementById("varCountBadge");
+  const barEl = document.getElementById("varBarFill");
+  if (badgeEl) badgeEl.textContent = remaining === 0 ? "0 Pending (All Reviewed)" : `${remaining} Pending`;
+  if (barEl && remaining === 0) { barEl.style.background = "#059669"; }
+
+  const auditEl = document.getElementById("sqlAudit");
+  if (auditEl) {
+    auditEl.textContent = `-- [OWNER REVIEW ${nowStr}] INSERT INTO ops_schedule_exceptions_audit (exception_id, booking_id, disposition, outreach_log, reviewed_by) VALUES ('${item.id}', '${item.bkg}', '${decision}', '${note.replace(/'/g, "")}', 'STORE_MANAGER');`;
+  }
+  toggleVarianceDrawer(true);
+}
+</script>
   <script>
 const vanStops = [
   { seq: 1, type: "PICKUP", pet: "Barnaby (PET-501)", area: "Irving Park (3800 W Addison)", eta: "08:20 AM", status: "COMPLETED", crate: "Crate #1 (Med)", lat: 41.9468, lng: -87.7231 },
@@ -259,6 +330,16 @@ function focusVanStop(lat, lng, seq) {
           <div id="vanRouteMap" style="min-height:240px;border-radius:8px;border:1px solid #cbd5e1;z-index:1;"></div>
         </div>
       </div>
+      <div id="varianceReviewDrawer" style="display:none;background:#fffbeb;border:1.5px solid #d97706;border-radius:10px;padding:14px;margin-bottom:1rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.95rem;color:#78350f;">📋 Out-of-Window Check-Ins/Outs &amp; Cancellations — Business Owner Review Queue</strong>
+            <div style="font-size:0.78rem;color:#92400e;">Formal exception review, grace-period/fee disposition &amp; client outreach audit trail (8 Ill. Adm. Code § 25.120)</div>
+          </div>
+          <button type="button" onclick="toggleVarianceDrawer(false)" style="background:#fde68a;color:#78350f;border:none;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close &times;</button>
+        </div>
+        <div id="varianceList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
       <div id="rosterList"></div>
     </div>
   </div>
@@ -279,6 +360,7 @@ function setRole(r) {
   document.getElementById('staffFlagPanel').style.display = r === 'STAFF' ? 'block' : 'none';
   document.getElementById('mgrPanel').style.display = r === 'MANAGER' ? 'block' : 'none';
   if (document.getElementById('vanLiveDrawer') && document.getElementById('vanLiveDrawer').style.display === 'block') toggleVanDrawer(true);
+  if (document.getElementById('varianceReviewDrawer') && document.getElementById('varianceReviewDrawer').style.display === 'block') toggleVarianceDrawer(true);
   document.getElementById('btnStaff').className = r === 'STAFF' ? 'btn btn-blue' : 'btn btn-outline';
   document.getElementById('btnMgr').className = r === 'MANAGER' ? 'btn btn-blue' : 'btn btn-outline';
   render();
@@ -427,6 +509,11 @@ function renderRoster() {
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>🚐 Transportation (Van #02)</span><span>4 / 6 (66.7%)</span></div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:66.7%;background:#7c3aed;"></div></div>
       <div onclick="event.stopPropagation(); toggleVanDrawer(true);" style="font-size:0.78rem;color:#6d28d9;font-weight:700;cursor:pointer;text-decoration:underline;">📍 Click to view live driver map &amp; stop list &rarr;</div>
+    </div>
+    <div class="card" onclick="toggleVarianceDrawer(true)" style="margin:0;cursor:pointer;border:1.5px solid #fcd34d;transition:transform 0.15s;" title="Click to review out-of-window check-ins/outs and cancellations">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>⚠️ Variances &amp; Cancellations</span><span id="varCountBadge">3 Pending</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" id="varBarFill" style="width:100%;background:#d97706;"></div></div>
+      <div onclick="event.stopPropagation(); toggleVarianceDrawer(true);" style="font-size:0.78rem;color:#b45309;font-weight:700;cursor:pointer;text-decoration:underline;">📋 Click for owner review &amp; outreach &rarr;</div>
     </div>
   `;
 
