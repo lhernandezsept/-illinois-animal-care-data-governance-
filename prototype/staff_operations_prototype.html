@@ -266,31 +266,28 @@ function focusVanStop(lat, lng, seq) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
       <div>
         <strong style="font-size:0.98rem; color:#0f172a;">⚡ Active Service Alert Pulse</strong>
-        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Cross-silo triage across Meds/Grooming, Manager Escalations &amp; Van Dispatch</span>
+        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Unified triage across Assigned Floor Regiments, Live Operational Roster &amp; Next-Day Logistics</span>
       </div>
       <a href="ops_escalation_hub.html" style="font-size:0.78rem; font-weight:700; color:#2563eb; text-decoration:none;">Open Full Escalation Hub →</a>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:8px;">
-      <a href="pet_progress_prototype.html" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; text-decoration:none;">
-        💊 Meds &amp; Grooming: Luna Dryer +25m / Mateo 09:00 AM Insulin →
-      </a>
-      <button onclick="setTab('REGIMENS'); setRole('STAFF');" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
-        🚨 Incident Escalation: 1 Pending Manager Review →
+      <button type="button" id="pulseRegimensPill" onclick="setTab('REGIMENS'); document.getElementById('taskList').scrollIntoView({behavior:'smooth', block:'center'});" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
+        📋 Assigned Floor Regiments: <span id="pulseRegimensText">1 Open Alert &amp; Pending Regimens</span> →
       </button>
-      <a href="driver_route_prototype.html" style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; text-decoration:none;">
-        🚐 Transport: Van #02 Route Hold &amp; Sequence (Portage Park) →
-      </a>
-      <button onclick="openOwnerReviewPulse()" style="background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
-        📋 Owner Review &amp; Outreach: Live Queue Active ↓
+      <button type="button" onclick="setTab('ROSTER');" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
+        🐾 Live Operational Roster (Dec 13): 3 High-Care Flags &amp; Luna Dryer +25m →
+      </button>
+      <button type="button" onclick="setTab('NEXTDAY');" style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
+        📅 Next-Day Logistics (Dec 14): 95% Zero-Slack Cap &amp; Pre-Staged Micro-Bursts →
       </button>
     </div>
     <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0;">
       <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:0.85rem; color:#0f172a;">
-        <span>Cross-Silo Alert Triage Resolution</span>
-        <span style="color:#d97706;">2 / 3 Active Silos Stabilized (67%)</span>
+        <span>3-Tab Operational Readiness &amp; Triage</span>
+        <span id="pulseTriageLabel" style="color:#d97706;">2 / 3 Streams Stabilized (67%)</span>
       </div>
-      <div class="pbar-bg" style="margin:6px 0 4px;"><div class="pbar-fill" style="width:67%; background:#f59e0b;"></div></div>
-      <div style="font-size:0.78rem; color:#64748b;">Meds/Grooming &amp; Van #02 contained with ETAs; 1 incident escalation awaiting Manager sign-off</div>
+      <div class="pbar-bg" style="margin:6px 0 4px;"><div id="pulseTriageFill" class="pbar-fill" style="width:67%; background:#f59e0b;"></div></div>
+      <div id="pulseTriageSub" style="font-size:0.78rem; color:#64748b;">Live Roster &amp; Next-Day Logistics locked; 1 open alert in Assigned Floor Regiments</div>
       <div id="pulseOwnerOutreachOutput" style="margin-top:8px; padding:8px 10px; background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; font-size:0.78rem; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <span><strong>📣 Owner Review &amp; Outreach Output:</strong> 1 Out-of-Window Late Check-In (Grace Fee Waived • SMS Sent) • 1 Cancellation Hold Pending Owner Disposition</span>
               </div>
@@ -824,4 +821,36 @@ function copyHolidayScript() {
     setTimeout(() => { btn.textContent = "📋 Copy Script"; }, 1800);
   }
 }
+
+function syncTopPulseProgress() {
+  const openAlerts = typeof tasks !== "undefined" ? tasks.filter(t => t.type === "ALERT" && !t.done).length : 1;
+  const pill = document.getElementById("pulseRegimensPill");
+  const txt = document.getElementById("pulseRegimensText");
+  const lbl = document.getElementById("pulseTriageLabel");
+  const fill = document.getElementById("pulseTriageFill");
+  const sub = document.getElementById("pulseTriageSub");
+  if (!lbl || !fill) return;
+  if (openAlerts === 0) {
+    if (pill) { pill.style.background = "#dcfce7"; pill.style.color = "#166534"; pill.style.borderColor = "#86efac"; }
+    if (txt) txt.textContent = "All Floor Alerts & Regimens Cleared";
+    lbl.style.color = "#166534";
+    lbl.textContent = "3 / 3 Streams Stabilized (100%)";
+    fill.style.width = "100%";
+    fill.style.background = "#16a34a";
+    if (sub) sub.textContent = "Assigned Floor Regiments, Live Roster (Dec 13) & Next-Day Logistics (Dec 14) 100% stabilized";
+  } else {
+    if (pill) { pill.style.background = "#fee2e2"; pill.style.color = "#991b1b"; pill.style.borderColor = "#fca5a5"; }
+    if (txt) txt.textContent = openAlerts + " Open Alert(s) in Floor Regiments";
+    lbl.style.color = "#d97706";
+    lbl.textContent = "2 / 3 Streams Stabilized (67%)";
+    fill.style.width = "67%";
+    fill.style.background = "#f59e0b";
+    if (sub) sub.textContent = "Live Roster & Next-Day Logistics locked; " + openAlerts + " open alert(s) in Assigned Floor Regiments";
+  }
+}
+
+document.addEventListener("change", function(e) {
+  if (e.target && e.target.type === "checkbox") setTimeout(syncTopPulseProgress, 50);
+});
+window.addEventListener("DOMContentLoaded", syncTopPulseProgress);
 </script>
