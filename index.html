@@ -525,7 +525,7 @@ function renderGuaranteedIndexPulse() {
     { id: "PET-112", tag: "LATE CHECK-IN (+45m)", text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
     { id: "PET-084", tag: "EARLY PICKUP (-90m)", text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
     { id: "PET-140", tag: "SAME-DAY CANCELLATION", text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)", bg: "#fee2e2", border: "#ef4444", color: "#991b1b" }
-  ].filter(i => !resolved.includes(i.id));
+  ];
 
   const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span,strong")).find(el =>
     el.children.length <= 1 && el.textContent && el.textContent.includes("Active Service Alert Pulse")
