@@ -311,6 +311,21 @@ function focusVanStop(lat, lng, seq) {
     </div>
   </div>
 
+  <div id="storefrontThreeTabBar" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; padding:6px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:12px;">
+    <button type="button" id="navTabRoster" onclick="switchStorefrontTab('ROSTER')"
+      style="flex:1; min-width:200px; padding:9px 14px; border-radius:8px; border:none; font-size:0.85rem; font-weight:700; cursor:pointer; background:#0f172a; color:#ffffff; box-shadow:0 1px 2px rgba(0,0,0,0.08);">
+      🐾 Live Operational Roster (Sat, Dec 13 • 32)
+    </button>
+    <button type="button" id="navTabRegimens" onclick="switchStorefrontTab('REGIMENS')"
+      style="flex:1; min-width:200px; padding:9px 14px; border-radius:8px; border:none; font-size:0.85rem; font-weight:700; cursor:pointer; background:transparent; color:#334155;">
+      📋 Assigned Floor Regiments
+    </button>
+    <button type="button" id="navTabNextDay" onclick="switchStorefrontTab('NEXTDAY')"
+      style="flex:1; min-width:200px; padding:9px 14px; border-radius:8px; border:none; font-size:0.85rem; font-weight:700; cursor:pointer; background:transparent; color:#334155;">
+      📅 Next-Day Published Logistics (Sun, Dec 14)
+    </button>
+  </div>
+
   <div class="card" id="liveOperationalRosterCard" style="margin-bottom:1rem; padding:14px 16px;">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem; margin-bottom:0.8rem;">
       <strong>🐾 Live Operational Roster — Saturday, Dec 13, 2026 (IL § 25.120 QA Passed)</strong>
@@ -356,7 +371,7 @@ function focusVanStop(lat, lng, seq) {
       <div id="rosterList"></div>
     </div>
 
-    <div style="display:flex;gap:0.6rem;margin-bottom:1rem;">
+    <div id="legacyTwoTabBar" style="display:none;gap:0.6rem;margin-bottom:1rem;">
     <button class="btn btn-dark" id="tabRegimens" onclick="setTab('REGIMENS')">📋 Assigned Floor Regiments</button>
     <button class="btn btn-outline" id="tabNextDay" onclick="setTab('NEXTDAY')">📅 Next-Day Published Logistics (Sunday, Dec 14, 2026)</button>
   </div>
@@ -910,4 +925,49 @@ function jumpToPulsePet(petId) {
   if (typeof toggleVanDrawer === "function") toggleVanDrawer(false);
   renderZonePetsDirectly("ALL");
 })();
+</script>
+
+<script id="storefront-three-tab-controller">
+function switchStorefrontTab(tabName) {
+  const rosterCard = document.getElementById("liveOperationalRosterCard");
+  const regimensView = document.getElementById("regimensView");
+  const nextDayView = document.getElementById("nextDayView") || Array.from(document.querySelectorAll("div")).find(d =>
+    d.id && d.id.toLowerCase().includes("nextday")
+  );
+
+  // Update 3-tab pill styles
+  const tabMap = {
+    ROSTER: document.getElementById("navTabRoster"),
+    REGIMENS: document.getElementById("navTabRegimens"),
+    NEXTDAY: document.getElementById("navTabNextDay")
+  };
+
+  Object.entries(tabMap).forEach(([key, btn]) => {
+    if (!btn) return;
+    const isActive = key === tabName;
+    btn.style.background = isActive ? "#0f172a" : "transparent";
+    btn.style.color = isActive ? "#ffffff" : "#334155";
+    btn.style.boxShadow = isActive ? "0 1px 2px rgba(0,0,0,0.08)" : "none";
+  });
+
+  if (tabName === "ROSTER") {
+    if (rosterCard) rosterCard.style.display = "block";
+    if (regimensView) regimensView.style.display = "none";
+    if (nextDayView) nextDayView.style.display = "none";
+  } else if (tabName === "REGIMENS") {
+    if (rosterCard) rosterCard.style.display = "none";
+    if (typeof setTab === "function") setTab("REGIMENS");
+    if (regimensView) regimensView.style.display = "block";
+    if (nextDayView) nextDayView.style.display = "none";
+  } else if (tabName === "NEXTDAY") {
+    if (rosterCard) rosterCard.style.display = "none";
+    if (typeof setTab === "function") setTab("NEXTDAY");
+    if (regimensView) regimensView.style.display = "none";
+    if (nextDayView) nextDayView.style.display = "block";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  switchStorefrontTab("ROSTER");
+});
 </script>
