@@ -1,58 +1,51 @@
-import pandas as pd
+import csv
+from pathlib import Path
 
-def generate_silo_summaries(file_path="data/daily_ops_log.csv"):
-    df = pd.read_csv(file_path)
+LOG_PATH = Path("data/daily_ops_log.csv")
 
-    total_units = df["units_produced"].sum()
-    first_pass_units = df["first_pass_units"].sum()
-    fpy = (first_pass_units / total_units * 100) if total_units > 0 else 0
-    rework_hrs = round(df["rework_mins"].sum() / 60, 1)
-    total_copq = df["copq_usd"].sum()
+def load_ops_log(path: Path):
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
-    holds = df[df["status"].isin(["YELLOW", "RED"])]
-    hold_lines = (
-        "\n".join([
-            f"- [{row['status']}] {row['facility_zone']} ({row['booking_id']} / {row['pet_id']}): "
-            f"{row['blocker']} (Owner: {row['owner']} | ETA: {row['eta']})"
-            for _, row in holds.iterrows()
-        ])
-        or "- All zones GREEN. No active holds."
-    )
+def generate_pulse_report(rows):
+    total_units = sum(int(r.get("units_inspected", 0)) for r in rows)
+    first_pass = sum(int(r.get("first_pass_units", 0)) for r in rows)
+    fpy_pct = (first_pass / total_units * 100) if total_units else 100.0
+    rework_mins = sum(int(r.get("rework_labor_mins", 0)) for r in rows)
+    copq_total = sum(float(r.get("copq_usd", 0.0)) for r in rows)
 
-    support_email = f"""=== SUPPORT SILOS PULSE (QA / GROOMING / DISPATCH) ===
-Active Holds ({len(holds)}):
-{hold_lines}
-"""
+    holds = [r for r in rows if r.get("status") in ("YELLOW", "RED")]
+    client_alerts = [r for r in holds if str(r.get("client_impact", "")).strip().lower() in ("yes", "true", "1")]
 
-    storefront_holds = holds[holds["customer_impact"] == "Yes"]
-    storefront_lines = (
-        "\n".join([
-            f"- {row['facility_zone']} ({row['pet_id']} | {row['invoice_id']}) ETA {row['eta']}: {row['blocker']}"
-            for _, row in storefront_holds.iterrows()
-        ])
-        or "- All customer turnaround times on schedule (GREEN)."
-    )
+    print("=" * 72)
+    print("CHISPA360 — DAILY OPERATIONS PULSE (3-TIER SILO ALIGNMENT)")
+    print("=" * 72)
 
-    storefront_brief = f"""=== STOREFRONT & CLIENT OPS BRIEF ===
-Client-Facing Updates:
-{storefront_lines}
-"""
+    print("\n[1] PRODUCTION FLOOR WHITEBOARD")
+    for r in rows:
+        print(f"  • [{r['status']:6s}] {r['facility_zone']} ({r['booking_id']}): {r['blocker_note']} | Owner: {r['assigned_owner']}")
 
-    escalation_flag = (
-        "ESCALATION REQUIRED: High COPQ leak detected."
-        if total_copq > 250
-        else "Operations within manageable variance."
-    )
-    exec_rollup = f"""=== SENIOR LEADERSHIP EXECUTIVE ROLLUP ===
-Throughput: {total_units} tasks | FPY: {fpy:.1f}% | Rework Labor: {rework_hrs} hrs | COPQ: ${total_copq:,.2f}
-Governance Status: {escalation_flag}
-Active Red/Yellow Items: {len(holds)}
-"""
+    print("\n[2] SUPPORT & STOREFRONT PULSE (QA / CLIENT BRIEF)")
+    if not holds:
+        print("  • All silos GREEN. Zero active holds or client turnaround delays.")
+    else:
+        print("  -- Support Silos Holds (QA / Grooming / Dispatch) --")
+        for r in holds:
+            print(f"  • [{r['status']:6s}] {r['facility_zone']} | {r['blocker_note']} -> Owner: {r['assigned_owner']} (ETA: {r['clearance_eta']})")
+        print("  -- Storefront & Client-Facing Brief --")
+        for r in client_alerts:
+            print(f"  • Booking {r['booking_id']} ({r['pet_id']}): {r['blocker_note']} | Expected Clearance: {r['clearance_eta']}")
 
-    return support_email, storefront_brief, exec_rollup
+    print("\n[3] SENIOR LEADERSHIP EXECUTIVE ROLLUP (SOR)")
+    print(f"  • First-Pass Yield (FPY): {fpy_pct:.1f}% ({first_pass}/{total_units} tasks)")
+    print(f"  • Rework Labor Drain:     {rework_mins} mins ({rework_mins / 60:.2f} hrs)")
+    print(f"  • Total COPQ Leakage:     ${copq_total:.2f}")
+    if copq_total > 0:
+        print("  • SOR Escalation Trigger: ACTIVE — Review recurring equipment/transit holds for CAPA approval.")
+    print("=" * 72)
 
 if __name__ == "__main__":
-    support, storefront, executive = generate_silo_summaries()
-    print(support)
-    print(storefront)
-    print(executive)
+    if LOG_PATH.exists():
+        generate_pulse_report(load_ops_log(LOG_PATH))
+    else:
+        print(f"Log file not found at {LOG_PATH}")
