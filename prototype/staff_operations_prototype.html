@@ -293,7 +293,22 @@ function focusVanStop(lat, lng, seq) {
       <div style="font-size:0.78rem; color:#64748b;">Meds/Grooming &amp; Van #02 contained with ETAs; 1 incident escalation awaiting Manager sign-off</div>
       <div id="pulseOwnerOutreachOutput" style="margin-top:8px; padding:8px 10px; background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; font-size:0.78rem; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <span><strong>📣 Owner Review &amp; Outreach Output:</strong> 1 Out-of-Window Late Check-In (Grace Fee Waived • SMS Sent) • 1 Cancellation Hold Pending Owner Disposition</span>
-        <a href="javascript:void(0)" onclick="openOwnerReviewPulse()" style="color:#6b21a8; font-weight:700; text-decoration:underline;">Inspect &amp; Log Outreach →</a>
+              </div>
+      <div id="pulseNotesDrawer" style="display:none; margin-top:8px; padding:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; color:#1e293b;">
+        <div style="font-weight:800; margin-bottom:4px; color:#0f172a;">🗣️ Front Desk Talking Points (Customer-Safe Scripts):</div>
+        <ul style="margin:0 0 8px 16px; padding:0; line-height:1.45;">
+          <li><strong>Grooming (+25m):</strong> &ldquo;Luna&rsquo;s bath is done; we&rsquo;re finishing her coat on low heat for safety (ready at 12:55 PM) with a complimentary nail grind.&rdquo;</li>
+          <li><strong>Van #02 Route Hold:</strong> &ldquo;Van #02 completed its safety check and is en route via Portage Park; updated curbside arrival is within 15 mins.&rdquo;</li>
+        </ul>
+        <div style="font-weight:800; margin-bottom:4px; color:#0f172a;">📝 Storefront Shift Handoff Notes:</div>
+        <div id="pulseNotesList" style="margin-bottom:6px; color:#334155;">
+          <div>• <strong>09:15 AM (STF-02):</strong> Called Luna&rsquo;s owner; approved 12:55 PM pickup &amp; nail grind credit.</div>
+          <div>• <strong>09:40 AM (STF-04):</strong> Van #02 ramp latch verified; Logan Square stop alerted via SMS.</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input id="pulseNoteInput" type="text" placeholder="Add quick 1-line shift note (e.g., 10:15 AM — Owner confirmed ETA)..." style="flex:1; padding:5px 8px; border:1px solid #94a3b8; border-radius:6px; font-size:0.78rem;" />
+          <button onclick="addPulseStaffNote()" style="background:#0f172a; color:#ffffff; border:none; border-radius:6px; padding:5px 10px; font-weight:700; font-size:0.76rem; cursor:pointer;">+ Log Note</button>
+        </div>
       </div>
     </div>
   </div>
@@ -775,4 +790,22 @@ document.addEventListener("click", function(e) {
     setTimeout(() => syncOwnerPulseOutput(), 80);
   }
 });
+
+function togglePulseNotes() {
+  const d = document.getElementById("pulseNotesDrawer");
+  if (d) d.style.display = d.style.display === "none" ? "block" : "none";
+}
+
+function addPulseStaffNote() {
+  const inp = document.getElementById("pulseNoteInput");
+  const list = document.getElementById("pulseNotesList");
+  const cnt = document.getElementById("pulseNoteCount");
+  if (!inp || !inp.value.trim() || !list) return;
+  const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const row = document.createElement("div");
+  row.innerHTML = "• <strong>" + now + " (Storefront):</strong> " + inp.value.trim().replace(/</g, "&lt;");
+  list.appendChild(row);
+  inp.value = "";
+  if (cnt) cnt.textContent = String(list.children.length);
+}
 </script>
