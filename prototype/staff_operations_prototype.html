@@ -294,6 +294,12 @@ function focusVanStop(lat, lng, seq) {
       <div id="pulseOwnerOutreachOutput" style="margin-top:8px; padding:8px 10px; background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; font-size:0.78rem; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <span><strong>📣 Owner Review &amp; Outreach Output:</strong> 1 Out-of-Window Late Check-In (Grace Fee Waived • SMS Sent) • 1 Cancellation Hold Pending Owner Disposition</span>
               </div>
+      <div id="pulseNotesToggleRow" style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <button type="button" onclick="togglePulseNotes()" style="background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; font-weight:700; font-size:0.78rem; cursor:pointer;">
+          💬 Front Desk Talking Points &amp; Staff Notes (<span id="pulseNoteCount">2</span>) ▾
+        </button>
+        <span style="font-size:0.75rem; color:#64748b;">Click to expand customer-safe scripts &amp; persistent shift notes</span>
+      </div>
       <div id="pulseNotesDrawer" style="display:none; margin-top:8px; padding:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; color:#1e293b;">
         <div style="font-weight:800; margin-bottom:4px; color:#0f172a;">🗣️ Front Desk Talking Points (Customer-Safe Scripts):</div>
         <ul style="margin:0 0 8px 16px; padding:0; line-height:1.45;">
