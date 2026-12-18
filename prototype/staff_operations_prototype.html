@@ -841,21 +841,28 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script id="storefront-roster-enhancer">
-document.addEventListener("DOMContentLoaded", () => {
-  const rosterHeading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span")).find(el =>
-    el.children.length <= 1 && el.textContent && el.textContent.includes("Live Operational Roster")
+function initStorefrontRosterTools() {
+  if (document.getElementById("storefront-quick-filter-bar")) return;
+
+  // Target the "All Facility Zones (32 Active Pets)" <select> dropdown directly
+  const zoneSelect = Array.from(document.querySelectorAll("select")).find(s =>
+    (s.textContent || "").includes("Facility Zones") || (s.textContent || "").includes("32 Active Pets")
   );
-  if (!rosterHeading) return;
 
-  const rosterSection = rosterHeading.closest("section, article, .card, div[style*='border']") || rosterHeading.parentElement;
-  if (!rosterSection) return;
+  // Fallback to the "Live Operational Roster" heading
+  const rosterHeading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span")).find(el =>
+    (el.textContent || "").includes("Live Operational Roster") && el.textContent.length < 120
+  );
 
-  const zoneSelect = rosterSection.querySelector("select");
+  const anchorEl = zoneSelect ? (zoneSelect.closest("div") || zoneSelect) : rosterHeading;
+  if (!anchorEl) return;
+
+  const rosterSection = anchorEl.closest("section, article, .card, div[style*='border']") || anchorEl.parentElement.parentElement || document.body;
 
   // 1. Build One-Tap Zone Filter Pills + Instant Pet Search Bar
   const toolbar = document.createElement("div");
   toolbar.id = "storefront-quick-filter-bar";
-  toolbar.style.cssText = "display:flex; flex-direction:column; gap:10px; margin:12px 0; padding:12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;";
+  toolbar.style.cssText = "display:flex; flex-direction:column; gap:10px; margin:12px 0; padding:12px; border-radius:10px; background:#f8fafc; border:1px solid #cbd5e1; box-shadow:0 1px 2px rgba(0,0,0,0.04);";
 
   const zones = [
     { label: "All (32)", value: "all" },
@@ -882,32 +889,26 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
   `;
 
-  if (zoneSelect && zoneSelect.parentElement) {
-    zoneSelect.parentElement.insertAdjacentElement("afterend", toolbar);
-  } else {
-    rosterHeading.insertAdjacentElement("afterend", toolbar);
-  }
-
-  // Locate roster rows/cards inside rosterSection (excluding the Van #02 tracker drawer)
-  function getRosterRows() {
-    const tracker = Array.from(rosterSection.querySelectorAll("div")).find(d =>
-      d.textContent && d.textContent.includes("Live Driver Route & Drop-Off Tracker")
-    );
-    return Array.from(rosterSection.querySelectorAll("tr, li, .roster-row, .pet-row, div[data-pet], div")).filter(el => {
-      if (tracker && tracker.contains(el)) return false;
-      if (toolbar.contains(el)) return false;
-      const txt = el.textContent || "";
-      return /PET-\d{3}/.test(txt) && el.children.length >= 1 && el.children.length <= 8 && txt.length < 450;
-    });
-  }
+  anchorEl.insertAdjacentElement("afterend", toolbar);
 
   let activeZone = "all";
   let searchQuery = "";
   const transitIds = ["PET-501", "PET-029", "PET-502", "PET-504"];
 
+  function getRosterRows() {
+    const tracker = Array.from(rosterSection.querySelectorAll("div")).find(d =>
+      (d.textContent || "").includes("Live Driver Route & Drop-Off Tracker") && d.querySelector("button")
+    );
+    return Array.from(rosterSection.querySelectorAll("tr, li, .roster-row, .pet-row, div")).filter(el => {
+      if (tracker && tracker.contains(el)) return false;
+      if (toolbar.contains(el)) return false;
+      const txt = el.textContent || "";
+      return /PET-\d{3}/.test(txt) && el.children.length >= 1 && el.children.length <= 10 && txt.length < 480 && !el.querySelector("table");
+    });
+  }
+
   function applyRosterFilters() {
-    const rows = getRosterRows();
-    rows.forEach(row => {
+    getRosterRows().forEach(row => {
       const txt = row.textContent || "";
       const matchesSearch = !searchQuery || txt.toLowerCase().includes(searchQuery.toLowerCase());
       let matchesZone = true;
@@ -932,37 +933,40 @@ document.addEventListener("DOMContentLoaded", () => {
         b.style.borderColor = isSelected ? "#1e293b" : "#cbd5e1";
       });
 
-      // Sync native dropdown if matching option exists
       if (zoneSelect) {
         const matchingOpt = Array.from(zoneSelect.options).find(o =>
           activeZone === "all" ? o.value === "all" || o.text.includes("All") : o.text.toLowerCase().includes(activeZone.toLowerCase())
         );
-        if (matchingOpt) zoneSelect.value = matchingOpt.value;
+        if (matchingOpt) {
+          zoneSelect.value = matchingOpt.value;
+          zoneSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
       }
 
-      // Auto-open Van #02 tracker drawer if user clicks "In Transit (Van #02)"
       if (activeZone === "TRANSIT") {
         const openVanBtn = Array.from(document.querySelectorAll("button, a")).find(el =>
-          el.textContent && (el.textContent.includes("Van #02") || el.textContent.includes("live driver map"))
+          (el.textContent || "").includes("Van #02") || (el.textContent || "").includes("live driver map")
         );
         if (openVanBtn) openVanBtn.click();
       }
 
-      applyRosterFilters();
+      setTimeout(applyRosterFilters, 50);
     });
   });
 
-  const searchInput = document.getElementById("storefront-pet-search");
-  searchInput.addEventListener("input", (e) => {
+  document.getElementById("storefront-pet-search").addEventListener("input", (e) => {
     searchQuery = e.target.value.trim();
     applyRosterFilters();
   });
 
-  // 2. Click-to-View Pet Care Card Drawer (Replaces Standalone Pet Directory)
-  const drawer = document.createElement("div");
-  drawer.id = "storefront-pet-care-drawer";
-  drawer.style.cssText = "display:none; position:fixed; top:0; right:0; width:360px; max-width:92vw; height:100vh; background:#ffffff; border-left:1px solid #cbd5e1; box-shadow:-8px 0 24px rgba(15,23,42,0.14); z-index:9999; padding:20px; overflow-y:auto;";
-  document.body.appendChild(drawer);
+  // 2. Slide-Over Pet Care Drawer
+  let drawer = document.getElementById("storefront-pet-care-drawer");
+  if (!drawer) {
+    drawer = document.createElement("div");
+    drawer.id = "storefront-pet-care-drawer";
+    drawer.style.cssText = "display:none; position:fixed; top:0; right:0; width:360px; max-width:92vw; height:100vh; background:#ffffff; border-left:1px solid #cbd5e1; box-shadow:-8px 0 24px rgba(15,23,42,0.14); z-index:9999; padding:20px; overflow-y:auto;";
+    document.body.appendChild(drawer);
+  }
 
   function openPetCareDrawer(rowText, petId) {
     const isTransit = transitIds.includes(petId);
@@ -979,15 +983,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <strong>Active Shift Assignment:</strong><br/>
         ${rowText.replace(/\s+/g, " ").trim()}
       </div>
-      <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:#334155; margin-bottom:16px;">
-        <div style="padding:8px 10px; border-radius:8px; background:#eff6ff; border:1px solid #bfdbfe;">
-          <strong>🛡️ Layer 4 Storefront Scope:</strong> Client billing & personal contact details masked; care, feeding, and handling protocols active.
-        </div>
-        ${isTransit ? `
-          <div style="padding:8px 10px; border-radius:8px; background:#f5f3ff; border:1px solid #ddd6fe; color:#4c1d95;">
-            <strong>🚐 Van #02 Manifest Linked:</strong> Assigned to Route RTE-2026-02 (Portage Park Hub 60641).
-          </div>
-        ` : ""}
+      <div style="padding:8px 10px; border-radius:8px; background:#eff6ff; border:1px solid #bfdbfe; font-size:12.5px; color:#1e3a8a; margin-bottom:14px;">
+        <strong>🛡️ Layer 4 Storefront Scope:</strong> Client billing & personal contact details masked; care, feeding, and handling protocols active.
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <a href="pet_progress_prototype.html?pet=${petId}"
@@ -1002,22 +999,26 @@ document.addEventListener("DOMContentLoaded", () => {
         ` : ""}
       </div>
     `;
-
     document.getElementById("close-pet-drawer-btn").addEventListener("click", () => {
       drawer.style.display = "none";
     });
   }
 
-  getRosterRows().forEach(row => {
+  // Event delegation so dynamically rendered rows always open the drawer on click
+  rosterSection.addEventListener("click", (e) => {
+    if (e.target.closest("button, a, input, select, #storefront-quick-filter-bar")) return;
+    const row = e.target.closest("tr, li, .roster-row, .pet-row, div");
+    if (!row || !rosterSection.contains(row)) return;
     const match = (row.textContent || "").match(/PET-\d{3}/);
-    if (!match) return;
-    row.style.cursor = "pointer";
-    row.title = "Click to open Pet Care & Shift Card";
-    row.addEventListener("click", (e) => {
-      if (e.target.closest("button, a, input, select")) return;
+    if (match && (row.textContent || "").length < 480) {
       openPetCareDrawer(row.textContent, match[0]);
-    });
+    }
   });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initStorefrontRosterTools();
+  setTimeout(initStorefrontRosterTools, 250);
 });
 </script>
 </body>
