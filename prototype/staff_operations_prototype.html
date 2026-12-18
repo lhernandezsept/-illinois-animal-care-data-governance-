@@ -137,6 +137,7 @@
           <option value="Yard C">Yard C — Large Breed (&gt; 60 lbs • 8/10)</option>
           <option value="Puppy Pen">Puppy &amp; Socialization Pen (5/6)</option>
           <option value="Med & Grooming">Med, Grooming &amp; Quiet Suites (2/4)</option>
+          <option value="Transportation">Transportation Dispatch — Van #02 (4/6 Crates)</option>
         </select>
       </div>
       <div id="rosterList"></div>
@@ -274,7 +275,8 @@ const rosterData = [
   { slot: 'C-02', zone: 'Yard C', cap: '8 / 10', pet: 'Stella (PET-022)', bkg: 'BKG-2026-209', wt: '68.5 lbs • Adult', win: '08:00 AM – 05:30 PM', flag: 'SLOW_FEEDER_BOWL protocol at 12:15 PM', staff: 'STF-03 (Carlos M.)', alert: false },
   { slot: 'P-01', zone: 'Puppy Pen', cap: '5 / 6', pet: 'Waffles (PET-161) + 4 Cohort', bkg: 'BKG-2026-244', wt: '11.5 lbs • Puppy', win: '08:00 AM – 05:30 PM', flag: 'Parvo/Distemper verified • 45m play / 30m rest', staff: 'STF-04 (Elena S.)', alert: false },
   { slot: 'G-01', zone: 'Med & Grooming', cap: '2 / 4', pet: 'Luna (PET-502)', bkg: 'BKG-2026-102', wt: '28.0 lbs • Adult', win: '09:30 AM – 12:30 PM', flag: 'Grooming Station 1 • Mid-bath PHOTO_UPDATE', staff: 'STF-01 (Maya R.)', alert: false },
-  { slot: 'G-02', zone: 'Med & Grooming', cap: '2 / 4', pet: 'Cleo (PET-504)', bkg: 'BKG-2026-104', wt: '10.5 lbs • Feline', win: '08:50 AM – 04:15 PM', flag: 'Quiet Feline Suite • ANXIETY_COVER_REQUIRED', staff: 'STF-01 (Maya R.)', alert: true }
+  { slot: 'G-02', zone: 'Med & Grooming', cap: '2 / 4', pet: 'Cleo (PET-504)', bkg: 'BKG-2026-104', wt: '10.5 lbs • Feline', win: '08:50 AM – 04:15 PM', flag: 'Quiet Feline Suite • ANXIETY_COVER_REQUIRED', staff: 'STF-01 (Maya R.)', alert: true },
+  { slot: 'VAN-02', zone: 'Transportation', cap: '4 / 6', pet: 'Barnaby + 3 Route Cohort', bkg: 'RTE-2026-02', wt: 'Portage Park 60641 Hub', win: '08:15 AM – 04:45 PM', flag: 'Manifest Locked • Irving Park → Logan Sq → Hub (15m SLA)', staff: 'DRV-02 (Marcus T.)', alert: false }
 ];
 
 function setTab(t) {
@@ -300,6 +302,11 @@ function renderRoster() {
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>🩺 Med, Grooming &amp; Quiet Suites</span><span>2 / 4 (50.0%)</span></div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:50%;background:#0284c7;"></div></div>
       <div style="font-size:0.78rem;color:var(--muted);">Luna (Grooming Stn 1) • Cleo (Quiet Suite) • 2 Buffer Held</div>
+    </div>
+    <div class="card" style="margin:0;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>🚐 Transportation (Van #02)</span><span>4 / 6 (66.7%)</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:66.7%;background:#7c3aed;"></div></div>
+      <div style="font-size:0.78rem;color:var(--muted);">Portage Park Hub • Manifest Locked • 15-Min SLA On-Time</div>
     </div>
   `;
 
