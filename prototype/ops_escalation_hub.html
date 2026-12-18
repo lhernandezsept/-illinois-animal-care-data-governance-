@@ -335,6 +335,20 @@
             '</div>' +
             '<div id="hubHolidayPreview" style="padding:6px 8px; background:#ffffff; border:1px solid #fcd34d; border-radius:6px; font-size:12px; color:#1e293b; font-style:italic;">“Our 50-unit holiday boarding suites are currently at full safety capacity for those dates, so we’ve added [Pet Name] to our priority waitlist—we’ll notify you immediately if a suite opens and can also reserve daytime daycare or flexible drop-off windows in the meantime.”</div>' +
           '</div>' +
+          '<div style="margin-bottom:16px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:12px; color:#1e293b;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">' +
+              '<strong style="font-size:12.5px; color:#0f172a;">📝 Storefront Shift Handoff Notes (<span id="hubNoteCount">2</span> Logged):</strong>' +
+              '<button type="button" onclick="resetHubShiftNotes()" style="background:#e2e8f0; color:#334155; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">↺ Reset Demo Notes</button>' +
+            '</div>' +
+            '<div id="hubNotesList" style="margin-bottom:8px; line-height:1.5; color:#334155;">' +
+              '<div>• <strong>09:15 AM (STF-02):</strong> Called Luna’s owner; approved 12:55 PM pickup &amp; nail grind credit.</div>' +
+              '<div>• <strong>09:40 AM (STF-04):</strong> Van #02 ramp latch verified; Logan Square stop alerted via SMS.</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px;">' +
+              '<input id="hubNoteInput" type="text" placeholder="Add 1-line shift handoff note (e.g., 10:15 AM — Owner confirmed ETA)..." style="flex:1; padding:5px 8px; border:1px solid #94a3b8; border-radius:6px; font-size:12px;" />' +
+              '<button type="button" onclick="addHubShiftNote()" style="background:#0f172a; color:#ffffff; border:none; border-radius:6px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer;">+ Log Handoff Note</button>' +
+            '</div>' +
+          '</div>' +
           '<table style="margin-bottom:24px;"><thead><tr><th>Shift</th><th>Checkout / Zone</th><th>Status</th><th>Simulate</th><th>Operational Status &amp; Front-Desk / Holiday Script</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + rows + '</tbody></table>' +
           '<div class="panel-header" style="padding-top:18px; border-top:2px solid #e2e8f0;"><div><strong>🐾 Pet-Level Service Checkout &amp; Discharge Readiness Board</strong><div style="font-size:12.5px;color:var(--slate-600)">Tracks live pet location, assigned staff owner, belongings/meds reconciliation, billing/credit gate, release authorization &amp; IL § 25.120 sanitation reset.</div></div><span class="pill GREEN">' + petCheckoutData.filter(p => p.status === "GREEN" || p.status === "RELEASED").length + ' / ' + petCheckoutData.length + ' Cleared / Released</span></div>' +
           '<table style="margin-bottom:24px;"><thead><tr><th>Pet &amp; Booking</th><th>Live Location &amp; Staff</th><th>Belongings, Meds &amp; Sanitation</th><th>Billing / Credit Gate</th><th>Release Authorization</th><th>Checkout Gate &amp; Script</th><th>Action</th></tr></thead><tbody>' +
@@ -378,6 +392,7 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderPanel();
+      renderHubSavedNotes();
     }
 
 
@@ -407,6 +422,38 @@
         btn.textContent = "✅ Copied!";
         setTimeout(() => { btn.textContent = "📋 Copy Script"; }, 1800);
       }
+    }
+
+
+    const HUB_NOTES_KEY = "chispa360_hub_handoff_notes_v1";
+
+    function renderHubSavedNotes() {
+      const list = document.getElementById("hubNotesList");
+      const cnt = document.getElementById("hubNoteCount");
+      if (!list) return;
+      const saved = JSON.parse(localStorage.getItem(HUB_NOTES_KEY) || "[]");
+      saved.forEach(item => {
+        const row = document.createElement("div");
+        row.setAttribute("data-saved", "1");
+        row.innerHTML = "• <strong>" + item.ts + " (Handoff):</strong> " + item.text.replace(/</g, "&lt;");
+        list.appendChild(row);
+      });
+      if (cnt) cnt.textContent = String(list.children.length);
+    }
+
+    function addHubShiftNote() {
+      const inp = document.getElementById("hubNoteInput");
+      if (!inp || !inp.value.trim()) return;
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const saved = JSON.parse(localStorage.getItem(HUB_NOTES_KEY) || "[]");
+      saved.push({ ts: now, text: inp.value.trim() });
+      localStorage.setItem(HUB_NOTES_KEY, JSON.stringify(saved));
+      renderAll();
+    }
+
+    function resetHubShiftNotes() {
+      localStorage.removeItem(HUB_NOTES_KEY);
+      renderAll();
     }
 
     function renderAll() { renderKPIs(); renderPanel(); }
