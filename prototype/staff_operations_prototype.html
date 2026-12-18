@@ -109,6 +109,20 @@ function completeVanStop(seq) {
   if (auditEl) {
     auditEl.textContent = `-- [MANAGER SIGN-OFF ${nowStr}] UPDATE transport_route_stops SET status = 'COMPLETED', actual_completed_at = NOW() WHERE manifest_id = 'RTE-2026-02' AND stop_sequence = ${seq};`;
   }
+  if (seq === 4) {
+    const vanRow = rosterData.find(r => r.slot === "VAN-02");
+    if (vanRow) {
+      vanRow.cap = "0 / 6";
+      vanRow.flag = "Route Complete • All 4 Cohort Pets Unloaded at Portage Park Hub";
+    }
+    renderRoster();
+    const cardHeader = document.querySelector("#zoneCapSummary .card:nth-child(3) span:last-child");
+    const cardBar = document.querySelector("#zoneCapSummary .card:nth-child(3) .pbar-fill");
+    const cardSub = document.querySelector("#zoneCapSummary .card:nth-child(3) div:last-child");
+    if (cardHeader) cardHeader.textContent = "0 / 6 (Unloaded)";
+    if (cardBar) { cardBar.style.width = "100%"; cardBar.style.background = "#059669"; }
+    if (cardSub) cardSub.textContent = "✔ Route RTE-2026-02 Complete • Hub Unload Verified";
+  }
   if (vanMap) { vanMap.remove(); vanMap = null; }
   toggleVanDrawer(true);
 }
