@@ -112,7 +112,7 @@ Interactive mobile-ready driver dispatch console with pre-departure manifest loc
 
 > **How to Test:** Inspect locked vehicle crate capacity (`Van #02`, `4/6` crates), step through sequential neighborhood stops (`Irving Park` → `Logan Square` → `Avondale` → `Portage Park Hub`), and test pre-departure manifest lock governance.
 
-## Staff Task, Sanitation Regimen & Manager Oversight Module (2026)
+## Storefront Navigation, Floor Regimens & Oversight Module (2026)
 
 Role-based operational execution and biosecurity compliance tracker built for our **3,500 Sq. Ft. Portage Park facility** under **8 Ill. Adm. Code § 25.120**. Tracks floor staff shift completion progress bars alongside a manager oversight console for assigning sanitation regimens, broadcasting urgent care alerts, and auditing shift sign-offs.
 
@@ -121,9 +121,9 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 - **Relational Schema & Compliance View:** [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) — PostgreSQL DDL enforcing sanitation/alert status constraints and `vw_manager_shift_compliance` progress rollups.
 - **Interactive Staff & Manager Console:** [`prototype/staff_operations_prototype.html`](prototype/staff_operations_prototype.html) — Standalone web app with **Storefront View** operational controls, live completion progress bars, **Live Operational Roster (Saturday, Dec 13, 2026)**, **Next-Day Published Logistics (Sunday, Dec 14, 2026)**, and SQL audit logging.
 
-### Interactive Staff & Manager Console (Live Web App)
+### Interactive Storefront Navigation & Oversight Console (Live Web App)
 
-[![Launch Live Staff and Manager Console](https://img.shields.io/badge/Launch_Live_Staff_and_Manager_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff_operations_prototype.html)
+[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff_operations_prototype.html)
 
 [![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html)
 
