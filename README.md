@@ -40,7 +40,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 ### Interactive Multi-Silo Ops & Escalation Hub (Live Web App)
 
-![Interactive Ops & Escalation Hub UI Preview](diagrams/22_ops_escalation_hub_ui.png)
+![Interactive Ops & Escalation Hub UI Preview](diagrams/22_ops_escalation_hub_ui.png?v=2)
 
 
 **Daily Operations Pulse — Siloed Department Visibility & Executive Escalation:**
