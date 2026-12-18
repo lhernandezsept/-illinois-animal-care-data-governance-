@@ -796,16 +796,48 @@ function togglePulseNotes() {
   if (d) d.style.display = d.style.display === "none" ? "block" : "none";
 }
 
+const PULSE_NOTES_KEY = "chispa360_pulse_notes_v1";
+
+function renderSavedPulseNotes() {
+  const list = document.getElementById("pulseNotesList");
+  const cnt = document.getElementById("pulseNoteCount");
+  if (!list) return;
+  const saved = JSON.parse(localStorage.getItem(PULSE_NOTES_KEY) || "[]");
+  saved.forEach(item => {
+    const row = document.createElement("div");
+    row.setAttribute("data-saved", "1");
+    row.innerHTML = "• <strong>" + item.ts + " (Storefront):</strong> " + item.text.replace(/</g, "&lt;");
+    list.appendChild(row);
+  });
+  if (cnt) cnt.textContent = String(list.children.length);
+}
+
 function addPulseStaffNote() {
   const inp = document.getElementById("pulseNoteInput");
   const list = document.getElementById("pulseNotesList");
   const cnt = document.getElementById("pulseNoteCount");
   if (!inp || !inp.value.trim() || !list) return;
   const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const cleanText = inp.value.trim();
+  const saved = JSON.parse(localStorage.getItem(PULSE_NOTES_KEY) || "[]");
+  saved.push({ ts: now, text: cleanText });
+  localStorage.setItem(PULSE_NOTES_KEY, JSON.stringify(saved));
   const row = document.createElement("div");
-  row.innerHTML = "• <strong>" + now + " (Storefront):</strong> " + inp.value.trim().replace(/</g, "&lt;");
+  row.setAttribute("data-saved", "1");
+  row.innerHTML = "• <strong>" + now + " (Storefront):</strong> " + cleanText.replace(/</g, "&lt;");
   list.appendChild(row);
   inp.value = "";
   if (cnt) cnt.textContent = String(list.children.length);
 }
+
+function resetPulseStaffNotes() {
+  localStorage.removeItem(PULSE_NOTES_KEY);
+  const list = document.getElementById("pulseNotesList");
+  const cnt = document.getElementById("pulseNoteCount");
+  if (!list) return;
+  list.querySelectorAll("[data-saved="1"]").forEach(el => el.remove());
+  if (cnt) cnt.textContent = String(list.children.length);
+}
+
+window.addEventListener("DOMContentLoaded", renderSavedPulseNotes);
 </script>
