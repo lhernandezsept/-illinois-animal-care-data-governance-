@@ -557,5 +557,20 @@ function renderGuaranteedIndexPulse() {
 document.addEventListener("DOMContentLoaded", renderGuaranteedIndexPulse);
 window.addEventListener("storage", renderGuaranteedIndexPulse);
 </script>
+<script id="hide-daily-pulse-outreach">
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("div, section, aside, p").forEach(el => {
+    const txt = el.textContent || "";
+    if ((txt.includes("Owner Review & Outreach Output") || txt.includes("Owner Review &amp; Outreach Output")) && el.children.length <= 6) {
+      const box = el.closest("#manager-owner-outreach-panel, div[style], section, aside") || el;
+      if (!box.textContent.includes("Daily Operations Pulse") && !box.textContent.includes("Service Checkout")) {
+        box.remove();
+      } else {
+        el.remove();
+      }
+    }
+  });
+});
+</script>
 </body>
 </html>

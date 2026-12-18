@@ -718,86 +718,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(purgeOwnerOutreachOutput, 200);
 });
 </script>
-<script id="outreach-kpi-broadcaster">
-document.addEventListener("DOMContentLoaded", () => {
-  const defaultDispositions = {
-    "PET-112": {
-      pet: "Toby (PET-112)",
-      booking: "BKG-2026-251",
-      type: "Out-of-Window Late Check-In (+45m)",
-      status: "Grace Fee Waived • SMS Sent",
-      note: "Called Jordan M., waived fee / confirmed 09:00 AM Yard B intro",
-      pending: false,
-      updatedAt: "08:48 AM"
-    },
-    "PET-084": {
-      pet: "Bella (PET-084)",
-      booking: "BKG-2026-239",
-      type: "Early Pickup (-90m)",
-      status: "Pending Owner Disposition",
-      note: "Awaiting Priya S. confirmation for 02:15 PM bath buffer slot",
-      pending: true,
-      updatedAt: "Pending"
-    },
-    "PET-140": {
-      pet: "Rocky (PET-140)",
-      booking: "BKG-2026-260",
-      type: "Same-Day Cancellation",
-      status: "Cancellation Hold Pending Owner Disposition",
-      note: "RUN-SM-08 & Yard A spot released for waitlist; weather waiver review",
-      pending: true,
-      updatedAt: "07:12 AM"
-    }
-  };
-
-  if (!localStorage.getItem("chispa_outreach_dispositions")) {
-    localStorage.setItem("chispa_outreach_dispositions", JSON.stringify(defaultDispositions));
-  }
-
-  const petMap = [
-    { id: "PET-112", name: "Toby (PET-112)", booking: "BKG-2026-251", type: "Out-of-Window Late Check-In (+45m)" },
-    { id: "PET-084", name: "Bella (PET-084)", booking: "BKG-2026-239", type: "Early Pickup (-90m)" },
-    { id: "PET-140", name: "Rocky (PET-140)", booking: "BKG-2026-260", type: "Same-Day Cancellation" }
-  ];
-
-  petMap.forEach(item => {
-    const card = Array.from(document.querySelectorAll("div, li, tr")).find(el =>
-      el.textContent && el.textContent.includes(item.id) && el.querySelector("button")
-    );
-    if (!card) return;
-
-    const noteInput = card.querySelector("input[type='text'], input:not([type])");
-    card.querySelectorAll("button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const btnLabel = btn.textContent.trim();
-        const isGrace = btnLabel.toLowerCase().includes("grace");
-        const statusLabel = isGrace
-          ? "Grace Fee Waived • SMS Sent"
-          : "Policy Fee Applied • Client Notified";
-        const customNote = noteInput && noteInput.value.trim()
-          ? noteInput.value.trim()
-          : (isGrace ? "Grace period approved & outreach logged" : "Standard policy fee applied & outreach logged");
-
-        const current = JSON.parse(localStorage.getItem("chispa_outreach_dispositions") || "{}");
-        current[item.id] = {
-          pet: item.name,
-          booking: item.booking,
-          type: item.type,
-          status: statusLabel,
-          note: customNote,
-          pending: false,
-          updatedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        };
-        localStorage.setItem("chispa_outreach_dispositions", JSON.stringify(current));
-
-        const resolved = new Set(JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]"));
-        resolved.add(item.id);
-        localStorage.setItem("chispa_resolved_pets", JSON.stringify([...resolved]));
-      });
-    });
-  });
-});
-</script>
 <script id="guaranteed-staff-pulse">
 function renderGuaranteedStaffPulse() {
   const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
@@ -857,6 +777,21 @@ function renderGuaranteedStaffPulse() {
 }
 document.addEventListener("DOMContentLoaded", renderGuaranteedStaffPulse);
 window.addEventListener("storage", renderGuaranteedStaffPulse);
+</script>
+<script id="hide-daily-pulse-outreach">
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("div, section, aside, p").forEach(el => {
+    const txt = el.textContent || "";
+    if ((txt.includes("Owner Review & Outreach Output") || txt.includes("Owner Review &amp; Outreach Output")) && el.children.length <= 6) {
+      const box = el.closest("#manager-owner-outreach-panel, div[style], section, aside") || el;
+      if (!box.textContent.includes("Daily Operations Pulse") && !box.textContent.includes("Service Checkout")) {
+        box.remove();
+      } else {
+        el.remove();
+      }
+    }
+  });
+});
 </script>
 </body>
 </html>
