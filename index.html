@@ -431,5 +431,31 @@
     renderState();
     renderQueue();
   </script>
+
+<script id="index-pulse-sync">
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("a, div, section").forEach(el => {
+    if (el.textContent && el.textContent.includes("Active Service Alert Pulse")) {
+      const link = el.tagName === "A" ? el : el.querySelector("a");
+      if (link && !link.getAttribute("href").includes("staff_operations_prototype.html")) {
+        link.setAttribute("href", "prototype/staff_operations_prototype.html?role=owner#alert-pulse-queue");
+      }
+    }
+  });
+
+  function refreshPulseCount() {
+    const saved = localStorage.getItem("chispa_active_alert_count");
+    if (saved === null) return;
+    const badge = document.getElementById("pulse-alert-badge");
+    if (badge) {
+      badge.textContent = Number(saved) === 0 ? "0 Active • All Clear" : `${saved} Active`;
+    }
+  }
+
+  refreshPulseCount();
+  window.addEventListener("storage", refreshPulseCount);
+});
+</script>
+
 </body>
 </html>

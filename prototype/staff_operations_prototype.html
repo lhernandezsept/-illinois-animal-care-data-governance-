@@ -33,7 +33,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
 const varianceItems = [
-  { id: "EXC-301", type: "LATE CHECK-IN (+45m)", pet: "Toby (PET-112)", owner: "Jordan M. • (312) 555-0148", bkg: "BKG-2026-251", window: "Sched 08:00 AM → Arrived 08:45 AM", floorImpact: "Yard B slot held; morning group intro delayed to 09:00 AM", status: "PENDING_REVIEW", disposition: null, outreachNote: "" },
+  { id: "EXC-301", type: "LATE CHECK-IN (+45m)", pet: "Toby (<span id="alert-pulse-queue"></span>PET-112)", owner: "Jordan M. • (312) 555-0148", bkg: "BKG-2026-251", window: "Sched 08:00 AM → Arrived 08:45 AM", floorImpact: "Yard B slot held; morning group intro delayed to 09:00 AM", status: "PENDING_REVIEW", disposition: null, outreachNote: "" },
   { id: "EXC-302", type: "EARLY PICKUP (-90m)", pet: "Bella (PET-084)", owner: "Priya S. • (773) 555-0192", bkg: "BKG-2026-239", window: "Sched 05:30 PM → Requested 04:00 PM", floorImpact: "Move bath/brush-out ahead to 02:15 PM buffer slot", status: "PENDING_REVIEW", disposition: null, outreachNote: "" },
   { id: "EXC-303", type: "SAME-DAY CANCELLATION", pet: "Rocky (PET-140)", owner: "Marcus D. • (872) 555-0164", bkg: "BKG-2026-260", window: "Cancelled 07:10 AM (Weather / Travel)", floorImpact: "RUN-SM-08 & Yard A spot released for waitlist", status: "PENDING_REVIEW", disposition: null, outreachNote: "" }
 ];
@@ -569,7 +569,49 @@ render();
     </div>
   </div>
 
-  </body>
+  
+<script id="pulse-deep-link-sync">
+document.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
+  const targetPet = params.get("pet");
+
+  if (targetPet) {
+    const marker = document.querySelector(`[data-pet-id="${targetPet}"]`);
+    const card = marker ? (marker.closest("div[style], .card, .alert-card, li, tr") || marker.parentElement) : null;
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.style.outline = "3px solid #2563eb";
+      card.style.boxShadow = "0 0 0 6px rgba(37, 99, 235, 0.15)";
+      card.style.borderRadius = "8px";
+    }
+  }
+
+  const petIds = ["PET-112", "PET-084", "PET-140"];
+  function syncCount() {
+    const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
+    const remaining = petIds.filter(id => !resolved.includes(id)).length;
+    localStorage.setItem("chispa_active_alert_count", remaining);
+  }
+
+  petIds.forEach(id => {
+    const marker = document.querySelector(`[data-pet-id="${id}"]`);
+    const container = marker ? (marker.closest("div[style], .card, .alert-card, li, tr") || marker.parentElement) : null;
+    if (!container) return;
+    container.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const resolved = new Set(JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]"));
+        resolved.add(id);
+        localStorage.setItem("chispa_resolved_pets", JSON.stringify([...resolved]));
+        syncCount();
+      });
+    });
+  });
+
+  syncCount();
+});
+</script>
+
+</body>
 </html>
 <script>
 const rosterData = [
