@@ -125,7 +125,7 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 
 [![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff_operations_prototype.html)
 
-[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html)
+[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png?v=2)](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/prototype/staff_operations_prototype.html)
 
 *Click the badge or preview image above to launch the live interactive **Storefront View** console.*
 
