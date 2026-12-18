@@ -51,3 +51,29 @@ Captures shift-level operational throughput, First-Pass Yield (FPY), rework labo
 | `first_pass_units` | `INT` | `NOT NULL` | Tasks completed on schedule under **8 Ill. Adm. Code § 25.120** with zero rework or client recovery credits (`FPY % = first_pass_units / units_produced`). |
 | `rework_mins` | `INT` | `DEFAULT 0` | Staff labor minutes spent resolving delays, re-running equipment/checks, or handling client recovery. |
 | `copq_usd` | `NUMERIC(10,2)` | `DEFAULT 0.00` | Cost of Poor Quality in USD (complimentary add-on credits, route detour fuel/labor, or wasted supplies). |
+
+---
+
+## Staff Timecards & Attendance Verification (`data/progress_samples/staff_timecards_2026_12_13.csv`)
+
+Verifies actual employee clock-in/clock-out punches against scheduled floor roster assignments (`floor_shift_roster_2026_12_13.csv`), enforces Illinois One Day Rest in Seven Act (ODRISA) meal-break compliance (`>= 20 mins` for shifts `>= 7.5 hrs`), and links unapproved rework overtime directly to Cost of Poor Quality (`COPQ`) events. Defined in `sql/09_staff_timecards_audit.sql` (`vw_staff_attendance_compliance`).
+
+### Table Field Specifications
+
+| Column Name | Data Type | Constraint / Key | Description & Governance Rule |
+| :--- | :--- | :--- | :--- |
+| `timecard_id` | `VARCHAR(20)` | `PRIMARY KEY` | Unique timekeeping audit identifier (e.g., `TC-2026-001`). |
+| `staff_id` | `VARCHAR(20)` | `FOREIGN KEY` (`NOT NULL`) | Links to `floor_shift_roster.assigned_staff_id` (e.g., `STF-01`). |
+| `staff_role` | `VARCHAR(50)` | `NOT NULL` | Assigned operational role (e.g., `Senior Care Specialist`, `Playgroup Floor Lead`). |
+| `service_date` | `DATE` | `NOT NULL` | Shift date (`YYYY-MM-DD`), joined with `floor_shift_roster.service_date`. |
+| `assigned_zone` | `VARCHAR(60)` | `NOT NULL` | Primary facility zone or dispatch hub covered during the shift. |
+| `scheduled_start` | `TIME` | `NOT NULL` | Scheduled shift start timestamp from the roster. |
+| `scheduled_end` | `TIME` | `NOT NULL` | Scheduled shift end timestamp from the roster. |
+| `actual_clock_in` | `TIME` | `NOT NULL` | Verified POS/timeclock arrival timestamp. |
+| `actual_clock_out` | `TIME` | Nullable | Verified POS/timeclock departure timestamp (`NULL` flags `MISSING_PUNCH`). |
+| `meal_break_mins` | `INT` | `CHECK (meal_break_mins >= 20)` | Unpaid meal break duration enforcing Illinois ODRISA labor compliance. |
+| `total_paid_hours` | `NUMERIC(5,2)` | `NOT NULL` | Net paid shift hours after deducting unpaid meal breaks. |
+| `variance_mins` | `INT` | `DEFAULT 0` | Difference in minutes between scheduled and actual worked duration (flags late arrivals or overtime). |
+| `attendance_status` | `VARCHAR(25)` | `CHECK (...)` | Audit classification: `VERIFIED_ON_TIME`, `FLAG_LATE_ARRIVAL`, `FLAG_UNAPPROVED_OT`, or `MISSING_PUNCH`. |
+| `supervisor_verified_by` | `VARCHAR(50)` | Nullable | Manager or shift lead audit sign-off (e.g., `MGR-01 (Lisbeth H.)`). |
+| `audit_notes` | `TEXT` | — | Operational context tying variance to donor micro-burst coverage or COPQ rework events. |
