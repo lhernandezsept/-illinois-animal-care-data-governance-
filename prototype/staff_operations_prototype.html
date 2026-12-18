@@ -270,7 +270,7 @@ function focusVanStop(lat, lng, seq) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
       <div>
         <strong style="font-size:0.98rem; color:#0f172a;">⚡ Active Service Alert Pulse</strong>
-        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Live today triage across Assigned Floor Regiments, Operational Roster &amp; Front Desk Scripts</span>
+        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Live out-of-window check-ins, early pickups, and same-day cancellations</span>
       </div>
       <a href="ops_escalation_hub.html" style="font-size:0.78rem; font-weight:700; color:#2563eb; text-decoration:none;">Open Full Escalation Hub →</a>
     </div>
@@ -570,58 +570,126 @@ render();
   </div>
 
   
-<script id="pulse-deep-link-sync">
+<script id="staff-pulse-restructure">
 document.addEventListener("DOMContentLoaded", () => {
-  const params = new URLSearchParams(window.location.search);
-  const targetPet = params.get("pet");
-  const isQueueLink = window.location.hash === "#alert-pulse-queue" || Boolean(targetPet);
-
-  // Locate the Out-of-Window Check-Ins/Outs & Cancellations drawer/section
-  const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, summary, button, div, span"));
-  const queueHeader = headings.find(el =>
-    el.textContent && el.textContent.includes("Out-of-Window Check-Ins/Outs & Cancellations")
+  // 1. Locate the Active Service Alert Pulse header and its outer card container
+  const pulseHeader = Array.from(document.querySelectorAll("*")).find(el =>
+    el.children.length === 0 && el.textContent && el.textContent.trim().includes("Active Service Alert Pulse")
   );
+  if (!pulseHeader) return;
 
-  if (queueHeader) {
-    queueHeader.id = "alert-pulse-queue";
-    if (isQueueLink) {
-      // Auto-expand if inside a <details> or collapsible button toggle
-      const details = queueHeader.closest("details");
-      if (details) details.open = true;
+  const pulseCard = pulseHeader.closest("section, article, .card, div[style*='border']") || pulseHeader.parentElement.parentElement;
+  if (!pulseCard) return;
 
-      const toggleBtn = queueHeader.closest("button") || queueHeader.querySelector("button");
-      if (toggleBtn && toggleBtn.getAttribute("aria-expanded") === "false") {
-        toggleBtn.click();
-      } else {
-        // Check for hidden sibling container
-        const wrapper = queueHeader.closest("section, .card, div[style]") || queueHeader.parentElement;
-        if (wrapper) {
-          wrapper.querySelectorAll("[style*='display: none'], [style*='display:none'], .hidden").forEach(hiddenEl => {
-            hiddenEl.style.display = "block";
-            hiddenEl.classList.remove("hidden");
-          });
-        }
-      }
+  // 2. Find "Live Operational Roster" inside pulseCard and move it OUTSIDE right after pulseCard
+  const rosterTitle = Array.from(pulseCard.querySelectorAll("*")).find(el =>
+    el.children.length === 0 && el.textContent && el.textContent.includes("Live Operational Roster")
+  );
+  if (rosterTitle) {
+    let rosterContainer = rosterTitle.parentElement;
+    while (rosterContainer && rosterContainer.parentElement !== pulseCard && rosterContainer !== pulseCard) {
+      rosterContainer = rosterContainer.parentElement;
+    }
+    if (rosterContainer && rosterContainer !== pulseCard) {
+      pulseCard.insertAdjacentElement("afterend", rosterContainer);
+      rosterContainer.style.marginTop = "16px";
     }
   }
 
-  // Scroll & highlight specific pet card (Toby PET-112, Bella PET-084, Rocky PET-140)
-  if (targetPet) {
-    setTimeout(() => {
-      const targetEl = Array.from(document.querySelectorAll("div, li, tr")).find(el =>
-        el.textContent && el.textContent.includes(targetPet) && el.querySelector("button")
-      );
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        targetEl.style.outline = "3px solid #2563eb";
-        targetEl.style.boxShadow = "0 0 0 6px rgba(37, 99, 235, 0.18)";
-        targetEl.style.borderRadius = "8px";
-      } else if (queueHeader) {
-        queueHeader.scrollIntoView({ behavior: "smooth", block: "start" });
+  // 3. Remove the red Assigned Floor Regiments banner & Active Stream Readiness bar from pulseCard
+  Array.from(pulseCard.querySelectorAll("div, a, p, span, li")).forEach(el => {
+    if (el === pulseCard || el.contains(pulseHeader)) return;
+    const txt = el.textContent || "";
+    if (
+      txt.includes("Assigned Floor Regiments:") ||
+      txt.includes("Today's Active Stream Readiness") ||
+      txt.includes("Live Roster (Dec 13) paced with ETAs") ||
+      txt.includes("Open Full Escalation Hub")
+    ) {
+      let target = el;
+      while (target.parentElement && target.parentElement !== pulseCard && !target.parentElement.contains(pulseHeader)) {
+        target = target.parentElement;
       }
-    }, 150);
-  } else if (window.location.hash === "#alert-pulse-queue" && queueHeader) {
-    setTimeout(() => queueHeader.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+      if (target !== pulseCard && !target.contains(pulseHeader)) {
+        target.remove();
+      }
+    }
+  });
+
+  // 4. Update subtitle text next to Active Service Alert Pulse
+  Array.from(pulseCard.querySelectorAll("p, span, div")).forEach(el => {
+    if (el.children.length === 0 && el.textContent.includes("Live today triage across")) {
+      el.textContent = "Live out-of-window check-ins, early pickups, and same-day cancellations";
+    }
+  });
+
+  // 5. Inject clean Out-of-Window Check-In/Out & Cancellation items inside Active Service Alert Pulse
+  if (!document.getElementById("staff-out-of-window-pulse")) {
+    const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
+    const items = [
+      {
+        id: "PET-112",
+        tag: "LATE CHECK-IN (+45m)",
+        text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM",
+        bg: "#fef3c7",
+        border: "#f59e0b",
+        color: "#92400e"
+      },
+      {
+        id: "PET-084",
+        tag: "EARLY PICKUP (-90m)",
+        text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM",
+        bg: "#fef3c7",
+        border: "#f59e0b",
+        color: "#92400e"
+      },
+      {
+        id: "PET-140",
+        tag: "SAME-DAY CANCELLATION",
+        text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)",
+        bg: "#fee2e2",
+        border: "#ef4444",
+        color: "#991b1b"
+      }
+    ].filter(item => !resolved.includes(item.id));
+
+    const list = document.createElement("div");
+    list.id = "staff-out-of-window-pulse";
+    list.style.cssText = "display:flex; flex-direction:column; gap:8px; margin-top:10px;";
+
+    items.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.style.cssText = `display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; padding:8px 12px; border-radius:8px; background:${item.bg}; border:1px solid ${item.border}; color:${item.color}; font-size:13px; font-weight:600; cursor:pointer;`;
+      btn.innerHTML = `<span><strong>${item.tag}:</strong> ${item.text}</span><span>Jump to Review ↓</span>`;
+      btn.addEventListener("click", () => {
+        const queueHeader = Array.from(document.querySelectorAll("*")).find(el =>
+          el.textContent && el.textContent.includes("Out-of-Window Check-Ins/Outs & Cancellations")
+        );
+        if (queueHeader) {
+          const details = queueHeader.closest("details");
+          if (details) details.open = true;
+          const wrapper = queueHeader.closest("section, .card, div[style]") || queueHeader.parentElement;
+          if (wrapper) {
+            wrapper.querySelectorAll("[style*='display: none'], [style*='display:none'], .hidden").forEach(h => {
+              h.style.display = "block";
+              h.classList.remove("hidden");
+            });
+          }
+        }
+        const targetCard = Array.from(document.querySelectorAll("div, li, tr")).find(el =>
+          el.textContent && el.textContent.includes(item.id) && el.querySelector("input, button")
+        );
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetCard.style.outline = "3px solid #2563eb";
+          targetCard.style.boxShadow = "0 0 0 6px rgba(37, 99, 235, 0.18)";
+        }
+      });
+      list.appendChild(btn);
+    });
+
+    pulseCard.appendChild(list);
   }
 });
 </script>
