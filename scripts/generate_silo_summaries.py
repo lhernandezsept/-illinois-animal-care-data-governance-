@@ -15,28 +15,20 @@ def generate_pulse_report(rows):
     copq_total = sum(float(r.get("copq_usd", 0.0)) for r in rows)
 
     holds = [r for r in rows if r.get("status") in ("YELLOW", "RED")]
-    client_alerts = [r for r in holds if str(r.get("client_impact", "")).strip().lower() in ("yes", "true", "1")]
 
     print("=" * 72)
-    print("CHISPA360 — DAILY OPERATIONS PULSE (3-TIER SILO ALIGNMENT)")
+    print("CHISPA360 — DAILY OPERATIONS PULSE (2-TIER UNIFIED GOVERNANCE)")
     print("=" * 72)
 
-    print("\n[1] PRODUCTION FLOOR WHITEBOARD")
+    print("\n[1] SERVICE CHECKOUT & SUPPORT PULSE (FLOOR / QA / CLIENT BRIEF)")
     for r in rows:
         print(f"  • [{r['status']:6s}] {r['facility_zone']} ({r['booking_id']}): {r['blocker_note']} | Owner: {r['assigned_owner']}")
-
-    print("\n[2] SUPPORT & STOREFRONT PULSE (QA / CLIENT BRIEF)")
-    if not holds:
-        print("  • All silos GREEN. Zero active holds or client turnaround delays.")
-    else:
-        print("  -- Support Silos Holds (QA / Grooming / Dispatch) --")
+    if holds:
+        print("\n  -- Active YELLOW / RED Escalation Queue --")
         for r in holds:
             print(f"  • [{r['status']:6s}] {r['facility_zone']} | {r['blocker_note']} -> Owner: {r['assigned_owner']} (ETA: {r['clearance_eta']})")
-        print("  -- Storefront & Client-Facing Brief --")
-        for r in client_alerts:
-            print(f"  • Booking {r['booking_id']} ({r['pet_id']}): {r['blocker_note']} | Expected Clearance: {r['clearance_eta']}")
 
-    print("\n[3] SENIOR LEADERSHIP EXECUTIVE ROLLUP (SOR)")
+    print("\n[2] SENIOR LEADERSHIP EXECUTIVE ROLLUP (SOR)")
     print(f"  • First-Pass Yield (FPY): {fpy_pct:.1f}% ({first_pass}/{total_units} tasks)")
     print(f"  • Rework Labor Drain:     {rework_mins} mins ({rework_mins / 60:.2f} hrs)")
     print(f"  • Total COPQ Leakage:     ${copq_total:.2f}")
