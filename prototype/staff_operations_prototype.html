@@ -263,6 +263,27 @@ function focusVanStop(lat, lng, seq) {
     </div>
   </div>
 
+    <div class="card" style="border-left:5px solid #f59e0b; margin-bottom:1rem; padding:14px 16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+      <div>
+        <strong style="font-size:0.98rem; color:#0f172a;">⚡ Active Service Alert Pulse</strong>
+        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Cross-silo triage across Meds/Grooming, Manager Escalations &amp; Van Dispatch</span>
+      </div>
+      <a href="ops_escalation_hub.html" style="font-size:0.78rem; font-weight:700; color:#2563eb; text-decoration:none;">Open Full Escalation Hub →</a>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <a href="pet_progress_prototype.html" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; text-decoration:none;">
+        💊 Meds &amp; Grooming: Luna Dryer +25m / Mateo 09:00 AM Insulin →
+      </a>
+      <button onclick="setTab('REGIMENS'); setRole('MANAGER');" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
+        🚨 Incident Escalation: 1 Pending Manager Review →
+      </button>
+      <a href="driver_route_prototype.html" style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; text-decoration:none;">
+        🚐 Transport: Van #02 Route Hold &amp; Sequence (Portage Park) →
+      </a>
+    </div>
+  </div>
+
   <div style="display:flex;gap:0.6rem;margin-bottom:1rem;">
     <button class="btn btn-dark" id="tabRegimens" onclick="setTab('REGIMENS')">📋 Assigned Floor Regiments</button>
     <button class="btn btn-outline" id="tabRoster" onclick="setTab('ROSTER')">🐾 Live Operational Roster (Saturday, Dec 13, 2026)</button>
