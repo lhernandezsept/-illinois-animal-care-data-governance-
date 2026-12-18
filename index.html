@@ -433,16 +433,7 @@
   </script>
 
 <script id="out-of-window-pulse-override">
-function renderOutOfWindowPulse() {
-  // 1. Remove any red Assigned Floor Regiments alert bar anywhere on the page
-  document.querySelectorAll("a, div, li, p, span").forEach(el => {
-    if (el.textContent && el.textContent.includes("Assigned Floor Regiments:") && el.textContent.includes("Open Alert")) {
-      const container = el.closest("a, li, div") || el;
-      container.remove();
-    }
-  });
-
-  // 2. Find the Active Service Alert Pulse header
+function enforceOutOfWindowPulseOnly() {
   const pulseTitle = Array.from(document.querySelectorAll("*")).find(el =>
     el.children.length === 0 && el.textContent && el.textContent.trim().includes("Active Service Alert Pulse")
   );
@@ -451,15 +442,32 @@ function renderOutOfWindowPulse() {
   const pulseCard = pulseTitle.closest("div[style], section, article, .card") || pulseTitle.parentElement.parentElement;
   if (!pulseCard) return;
 
-  // 3. Fix subtitle & primary link inside the Active Service Alert Pulse card
-  pulseCard.querySelectorAll("a").forEach(a => {
-    if (a.textContent.includes("Escalation Hub") || a.textContent.includes("Review Queue")) {
-      a.textContent = "Open Out-of-Window Review Queue →";
-      a.href = "prototype/staff_operations_prototype.html?role=owner#alert-pulse-queue";
+  // Remove any Live Operational Roster or Assigned Floor Regiments rows/badges inside Active Service Alert Pulse
+  pulseCard.querySelectorAll("a, div, li, p, span").forEach(el => {
+    if (el === pulseCard || el.contains(pulseTitle) || el.id === "out-of-window-pulse-list" || el.closest("#out-of-window-pulse-list")) {
+      return;
+    }
+    const txt = el.textContent || "";
+    if (
+      txt.includes("Live Operational Roster") ||
+      txt.includes("Assigned Floor Regiments") ||
+      txt.includes("Floor Regiments") ||
+      txt.includes("Open Full Escalation Hub")
+    ) {
+      if (el.tagName === "A" || el.tagName === "LI" || el.children.length <= 2) {
+        el.remove();
+      }
     }
   });
 
-  // 4. Render the 3 Out-of-Window Check-In/Out & Cancellation links directly inside the card
+  // Update header description if it still mentions Live Operational Roster or Floor Regiments
+  pulseCard.querySelectorAll("p, span, div").forEach(el => {
+    if (el.children.length === 0 && (el.textContent.includes("Live Operational Roster") || el.textContent.includes("Floor Regiments"))) {
+      el.textContent = "Live out-of-window check-ins, early pickups, and same-day cancellations";
+    }
+  });
+
+  // Render strictly the 3 Out-of-Window Check-In/Out & Cancellation items
   let list = document.getElementById("out-of-window-pulse-list");
   if (!list) {
     list = document.createElement("div");
@@ -506,8 +514,8 @@ function renderOutOfWindowPulse() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderOutOfWindowPulse();
-  setTimeout(renderOutOfWindowPulse, 250);
+  enforceOutOfWindowPulseOnly();
+  setTimeout(enforceOutOfWindowPulseOnly, 200);
 });
 </script>
 </body>
