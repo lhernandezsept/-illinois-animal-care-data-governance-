@@ -587,35 +587,48 @@ render();
 <script id="storefront-static-helpers">
 const VAN02_PET_IDS = ["PET-501", "PET-029", "PET-502", "PET-504"];
 
-function selectZonePill(btn, zoneVal) {
+function highlightActivePill(zoneVal) {
   document.querySelectorAll(".zone-pill-btn").forEach(b => {
-    const on = b === btn;
-    b.style.background = on ? "#1e293b" : "#fff";
-    b.style.color = on ? "#fff" : "#334155";
-    b.style.borderColor = on ? "#1e293b" : "#cbd5e1";
+    const isMatch = (b.getAttribute("onclick") || "").includes(`'${zoneVal}'`);
+    b.style.background = isMatch ? "#1e293b" : "#fff";
+    b.style.color = isMatch ? "#fff" : "#334155";
+    b.style.borderColor = isMatch ? "#1e293b" : "#cbd5e1";
   });
+}
 
+function selectZonePill(btn, zoneVal) {
+  highlightActivePill(zoneVal);
   const sel = document.getElementById("zoneFilter");
+
   if (zoneVal === "Transportation") {
-    if (sel) sel.value = "ALL";
-    if (typeof renderRoster === "function") renderRoster();
+    if (sel) sel.value = "Transportation";
     if (typeof toggleVanDrawer === "function") toggleVanDrawer(true);
-    // Filter #rosterList to show only Van #02 in-transit pets
+    if (typeof renderRoster === "function") {
+      // Render all pets first, then filter #rosterList to the 4 Van #02 pets so list isn't empty
+      if (sel) sel.value = "ALL";
+      renderRoster();
+      if (sel) sel.value = "Transportation";
+    }
     const box = document.getElementById("rosterList");
     if (box) {
       Array.from(box.children).forEach(card => {
         const txt = card.textContent || "";
-        const inVan = VAN02_PET_IDS.some(id => txt.includes(id)) || txt.toLowerCase().includes("van #02") || txt.toLowerCase().includes("transit");
+        const inVan = VAN02_PET_IDS.some(id => txt.includes(id)) || txt.toLowerCase().includes("van #02");
         card.style.display = inVan ? "" : "none";
       });
     }
   } else {
-    if (sel) {
-      sel.value = zoneVal;
-      if (typeof renderRoster === "function") renderRoster();
-    }
+    if (typeof toggleVanDrawer === "function") toggleVanDrawer(false);
+    if (sel) sel.value = zoneVal;
+    if (typeof renderRoster === "function") renderRoster();
     const q = document.getElementById("storefront-pet-search");
     if (q && q.value.trim()) filterRosterByText(q.value);
+  }
+
+  const box = document.getElementById("rosterList");
+  if (box && zoneVal !== "Transportation") {
+    box.style.display = "";
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 }
 
@@ -631,14 +644,13 @@ function filterRosterByText(query) {
 function openOwnerReviewQueue() {
   if (typeof toggleVarianceDrawer === "function") {
     toggleVarianceDrawer(true);
-    return;
   }
-  const qHeader = Array.from(document.querySelectorAll("*")).find(el =>
-    (el.textContent || "").includes("Out-of-Window Check-Ins/Outs & Cancellations")
+  const varianceBox = Array.from(document.querySelectorAll("div")).find(el =>
+    (el.textContent || "").includes("Out-of-Window Check-Ins/Outs & Cancellations") && el.querySelector("button")
   );
-  if (qHeader) {
-    const d = qHeader.closest("details"); if (d) d.open = true;
-    qHeader.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (varianceBox) {
+    varianceBox.style.display = "block";
+    varianceBox.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
@@ -675,7 +687,57 @@ document.addEventListener("DOMContentLoaded", () => {
   syncStaffRouteSla();
   window.addEventListener("storage", syncStaffRouteSla);
 
-  // Click any pet card in #rosterList to open Pet Care & Shift Card Drawer
+  const rosterCard = document.getElementById("liveOperationalRosterCard");
+
+  // 1. Move Out-of-Window Review Queue box OUTSIDE and BELOW liveOperationalRosterCard
+  if (rosterCard) {
+    const outOfWindowHeader = Array.from(rosterCard.querySelectorAll("*")).find(el =>
+      el.children.length === 0 && (el.textContent || "").includes("Out-of-Window Check-Ins/Outs & Cancellations")
+    );
+    if (outOfWindowHeader) {
+      let varianceContainer = outOfWindowHeader.parentElement;
+      while (varianceContainer && varianceContainer.parentElement !== rosterCard && varianceContainer !== rosterCard) {
+        varianceContainer = varianceContainer.parentElement;
+      }
+      if (varianceContainer && varianceContainer !== rosterCard) {
+        rosterCard.insertAdjacentElement("afterend", varianceContainer);
+        varianceContainer.style.marginTop = "12px";
+      }
+    }
+  }
+
+  // 2. Sync native <select id="zoneFilter"> changes back to the pills & roster view
+  const sel = document.getElementById("zoneFilter");
+  if (sel) {
+    sel.addEventListener("change", () => {
+      const val = sel.value;
+      highlightActivePill(val);
+      if (val === "Transportation") {
+        if (typeof toggleVanDrawer === "function") toggleVanDrawer(true);
+        sel.value = "ALL";
+        if (typeof renderRoster === "function") renderRoster();
+        sel.value = "Transportation";
+        const box = document.getElementById("rosterList");
+        if (box) {
+          Array.from(box.children).forEach(card => {
+            const txt = card.textContent || "";
+            const inVan = VAN02_PET_IDS.some(id => txt.includes(id)) || txt.toLowerCase().includes("van #02");
+            card.style.display = inVan ? "" : "none";
+          });
+        }
+      } else {
+        if (typeof toggleVanDrawer === "function") toggleVanDrawer(false);
+        if (typeof renderRoster === "function") renderRoster();
+        const box = document.getElementById("rosterList");
+        if (box) {
+          box.style.display = "";
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    });
+  }
+
+  // 3. Click any pet card in #rosterList to open Pet Care & Shift Card Drawer
   const box = document.getElementById("rosterList");
   if (box) {
     box.addEventListener("click", (e) => {
