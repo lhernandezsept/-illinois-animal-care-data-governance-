@@ -518,5 +518,44 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(enforceOutOfWindowPulseOnly, 200);
 });
 </script>
+<script id="guaranteed-pulse-render">
+function renderGuaranteedIndexPulse() {
+  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
+  const items = [
+    { id: "PET-112", tag: "LATE CHECK-IN (+45m)", text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
+    { id: "PET-084", tag: "EARLY PICKUP (-90m)", text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
+    { id: "PET-140", tag: "SAME-DAY CANCELLATION", text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)", bg: "#fee2e2", border: "#ef4444", color: "#991b1b" }
+  ].filter(i => !resolved.includes(i.id));
+
+  const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span,strong")).find(el =>
+    el.children.length <= 1 && el.textContent && el.textContent.includes("Active Service Alert Pulse")
+  );
+  let card = heading ? (heading.closest("section,article,.card,div[style]") || heading.parentElement) : null;
+
+  if (!card) {
+    card = document.createElement("section");
+    card.style.cssText = "margin:16px auto;padding:16px;border-radius:12px;background:#fff;border:1px solid #e5e7eb;";
+    (document.querySelector("main,.container") || document.body).prepend(card);
+  }
+
+  Array.from(card.querySelectorAll("a,div,li,p,span")).forEach(el => {
+    if (el === card || (heading && el.contains(heading))) return;
+    if (/Assigned Floor Regiments|Live Operational Roster|Escalation Hub/.test(el.textContent || "")) el.remove();
+  });
+
+  let list = document.getElementById("out-of-window-pulse-list") || document.createElement("div");
+  list.id = "out-of-window-pulse-list";
+  list.style.cssText = "display:flex;flex-direction:column;gap:8px;margin-top:10px;";
+  list.innerHTML = items.map(i => `
+    <a href="prototype/staff_operations_prototype.html?role=owner&pet=${i.id}"
+       style="display:flex;justify-content:space-between;padding:8px 12px;border-radius:8px;background:${i.bg};border:1px solid ${i.border};color:${i.color};text-decoration:none;font-size:13px;font-weight:600;">
+      <span><strong>${i.tag}:</strong> ${i.text}</span><span>Review →</span>
+    </a>`).join("");
+
+  if (!card.contains(list)) card.appendChild(list);
+}
+document.addEventListener("DOMContentLoaded", renderGuaranteedIndexPulse);
+window.addEventListener("storage", renderGuaranteedIndexPulse);
+</script>
 </body>
 </html>

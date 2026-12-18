@@ -798,6 +798,66 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<script id="guaranteed-staff-pulse">
+function renderGuaranteedStaffPulse() {
+  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
+  const items = [
+    { id: "PET-112", tag: "LATE CHECK-IN (+45m)", text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
+    { id: "PET-084", tag: "EARLY PICKUP (-90m)", text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
+    { id: "PET-140", tag: "SAME-DAY CANCELLATION", text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)", bg: "#fee2e2", border: "#ef4444", color: "#991b1b" }
+  ].filter(i => !resolved.includes(i.id));
+
+  const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span,strong")).find(el =>
+    el.children.length <= 1 && el.textContent && el.textContent.includes("Active Service Alert Pulse")
+  );
+  let card = heading ? (heading.closest("section,article,.card,div[style*='border']") || heading.parentElement) : null;
+
+  if (card) {
+    const roster = Array.from(card.querySelectorAll("*")).find(el => el.children.length === 0 && (el.textContent || "").includes("Live Operational Roster"));
+    if (roster) {
+      let block = roster.parentElement;
+      while (block && block.parentElement !== card && block !== card) block = block.parentElement;
+      if (block && block !== card) card.insertAdjacentElement("afterend", block);
+    }
+  } else {
+    card = document.createElement("section");
+    card.style.cssText = "margin:14px 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #e5e7eb;";
+    (document.querySelector("main,.container") || document.body).prepend(card);
+  }
+
+  card.style.display = "block";
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <span style="font-size:15px;font-weight:700;color:#111827;">⚡ Active Service Alert Pulse</span>
+      <span style="font-size:12.5px;color:#4b5563;">Out-of-Window Check-Ins, Early Pickups & Same-Day Cancellations</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${items.map(i => `
+        <button type="button" data-jump-pet="${i.id}"
+          style="display:flex;justify-content:space-between;width:100%;text-align:left;padding:8px 12px;border-radius:8px;background:${i.bg};border:1px solid ${i.border};color:${i.color};font-size:13px;font-weight:600;cursor:pointer;">
+          <span><strong>${i.tag}:</strong> ${i.text}</span><span>Jump to Review ↓</span>
+        </button>`).join("")}
+    </div>`;
+
+  card.querySelectorAll("[data-jump-pet]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const petId = btn.getAttribute("data-jump-pet");
+      const qHeader = Array.from(document.querySelectorAll("*")).find(el => (el.textContent || "").includes("Out-of-Window Check-Ins/Outs & Cancellations"));
+      if (qHeader) {
+        const d = qHeader.closest("details");
+        if (d) d.open = true;
+      }
+      const target = Array.from(document.querySelectorAll("div,li,tr")).find(el => (el.textContent || "").includes(petId) && el.querySelector("input,button"));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.style.outline = "3px solid #2563eb";
+      }
+    });
+  });
+}
+document.addEventListener("DOMContentLoaded", renderGuaranteedStaffPulse);
+window.addEventListener("storage", renderGuaranteedStaffPulse);
+</script>
 </body>
 </html>
 <script>
