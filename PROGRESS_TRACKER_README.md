@@ -77,3 +77,13 @@ Verifies actual employee clock-in/clock-out punches against scheduled floor rost
 | `attendance_status` | `VARCHAR(25)` | `CHECK (...)` | Audit classification: `VERIFIED_ON_TIME`, `FLAG_LATE_ARRIVAL`, `FLAG_UNAPPROVED_OT`, or `MISSING_PUNCH`. |
 | `supervisor_verified_by` | `VARCHAR(50)` | Nullable | Manager or shift lead audit sign-off (e.g., `MGR-01 (Lisbeth H.)`). |
 | `audit_notes` | `TEXT` | — | Operational context tying variance to donor micro-burst coverage or COPQ rework events. |
+
+---
+
+## Workflow Filter Analytics Datasets (`ops_fpy_bottlenecks.csv` & `ops_zero_slack_capacity.csv`)
+
+Powers the four operational filter modes across the **Multi-Silo Workflow & Governance Navigator** and **Ops & Escalation Hub**:
+1. **First-Pass Yield (`data/ops_fpy_bottlenecks.csv` / `sql/10_fpy_bottleneck_analytics.sql`):** Tracks `units_inspected`, `first_pass_units`, `fpy_pct`, and `governance_tier`.
+2. **Bottlenecks (`data/ops_fpy_bottlenecks.csv` / `vw_fpy_and_bottleneck_filter`):** Isolates `is_bottleneck = TRUE`, `bottleneck_type`, `queue_delay_mins`, and `rework_mins`.
+3. **Route Sequence (`data/transport_samples/transport_route_performance_eval.csv`):** Validates `IN_ORDER` vs. out-of-order route duration variance.
+4. **Zero-Slack Capacity (`data/ops_zero_slack_capacity.csv` / `sql/11_zero_slack_capacity_view.sql`):** Tracks `utilization_pct` (`>=90%` zero-slack shifts), `donor_zone` -> `receiving_zone` 20-minute micro-bursts, and `overtime_avoided_usd`.
