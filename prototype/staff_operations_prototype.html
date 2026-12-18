@@ -266,6 +266,7 @@ function focusVanStop(lat, lng, seq) {
   <div style="display:flex;gap:0.6rem;margin-bottom:1rem;">
     <button class="btn btn-dark" id="tabRegimens" onclick="setTab('REGIMENS')">📋 Shift Regimens &amp; Alerts</button>
     <button class="btn btn-outline" id="tabRoster" onclick="setTab('ROSTER')">🐾 Live Floor Roster (2026-12-13)</button>
+    <button class="btn btn-outline" id="tabNextDay" onclick="setTab('NEXTDAY')">📅 Next-Day Published Logistics (Fri, Dec 18)</button>
   </div>
 
   <div id="regimensView">
@@ -475,6 +476,80 @@ function render() {
 render();
 </script>
 
+  <div id="nextDayView" style="display:none;">
+    <div class="card" style="border-left:5px solid #2563eb;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:0.75rem;">
+        <div>
+          <div style="font-weight:800;font-size:1.05rem;color:#0f172a;">📅 Next-Day Published Shift &amp; Logistics Plan — Friday, Dec 18, 2026</div>
+          <div style="font-size:0.82rem;color:#475569;">Published &amp; Locked by Store Manager (MGR-01) at 6:00 PM CST • Pre-Shift Handoff &amp; Zero-Slack Prep</div>
+        </div>
+        <span style="background:#dbeafe;color:#1e40af;font-weight:800;font-size:0.78rem;padding:4px 10px;border-radius:999px;">🔒 PUBLISHED &amp; LOCKED (38/40 Capacity • 95% Zero-Slack)</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:1rem;">
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;">
+          <div style="font-size:0.75rem;font-weight:800;color:#475569;text-transform:uppercase;">Expected Census &amp; Load</div>
+          <div style="font-size:1.25rem;font-weight:800;color:#0f172a;margin:3px 0;">38 Active Stays</div>
+          <div style="font-size:0.78rem;color:#b45309;font-weight:700;">⚠️ Zero-Slack Alert: 95.0% Facility Cap</div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;">
+          <div style="font-size:0.75rem;font-weight:800;color:#475569;text-transform:uppercase;">High-Care &amp; Med Gates</div>
+          <div style="font-size:1.25rem;font-weight:800;color:#0f172a;margin:3px 0;">5 Protocol Alerts</div>
+          <div style="font-size:0.78rem;color:#475569;">2 Insulin AM (08:30), 2 Mobility Ramps, 1 Quiet Feline</div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;">
+          <div style="font-size:0.75rem;font-weight:800;color:#475569;text-transform:uppercase;">Pre-Staged Donor Flex</div>
+          <div style="font-size:1.25rem;font-weight:800;color:#166534;margin:3px 0;">20-Min Micro-Bursts</div>
+          <div style="font-size:0.78rem;color:#475569;">STF-02 &amp; STF-04 cleared for AM Grooming/Intake peak</div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;text-align:left;">
+          <thead>
+            <tr style="background:#f1f5f9;color:#475569;border-bottom:1px solid #cbd5e1;">
+              <th style="padding:8px;">Zone / Silo</th>
+              <th style="padding:8px;">Assigned Lead</th>
+              <th style="padding:8px;">Shift Window</th>
+              <th style="padding:8px;">Published Logistics &amp; Pre-Shift Prep</th>
+              <th style="padding:8px;">Readiness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:8px;"><strong>Yard A (Small &amp; Senior)</strong><br><span style="font-size:0.76rem;color:#64748b;">8 / 8 Pets (100% Cap)</span></td>
+              <td style="padding:8px;"><strong>STF-01</strong> (Maya R.)</td>
+              <td style="padding:8px;">07:30 AM – 04:00 PM</td>
+              <td style="padding:8px;">Stage mobility ramps &amp; verify Mateo (PET-503) + Gigi (PET-067) AM insulin logs prior to 08:30 AM.</td>
+              <td style="padding:8px;"><span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:700;font-size:0.74rem;">LOCKED</span></td>
+            </tr>
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:8px;"><strong>Yard B &amp; C (Med / Large)</strong><br><span style="font-size:0.76rem;color:#64748b;">21 / 22 Pets (95.5% Cap)</span></td>
+              <td style="padding:8px;"><strong>STF-02</strong> (Devon K.)</td>
+              <td style="padding:8px;">08:00 AM – 04:30 PM</td>
+              <td style="padding:8px;">Designated Donor Flex: Lend 20-min micro-burst to Grooming intake (10:00–10:20 AM) during Yard B quiet rest.</td>
+              <td style="padding:8px;"><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-weight:700;font-size:0.74rem;">FLEX READY</span></td>
+            </tr>
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:8px;"><strong>Grooming &amp; Isolation Bay</strong><br><span style="font-size:0.76rem;color:#64748b;">4 / 4 Stations Booked</span></td>
+              <td style="padding:8px;"><strong>STF-03</strong> (Elena S.)</td>
+              <td style="padding:8px;">09:00 AM – 05:30 PM</td>
+              <td style="padding:8px;">Dryer Station 2 thermostat calibrated (SOR Option A completed); 2 mid-bath client photo alerts scheduled.</td>
+              <td style="padding:8px;"><span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:700;font-size:0.74rem;">VERIFIED</span></td>
+            </tr>
+            <tr>
+              <td style="padding:8px;"><strong>Transport Dispatch (Van #02)</strong><br><span style="font-size:0.76rem;color:#64748b;">5 / 6 Crates Locked</span></td>
+              <td style="padding:8px;"><strong>STF-04</strong> / DRV-02</td>
+              <td style="padding:8px;">07:00 AM – 03:30 PM</td>
+              <td style="padding:8px;">Pre-trip van ramp latch inspection at 07:00 AM; Portage Park → Logan Square → Avondale loop locked (15-min SLA).</td>
+              <td style="padding:8px;"><span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:700;font-size:0.74rem;">LOCKED</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <div style="max-width:1100px; margin:20px auto 32px; padding:20px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; font-family:-apple-system,BlinkMacSystemFont,sans-serif;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
       <div>
@@ -557,11 +632,15 @@ const rosterData = [
 
 function setTab(t) {
   const isReg = t === 'REGIMENS';
+  const isRos = t === 'ROSTER';
+  const isNext = t === 'NEXTDAY';
   document.getElementById('regimensView').style.display = isReg ? 'block' : 'none';
-  document.getElementById('rosterView').style.display = isReg ? 'none' : 'block';
+  document.getElementById('rosterView').style.display = isRos ? 'block' : 'none';
+  document.getElementById('nextDayView').style.display = isNext ? 'block' : 'none';
   document.getElementById('tabRegimens').className = isReg ? 'btn btn-dark' : 'btn btn-outline';
-  document.getElementById('tabRoster').className = isReg ? 'btn btn-outline' : 'btn btn-dark';
-  if (!isReg) renderRoster();
+  document.getElementById('tabRoster').className = isRos ? 'btn btn-dark' : 'btn btn-outline';
+  document.getElementById('tabNextDay').className = isNext ? 'btn btn-dark' : 'btn btn-outline';
+  if (isRos) renderRoster();
 }
 
 function renderRoster() {
