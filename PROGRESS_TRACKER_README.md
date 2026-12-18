@@ -87,3 +87,13 @@ Powers the four operational filter modes across the **Multi-Silo Workflow & Gove
 2. **Bottlenecks (`data/ops_fpy_bottlenecks.csv` / `vw_fpy_and_bottleneck_filter`):** Isolates `is_bottleneck = TRUE`, `bottleneck_type`, `queue_delay_mins`, and `rework_mins`.
 3. **Route Sequence (`data/transport_samples/transport_route_performance_eval.csv`):** Validates `IN_ORDER` vs. out-of-order route duration variance.
 4. **Zero-Slack Capacity (`data/ops_zero_slack_capacity.csv` / `sql/11_zero_slack_capacity_view.sql`):** Tracks `utilization_pct` (`>=90%` zero-slack shifts), `donor_zone` -> `receiving_zone` 20-minute micro-bursts, and `overtime_avoided_usd`.
+
+---
+
+## Operational Governance Glossary
+
+* **Zero-Slack Capacity:** An operating state where every facility zone or department runs at ≥95% utilization with zero idle headcount or schedule buffer. Rather than pulling staff off critical lines for entire shifts, bottlenecks are absorbed through time-boxed **20-minute donor micro-bursts**, supervisor float coverage, and upstream task re-sequencing.
+* **Shift Roster (`floor_shift_roster`):** The operational baseline linking qualified staff IDs (`STF-01`–`STF-04`) to specific facility zones, pet-to-handler ratios, and high-care protocols under **8 Ill. Adm. Code § 25.120**, audited against actual POS punches in `staff_timecards`.
+* **Donor Micro-Burst:** A strict 15–20 minute cross-trained deployment from an adjacent `GREEN` zone into a constrained `YELLOW` zone to clear an immediate queue jam without pushing the donor zone behind schedule.
+* **First-Pass Yield (FPY):** The percentage of discrete animal care tasks (feeding/med logs, playgroup rotations, grooming stages, sanitation checks, and transport stops) completed on schedule and in full regulatory compliance with zero rework or client recovery credits.
+* **Cost of Poor Quality (COPQ):** Direct financial leakage caused by operational friction—including complimentary service credits, rework overtime labor, and route detour costs—tracked in `vw_daily_ops_financial_impact`.
