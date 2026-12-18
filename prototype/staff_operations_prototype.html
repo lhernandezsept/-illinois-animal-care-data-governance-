@@ -731,4 +731,49 @@ function openOwnerReviewPulse() {
     drawer.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 }
+
+function syncOwnerPulseOutput(customSummary) {
+  const outEl = document.getElementById("pulseOwnerOutreachOutput");
+  const pillEl = document.querySelector("button[onclick=\"openOwnerReviewPulse()\"]");
+  if (!outEl) return;
+
+  let summaryText = customSummary;
+  if (!summaryText) {
+    // Dynamically scan the Owner Review Queue table/cards for live disposition states
+    const container = document.getElementById("ownerQueueDrawer") || document.getElementById("ownerReviewBody") || document.body;
+    const text = container.innerText || "";
+    const approvedCount = (text.match(/APPROVED|WAIVED|OUTREACH_LOGGED|CLEARED/gi) || []).length;
+    const pendingCount = (text.match(/PENDING_REVIEW|PENDING/gi) || []).length;
+
+    if (pendingCount === 0 && approvedCount > 0) {
+      summaryText = `All ${approvedCount} Owner Queue item(s) resolved • Client outreach logged &amp; Daycare occupancy synced`;
+      if (pillEl) {
+        pillEl.style.background = "#dcfce7";
+        pillEl.style.color = "#166534";
+        pillEl.style.borderColor = "#86efac";
+        pillEl.innerHTML = "✅ Owner Review &amp; Outreach: All Resolved →";
+      }
+      outEl.style.background = "#f0fdf4";
+      outEl.style.borderColor = "#bbf7d0";
+      outEl.style.color = "#166534";
+    } else {
+      summaryText = `${approvedCount} Resolved / Outreach Logged • ${pendingCount} Pending Owner Disposition`;
+    }
+  }
+
+  outEl.innerHTML = `
+    <span><strong>📣 Owner Review &amp; Outreach Output:</strong> ${summaryText}</span>
+    <a href="javascript:void(0)" onclick="openOwnerReviewPulse()" style="color:inherit; font-weight:700; text-decoration:underline;">Inspect &amp; Log Outreach →</a>
+  `;
+}
+
+// Automatically trigger sync whenever any button inside the Owner Review Queue is clicked
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const label = (btn.innerText || "").toUpperCase();
+  if (label.includes("APPROVE") || label.includes("WAIVE") || label.includes("OUTREACH") || label.includes("DISPOSITION") || label.includes("DENY") || label.includes("CANCEL")) {
+    setTimeout(() => syncOwnerPulseOutput(), 80);
+  }
+});
 </script>
