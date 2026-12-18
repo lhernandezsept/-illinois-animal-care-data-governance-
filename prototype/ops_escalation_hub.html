@@ -542,5 +542,77 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<script id="manager-variances-kpi-sync">
+function renderManagerVariancesKpiCard() {
+  const allPetIds = ["PET-112", "PET-084", "PET-140"];
+  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
+  const pendingCount = allPetIds.filter(id => !resolved.includes(id)).length;
+  const resolvedCount = allPetIds.length - pendingCount;
+  const pctResolved = Math.round((resolvedCount / allPetIds.length) * 100);
+
+  // Locate Tab 2 (Manager KPI & Pulse) panel
+  const kpiSection =
+    document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi'], [id*='kpi']") ||
+    Array.from(document.querySelectorAll("section, div")).find(el =>
+      el.textContent && el.textContent.includes("Manager KPI") && el.querySelectorAll("div").length > 2
+    ) ||
+    document.querySelector("main, .container");
+
+  if (!kpiSection) return;
+
+  // Place alongside existing KPI cards grid if present, otherwise right under the Route SLA badge
+  const kpiGrid = Array.from(kpiSection.querySelectorAll("div")).find(el =>
+    getComputedStyle(el).display === "grid" && el.children.length >= 2
+  );
+
+  let card = document.getElementById("manager-variances-kpi-card");
+  if (!card) {
+    card = document.createElement("div");
+    card.id = "manager-variances-kpi-card";
+    card.style.cssText = "padding:14px 16px; border-radius:12px; background:#ffffff; border:1px solid #f59e0b; box-shadow:0 1px 2px rgba(0,0,0,0.05); display:flex; flex-direction:column; justify-content:space-between; gap:8px; margin:10px 0;";
+
+    if (kpiGrid) {
+      kpiGrid.appendChild(card);
+    } else {
+      const routeWrap = document.getElementById("manager-route-sla-wrap");
+      if (routeWrap && routeWrap.parentElement) {
+        routeWrap.insertAdjacentElement("afterend", card);
+      } else {
+        kpiSection.prepend(card);
+      }
+    }
+  }
+
+  const isClear = pendingCount === 0;
+  card.style.borderColor = isClear ? "#10b981" : "#f59e0b";
+
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+      <span style="font-size:14px; font-weight:700; color:#111827;">⚠️ Variances & Cancellations</span>
+      <span style="font-size:15px; font-weight:800; color:${isClear ? '#059669' : '#d97706'};">
+        ${isClear ? '0 Pending' : `${pendingCount} Pending`}
+      </span>
+    </div>
+    <div style="width:100%; height:8px; border-radius:999px; background:#fef3c7; overflow:hidden;">
+      <div style="width:${isClear ? 100 : Math.max(15, pctResolved)}%; height:100%; background:${isClear ? '#10b981' : '#f97316'}; transition:width 0.3s ease;"></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:#4b5563;">
+      <span>${resolvedCount}/${allPetIds.length} Dispositioned (Late Check-In, Early Pickup, Cancel)</span>
+      <a href="staff_operations_prototype.html?role=owner#alert-pulse-queue"
+         style="font-weight:600; color:#2563eb; text-decoration:none; white-space:nowrap;">
+        Review Floor Queue →
+      </a>
+    </div>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderManagerVariancesKpiCard();
+  window.addEventListener("storage", renderManagerVariancesKpiCard);
+  document.querySelectorAll("button, [role='tab']").forEach(tab => {
+    tab.addEventListener("click", () => setTimeout(renderManagerVariancesKpiCard, 60));
+  });
+});
+</script>
 </body>
 </html>
