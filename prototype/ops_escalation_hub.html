@@ -211,14 +211,12 @@
   </header>
 
   <div class="container">
-    <div class="kpi-grid" id="kpiGrid"></div>
-    <p style="margin:-12px 0 18px 2px; font-size:12.5px; color:#475569;">
-      <strong>Metric Definition (Animal Care Governance):</strong> <em>Tasks</em> = scheduled care milestones, feeding/medication logs, grooming stages, sanitation checks, and transport stops. <em>First-Pass Yield (FPY)</em> = completed on schedule under 8 Ill. Adm. Code § 25.120 with zero rework or client recovery credits.
-    </p>
+    
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('floor', this)">1. Service Checkout &amp; Support Pulse (Floor / QA / Client Brief)</button>
-      <button class="tab-btn" onclick="switchTab('exec', this)">2. Senior Leadership SOR Rollup</button>
+      <button class="tab-btn active" onclick="switchTab('floor', this)">1. Service Checkout &amp; Support Pulse</button>
+      <button class="tab-btn" onclick="switchTab('manager', this)">2. Manager KPI &amp; Pulse</button>
+      <button class="tab-btn" onclick="switchTab('exec', this)">3. Senior Leadership SOR Rollup</button>
     </div>
 
     <div class="panel" id="viewPanel"></div>
@@ -276,7 +274,9 @@
       const copq = opsData.reduce((s, r) => s + r.copq, 0).toFixed(2);
       const activeHolds = opsData.filter(r => r.status !== "GREEN").length;
 
-      document.getElementById("kpiGrid").innerHTML =
+      const kpiTarget = document.getElementById("kpiGrid");
+      if (!kpiTarget) return;
+      kpiTarget.innerHTML =
         '<div class="kpi-card"><div class="kpi-label">Shift Throughput</div><div class="kpi-val">' + totalUnits + ' Tasks</div><div class="kpi-sub">Care stages, med logs & stops (5 zones)</div></div>' +
         '<div class="kpi-card"><div class="kpi-label">First-Pass Yield (FPY)</div><div class="kpi-val" style="color:var(--green)">' + fpy + '%</div><div class="kpi-sub">' + firstPass + ' of ' + totalUnits + ' on-time & protocol-compliant</div></div>' +
         '<div class="kpi-card"><div class="kpi-label">Rework Labor & COPQ</div><div class="kpi-val" style="color:var(--amber)">$' + copq + '</div><div class="kpi-sub">' + reworkHrs + ' hrs rework labor logged</div></div>' +
@@ -319,6 +319,17 @@
           }).join("") + '</tbody></table>' +
           '<div class="panel-header" style="padding-top:18px; border-top:2px solid #e2e8f0;"><div><strong>Support Silos &amp; Storefront Client Pulse (Active YELLOW / RED Holds)</strong><div style="font-size:12.5px;color:var(--slate-600)">Isolates active QA, Grooming, Health &amp; Dispatch holds requiring owner turnaround updates or recovery credits.</div></div><span class="pill ' + (holds.length ? 'YELLOW' : 'GREEN') + '">' + holds.length + ' Active Holds (' + clientHolds.length + ' Client-Impacting)</span></div>' +
           (holds.length === 0 ? '<p>All zones GREEN. No active support silo holds or client turnaround delays.</p>' : '<table><thead><tr><th>Severity</th><th>Zone &amp; Booking</th><th>Invoice Ref</th><th>Action Required &amp; Client Impact</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + supportRows + '</tbody></table>');
+      } else if (currentTab === "manager") {
+        let zoneRows = visibleData.map(r =>
+          '<tr><td><strong>' + r.zone + '</strong> (' + r.shift + ')</td><td><span class="pill ' + r.status + '">' + r.status + '</span></td><td>' + r.firstPass + ' / ' + r.units + ' (<strong>' + ((r.firstPass/r.units)*100).toFixed(1) + '%</strong>)</td><td>' + r.reworkMins + ' mins</td><td><strong>$' + r.copq.toFixed(2) + '</strong></td><td>' + r.owner + '</td></tr>'
+        ).join("");
+
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>👔 Manager Operational KPI &amp; Quality Governance Pulse</strong><div style="font-size:12.5px;color:var(--slate-600)">Shift throughput, First-Pass Yield (FPY), rework labor drain, and COPQ exposure across all active zones.</div></div><span class="pill YELLOW">8 Ill. Adm. Code § 25.120 Audited</span></div>' +
+          '<div class="kpi-grid" id="kpiGrid" style="margin-bottom:14px;"></div>' +
+          '<p style="margin:0 0 18px 2px; font-size:12.5px; color:#475569;"><strong>Metric Definition (Animal Care Governance):</strong> <em>Tasks</em> = scheduled care milestones, feeding/medication logs, grooming stages, sanitation checks, and transport stops. <em>First-Pass Yield (FPY)</em> = completed on schedule under 8 Ill. Adm. Code § 25.120 with zero rework or client recovery credits.</p>' +
+          '<table><thead><tr><th>Zone &amp; Shift</th><th>Status</th><th>First-Pass Yield (FPY)</th><th>Rework Labor</th><th>COPQ Leakage</th><th>Accountable Lead</th></tr></thead><tbody>' + zoneRows + '</tbody></table>';
+        renderKPIs();
       } else if (currentTab === "exec") {
         panel.innerHTML =
           '<div class="panel-header"><div><strong>Senior Leadership Executive Rollup & Escalation Protocol (SOR)</strong><div style="font-size:12.5px;color:var(--slate-600)">Separates minor self-correctable variance from high-COPQ leaks requiring executive sign-off.</div></div><span class="pill ' + (sorApproved ? 'GREEN' : 'RED') + '">' + (sorApproved ? 'Escalation Approved' : '1 Decision Pending') + '</span></div>' +
