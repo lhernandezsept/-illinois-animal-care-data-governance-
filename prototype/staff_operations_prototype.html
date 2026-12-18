@@ -95,6 +95,17 @@ function resolveVariance(id, decision) {
   if (badgeEl) badgeEl.textContent = remaining === 0 ? "0 Pending (All Reviewed)" : `${remaining} Pending`;
   if (barEl && remaining === 0) { barEl.style.background = "#059669"; }
 
+  if (id === "EXC-303") {
+    const occHeader = document.querySelector("#zoneCapSummary .card:nth-child(1) span:last-child");
+    const occBar = document.querySelector("#zoneCapSummary .card:nth-child(1) .pbar-fill");
+    const occSub = document.querySelector("#zoneCapSummary .card:nth-child(1) div:last-child");
+    if (occHeader) occHeader.textContent = "29 / 36 (80.6%)";
+    if (occBar) occBar.style.width = "80.6%";
+    if (occSub) occSub.textContent = "Yard A: 6/8 (1 Released) • Yard B: 10/12 • Yard C: 8/10 • Puppy Pen: 5/6";
+    const yardAOpt = document.querySelector("#zoneFilter option[value='Yard A']");
+    if (yardAOpt) yardAOpt.textContent = "Yard A — Small & Senior (<= 25 lbs • 6/8 • 1 Released)";
+  }
+
   const auditEl = document.getElementById("sqlAudit");
   if (auditEl) {
     auditEl.textContent = `-- [OWNER REVIEW ${nowStr}] INSERT INTO ops_schedule_exceptions_audit (exception_id, booking_id, disposition, outreach_log, reviewed_by) VALUES ('${item.id}', '${item.bkg}', '${decision}', '${note.replace(/'/g, "")}', 'STORE_MANAGER');`;
