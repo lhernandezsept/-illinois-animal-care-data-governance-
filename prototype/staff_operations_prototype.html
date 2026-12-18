@@ -777,7 +777,7 @@ function syncOwnerPulseOutput(customSummary) {
 
   outEl.innerHTML = `
     <span><strong>📣 Owner Review &amp; Outreach Output:</strong> ${summaryText}</span>
-    <a href="javascript:void(0)" onclick="openOwnerReviewPulse()" style="color:inherit; font-weight:700; text-decoration:underline;">Inspect &amp; Log Outreach →</a>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><a href="javascript:void(0)" onclick="togglePulseNotes()" style="color:#0f172a; font-weight:700; text-decoration:none; background:#ffffff; border:1px solid #cbd5e1; padding:3px 9px; border-radius:6px;">💬 Scripts &amp; Staff Notes (<span id="pulseNoteCount">2</span>)</a><a href="javascript:void(0)" onclick="openOwnerReviewPulse()" style="color:inherit; font-weight:700; text-decoration:underline;">Inspect &amp; Log Outreach →</a></div>
   `;
 }
 
