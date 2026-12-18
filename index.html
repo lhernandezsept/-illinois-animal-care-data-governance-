@@ -344,7 +344,7 @@
       document.getElementById("inspAuth").textContent = roleDetail.desc;
       document.getElementById("inspNext").textContent = activeMod.nextStep;
       document.getElementById("inspFiles").innerHTML = activeMod.files.split(" • ").map(f => `<a href="${REPO_BASE}/blob/main/${f}" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;"><code>${f}</code></a>`).join(" &bull; ");
-      document.getElementById("launchProtoBtn").href = activeMod.protoUrl;
+      document.getElementById("launchProtoBtn").href = `${activeMod.protoUrl}?role=${selectedRole}&metric=${selectedMetric}`;
       document.getElementById("viewCodeBtn").href = activeMod.codeUrl;
       document.getElementById("sugModule").value = activeMod.title;
     }
