@@ -13,6 +13,11 @@
 > **[Launch Live Workflow & Role-Access Navigator →](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/)** *(Cmd + Click or middle-click to open in a new tab)*  
 > Filter operations by **First-Pass Yield**, **Route Sequence**, **Zero-Slack Capacity**, or **COPQ**; simulate **Frontline**, **QA/Compliance**, and **Executive** access scopes; and submit workflow improvement suggestions directly to the Business Owner review queue.
 
+* **First-Pass Yield & Bottlenecks:** [`data/ops_fpy_bottlenecks.csv`](data/ops_fpy_bottlenecks.csv) • [`sql/10_fpy_bottleneck_analytics.sql`](sql/10_fpy_bottleneck_analytics.sql)
+* **Route Sequence Validation:** [`data/transport_samples/transport_route_performance_eval.csv`](data/transport_samples/transport_route_performance_eval.csv) • [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py)
+* **Zero-Slack Capacity & Donor Flex:** [`data/ops_zero_slack_capacity.csv`](data/ops_zero_slack_capacity.csv) • [`sql/11_zero_slack_capacity_view.sql`](sql/11_zero_slack_capacity_view.sql)
+* **COPQ & Margin Governance:** [`data/daily_ops_log.csv`](data/daily_ops_log.csv) • [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql)
+
 ## 🚀 Interactive Operational Prototypes (Quick-Jump Hub)
 
 Explore all four live, browser-based operational workflows hosted on **[GitHub Pages Prototype Hub](https://lhernandezsept.github.io/Pet-Care-Operations-Governance/)**:
