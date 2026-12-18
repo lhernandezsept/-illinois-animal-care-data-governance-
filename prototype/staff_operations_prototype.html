@@ -281,6 +281,9 @@ function focusVanStop(lat, lng, seq) {
       <a href="driver_route_prototype.html" style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; text-decoration:none;">
         🚐 Transport: Van #02 Route Hold &amp; Sequence (Portage Park) →
       </a>
+      <button onclick="openOwnerReviewPulse()" style="background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
+        📋 Owner Review &amp; Outreach: Click to Review Queue →
+      </button>
     </div>
     <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0;">
       <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:0.85rem; color:#0f172a;">
@@ -289,6 +292,10 @@ function focusVanStop(lat, lng, seq) {
       </div>
       <div class="pbar-bg" style="margin:6px 0 4px;"><div class="pbar-fill" style="width:67%; background:#f59e0b;"></div></div>
       <div style="font-size:0.78rem; color:#64748b;">Meds/Grooming &amp; Van #02 contained with ETAs; 1 incident escalation awaiting Manager sign-off</div>
+      <div id="pulseOwnerOutreachOutput" style="margin-top:8px; padding:8px 10px; background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; font-size:0.78rem; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span><strong>📣 Owner Review &amp; Outreach Output:</strong> 1 Out-of-Window Late Check-In (Grace Fee Waived • SMS Sent) • 1 Cancellation Hold Pending Owner Disposition</span>
+        <a href="javascript:void(0)" onclick="openOwnerReviewPulse()" style="color:#6b21a8; font-weight:700; text-decoration:underline;">Inspect &amp; Log Outreach →</a>
+      </div>
     </div>
   </div>
 
@@ -714,5 +721,14 @@ function renderRoster() {
       </div>
     `;
   });
+}
+
+function openOwnerReviewPulse() {
+  if (typeof setTab === "function") setTab("ROSTER");
+  const drawer = document.getElementById("ownerQueueDrawer") || document.getElementById("varianceReviewDrawer");
+  if (drawer) {
+    drawer.style.display = "block";
+    drawer.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 }
 </script>
