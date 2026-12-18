@@ -334,13 +334,7 @@ function focusVanStop(lat, lng, seq) {
       </div>
       <div id="varianceReviewDrawer" style="display:block;background:#fffbeb;border:1.5px solid #d97706;border-radius:10px;padding:14px;margin-bottom:1rem;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-          <div>
-            <strong style="font-size:0.95rem;color:#78350f;">📋 Out-of-Window Check-Ins/Outs &amp; Cancellations — Business Owner Review Queue</strong>
-            <div style="font-size:0.78rem;color:#92400e;">Formal exception review, grace-period/fee disposition &amp; client outreach audit trail (8 Ill. Adm. Code § 25.120)</div>
-          </div>
-          <button type="button" onclick="toggleVarianceDrawer(false)" style="background:#fde68a;color:#78350f;border:none;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close &times;</button>
-        </div>
-        <div id="varianceList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          
       </div>
       <div id="rosterList"></div>
     </div>
@@ -688,6 +682,19 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("storage", syncStaffRouteSla);
 
   const rosterCard = document.getElementById("liveOperationalRosterCard");
+
+  // Ensure no Out-of-Window Review Queue box remains inside Live Operational Roster
+  const rosterEl = document.getElementById("liveOperationalRosterCard");
+  if (rosterEl) {
+    Array.from(rosterEl.querySelectorAll("div")).forEach(el => {
+      if (el === rosterEl) return;
+      const txt = el.textContent || "";
+      if (txt.includes("Out-of-Window Check-Ins/Outs & Cancellations") && txt.includes("Business Owner Review Queue") && txt.length < 400) {
+        el.remove();
+      }
+    });
+  }
+
 
   // 1. Move Out-of-Window Review Queue box OUTSIDE and BELOW liveOperationalRosterCard
   if (rosterCard) {
