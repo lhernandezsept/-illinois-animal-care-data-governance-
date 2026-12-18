@@ -501,7 +501,7 @@ function render() {
   const openAlerts = items.filter(x => x.type === 'ALERT' && !x.done).length;
 
   document.getElementById('progressSummary').innerHTML = `
-    <div class="card" style="margin:0;">
+    <div class="card" style="margin:0; grid-column: 1 / -1;">
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;">
         <span>${filter === 'ALL' ? '👷 Floor Shift Completion' : '👷 ' + filter + ' Progress'}</span>
         <span>${doneCount}/${visible.length} (${pct}%)</span>
@@ -509,14 +509,7 @@ function render() {
       <div class="pbar-bg"><div class="pbar-fill" style="width:${pct}%;"></div></div>
       <div style="font-size:0.78rem;color:var(--muted);">Staff check off regimens; alerts require Manager clearance</div>
     </div>
-    <div class="card" style="margin:0;">
-      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;">
-        <span>👔 Manager Biosecurity</span>
-        <span style="color:${openAlerts > 0 ? '#dc2626' : '#059669'};">${openAlerts} Escalated Alert(s)</span>
-      </div>
-      <div class="pbar-bg"><div class="pbar-fill" style="width:${sanPct}%;background:#0284c7;"></div></div>
-      <div style="font-size:0.78rem;color:var(--muted);">Sanitation Regimen Compliance: <strong>${sanPct}%</strong> (IL § 25.120)</div>
-    </div>
+
   `;
 
   const list = document.getElementById('taskList');
