@@ -288,6 +288,47 @@ function focusVanStop(lat, lng, seq) {
       <div id="pulseOwnerOutreachOutput" style="margin-top:8px; padding:8px 10px; background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; font-size:0.78rem; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <span><strong>📣 Owner Review &amp; Outreach Output:</strong> 1 Out-of-Window Late Check-In (Grace Fee Waived • SMS Sent) • 1 Cancellation Hold Pending Owner Disposition</span>
               </div>
+      <div id="embeddedOwnerQueue" style="margin-top:10px; padding:12px; background:#faf5ff; border:1px solid #d8b4fe; border-radius:8px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.8rem;">
+        <strong>🐾 Live Operational Roster — Saturday, Dec 13, 2026 (IL § 25.120 QA Passed)</strong>
+        <select id="zoneFilter" onchange="renderRoster()">
+          <option value="ALL">All Facility Zones (32 Active Pets)</option>
+          <option value="Yard A">Yard A — Small &amp; Senior (&lt;= 25 lbs • 7/8)</option>
+          <option value="Yard B">Yard B — Medium Active (26–60 lbs • 10/12)</option>
+          <option value="Yard C">Yard C — Large Breed (&gt; 60 lbs • 8/10)</option>
+          <option value="Puppy Pen">Puppy &amp; Socialization Pen (5/6)</option>
+          <option value="Med & Grooming">Med, Grooming &amp; Quiet Suites (2/4)</option>
+          <option value="Transportation">Transportation Dispatch — Van #02 (4/6 Crates)</option>
+        </select>
+      </div>
+      <div id="vanLiveDrawer" style="display:block;background:#f8fafc;border:1.5px solid #7c3aed;border-radius:10px;padding:14px;margin-bottom:1rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.95rem;color:#1e1b4b;">🚐 Live Driver Route &amp; Drop-Off Tracker — Van #02 (DRV-02: Marcus T.)</strong>
+            <div style="font-size:0.78rem;color:#475569;">Route RTE-2026-02 • Portage Park Hub (60641) • 4/6 Crates Active • 15-Min SLA Window</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a href="driver_route_prototype.html?role=frontline&metric=transport" style="background:#7c3aed;color:#fff;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;text-decoration:none;">Open Full Driver Console &rarr;</a>
+            <button type="button" onclick="toggleVanDrawer(false)" style="background:#e2e8f0;border:none;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close &times;</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:stretch;">
+          <div id="vanStopList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="vanRouteMap" style="min-height:240px;border-radius:8px;border:1px solid #cbd5e1;z-index:1;"></div>
+        </div>
+      </div>
+      <div id="varianceReviewDrawer" style="display:block;background:#fffbeb;border:1.5px solid #d97706;border-radius:10px;padding:14px;margin-bottom:1rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.95rem;color:#78350f;">📋 Out-of-Window Check-Ins/Outs &amp; Cancellations — Business Owner Review Queue</strong>
+            <div style="font-size:0.78rem;color:#92400e;">Formal exception review, grace-period/fee disposition &amp; client outreach audit trail (8 Ill. Adm. Code § 25.120)</div>
+          </div>
+          <button type="button" onclick="toggleVarianceDrawer(false)" style="background:#fde68a;color:#78350f;border:none;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close &times;</button>
+        </div>
+        <div id="varianceList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div id="rosterList"></div>
+    </div>
       <div style="margin-top:8px; padding:8px 10px; background:#fffbeb; border:1px solid #fde68a; border-radius:6px; font-size:0.78rem; color:#1e293b;"></div>
     </div>
   </div>
@@ -344,47 +385,7 @@ function focusVanStop(lat, lng, seq) {
 
   <div id="rosterView" style="display:none;">
     <div class="grid-2" id="zoneCapSummary"></div>
-    <div class="card">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.8rem;">
-        <strong>🐾 Live Operational Roster — Saturday, Dec 13, 2026 (IL § 25.120 QA Passed)</strong>
-        <select id="zoneFilter" onchange="renderRoster()">
-          <option value="ALL">All Facility Zones (32 Active Pets)</option>
-          <option value="Yard A">Yard A — Small &amp; Senior (&lt;= 25 lbs • 7/8)</option>
-          <option value="Yard B">Yard B — Medium Active (26–60 lbs • 10/12)</option>
-          <option value="Yard C">Yard C — Large Breed (&gt; 60 lbs • 8/10)</option>
-          <option value="Puppy Pen">Puppy &amp; Socialization Pen (5/6)</option>
-          <option value="Med & Grooming">Med, Grooming &amp; Quiet Suites (2/4)</option>
-          <option value="Transportation">Transportation Dispatch — Van #02 (4/6 Crates)</option>
-        </select>
-      </div>
-      <div id="vanLiveDrawer" style="display:none;background:#f8fafc;border:1.5px solid #7c3aed;border-radius:10px;padding:14px;margin-bottom:1rem;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-          <div>
-            <strong style="font-size:0.95rem;color:#1e1b4b;">🚐 Live Driver Route &amp; Drop-Off Tracker — Van #02 (DRV-02: Marcus T.)</strong>
-            <div style="font-size:0.78rem;color:#475569;">Route RTE-2026-02 • Portage Park Hub (60641) • 4/6 Crates Active • 15-Min SLA Window</div>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <a href="driver_route_prototype.html?role=frontline&metric=transport" style="background:#7c3aed;color:#fff;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;text-decoration:none;">Open Full Driver Console &rarr;</a>
-            <button type="button" onclick="toggleVanDrawer(false)" style="background:#e2e8f0;border:none;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close &times;</button>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:stretch;">
-          <div id="vanStopList" style="display:flex;flex-direction:column;gap:8px;"></div>
-          <div id="vanRouteMap" style="min-height:240px;border-radius:8px;border:1px solid #cbd5e1;z-index:1;"></div>
-        </div>
-      </div>
-      <div id="varianceReviewDrawer" style="display:none;background:#fffbeb;border:1.5px solid #d97706;border-radius:10px;padding:14px;margin-bottom:1rem;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-          <div>
-            <strong style="font-size:0.95rem;color:#78350f;">📋 Out-of-Window Check-Ins/Outs &amp; Cancellations — Business Owner Review Queue</strong>
-            <div style="font-size:0.78rem;color:#92400e;">Formal exception review, grace-period/fee disposition &amp; client outreach audit trail (8 Ill. Adm. Code § 25.120)</div>
-          </div>
-          <button type="button" onclick="toggleVarianceDrawer(false)" style="background:#fde68a;color:#78350f;border:none;padding:5px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close &times;</button>
-        </div>
-        <div id="varianceList" style="display:flex;flex-direction:column;gap:8px;"></div>
-      </div>
-      <div id="rosterList"></div>
-    </div>
+    
   </div>
 
   <div class="sql" id="sqlAudit">-- Layer 4 Shift Compliance & Sanitation Audit Log</div>
