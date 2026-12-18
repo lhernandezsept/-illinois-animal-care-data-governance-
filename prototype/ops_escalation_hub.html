@@ -217,9 +217,8 @@
     </p>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('floor', this)">1. Service Checkout &amp; Handoff Board</button>
-      <button class="tab-btn" onclick="switchTab('support', this)">2. Support &amp; Storefront Pulse (QA / Client Brief)</button>
-      <button class="tab-btn" onclick="switchTab('exec', this)">3. Senior Leadership SOR Rollup</button>
+      <button class="tab-btn active" onclick="switchTab('floor', this)">1. Service Checkout &amp; Support Pulse (Floor / QA / Client Brief)</button>
+      <button class="tab-btn" onclick="switchTab('exec', this)">2. Senior Leadership SOR Rollup</button>
     </div>
 
     <div class="panel" id="viewPanel"></div>
@@ -267,39 +266,31 @@
       const holds = opsData.filter(r => r.status !== "GREEN");
 
       if (currentTab === "floor") {
-        let rows = opsData.map((r, i) =>
+        let rows = visibleData.map(r => { const i = opsData.indexOf(r); return (
           '<tr>' +
             '<td><strong>' + r.shift + '</strong></td>' +
-            '<td><strong>' + r.zone + '</strong><br><span style="font-size:12px;color:var(--slate-600)">' + r.pet + '</span></td>' +
+            '<td><strong>' + r.zone + '</strong> <span style="font-size:11px;color:#475569;font-weight:600;">(' + ((r.firstPass/r.units)*100).toFixed(1) + '% FPY)</span><br><span style="font-size:12px;color:var(--slate-600)">' + r.pet + '</span></td>' +
             '<td><span class="pill ' + r.status + '">' + r.status + '</span></td>' +
-            '<td><select class="status-sim" onchange="updateStatus(' + i + ', this.value)">' +
-              '<option value="GREEN"' + (r.status === 'GREEN' ? ' selected' : '') + '>GREEN</option>' +
-              '<option value="YELLOW"' + (r.status === 'YELLOW' ? ' selected' : '') + '>YELLOW</option>' +
-              '<option value="RED"' + (r.status === 'RED' ? ' selected' : '') + '>RED</option>' +
+            '<td><select class="sim-select" onchange="updateStatus(' + i + ', this.value)">' +
+              '<option value="GREEN"' + (r.status === "GREEN" ? " selected" : "") + '>GREEN</option>' +
+              '<option value="YELLOW"' + (r.status === "YELLOW" ? " selected" : "") + '>YELLOW</option>' +
+              '<option value="RED"' + (r.status === "RED" ? " selected" : "") + '>RED</option>' +
             '</select></td>' +
             '<td><div>' + r.blocker + '</div><div style="margin-top:5px;padding:5px 8px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;font-size:11.5px;color:#78350f;">' + (r.script || "") + '</div></td>' +
             '<td><strong>' + r.owner + '</strong><br><span style="font-size:12px;color:var(--slate-600)">ETA: ' + r.eta + '</span></td>' +
-          '</tr>'
-        ).join("");
-
-        panel.innerHTML =
-          '<div class="panel-header"><div><strong>Service Checkout &amp; Live Handoff Board (3-Min Shift-Change Huddle)</strong><div style="font-size:12.5px;color:var(--slate-600)">Tracks checkout readiness, live status simulation, and customer-safe holiday front-desk scripts.</div></div><span class="pill GREEN">Donor Flex Rule: 20-Min Micro-Bursts Active</span></div>' +
-          '<table><thead><tr><th>Shift</th><th>Checkout / Zone</th><th>Status</th><th>Simulate</th><th>Operational Status &amp; Front-Desk / Holiday Script</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + rows + '</tbody></table>';
-      } else if (currentTab === "support") {
-        let supportRows = holds.map(r =>
-          '<tr><td><span class="pill ' + r.status + '">' + r.status + '</span></td><td><strong>' + r.zone + '</strong></td><td>' + r.booking + ' / ' + r.pet + '</td><td>' + r.blocker + '</td><td><strong>' + r.owner + '</strong> (ETA: ' + r.eta + ')</td></tr>'
+          '</tr>'); }
         ).join("");
 
         const clientHolds = holds.filter(r => r.clientImpact === "Yes");
-        let clientRows = clientHolds.map(r =>
-          '<tr><td><strong>' + r.pet + '</strong><br><span style="font-size:12px;color:var(--slate-600)">' + r.booking + '</span></td><td><code>' + r.invoice + '</code></td><td>' + r.blocker + '</td><td><strong>' + r.eta + '</strong></td></tr>'
+        let supportRows = holds.map(r =>
+          '<tr><td><span class="pill ' + r.status + '">' + r.status + '</span></td><td><strong>' + r.zone + '</strong> (' + r.booking + ' / ' + r.pet + ')</td><td><code>' + r.invoice + '</code></td><td>' + r.blocker + '</td><td><strong>' + r.owner + '</strong> • ETA: ' + r.eta + '</td></tr>'
         ).join("");
 
         panel.innerHTML =
-          '<div class="panel-header"><div><strong>Support Silos Pulse (QA / Grooming / Dispatch)</strong><div style="font-size:12.5px;color:var(--slate-600)">Isolates active YELLOW and RED holds with assigned owners and clearance ETAs.</div></div><span class="pill ' + (holds.length ? 'YELLOW' : 'GREEN') + '">' + holds.length + ' Active Silo Holds</span></div>' +
-          (holds.length === 0 ? '<p>All zones GREEN. No support silo holds active.</p>' : '<table style="margin-bottom:22px;"><thead><tr><th>Severity</th><th>Zone</th><th>Booking / Pet</th><th>Action Required</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + supportRows + '</tbody></table>') +
-          '<div class="panel-header" style="padding-top:16px; border-top:1px solid #cbd5e1;"><div><strong>Storefront &amp; Client-Facing Pre-Shift Briefing</strong><div style="font-size:12.5px;color:var(--slate-600)">Translates back-of-house holds into clear customer turnaround expectations &amp; recovery credits.</div></div><span class="pill ' + (clientHolds.length ? 'RED' : 'GREEN') + '">' + clientHolds.length + ' Client-Impacting Alerts</span></div>' +
-          (clientHolds.length === 0 ? '<p>All client pickups, groomings, and add-ons running on schedule (GREEN).</p>' : '<table><thead><tr><th>Client / Pet</th><th>Invoice Ref</th><th>Front-Desk Talking Point</th><th>Expected Clearance</th></tr></thead><tbody>' + clientRows + '</tbody></table>');
+          '<div class="panel-header"><div><strong>Service Checkout &amp; Live Handoff Board (3-Min Shift-Change Huddle)</strong><div style="font-size:12.5px;color:var(--slate-600)">Live checkout readiness, status simulation, and customer-safe holiday front-desk scripts.</div></div><span class="pill GREEN">Donor Flex Rule: 20-Min Micro-Bursts Active</span></div>' +
+          '<table style="margin-bottom:24px;"><thead><tr><th>Shift</th><th>Checkout / Zone</th><th>Status</th><th>Simulate</th><th>Operational Status &amp; Front-Desk / Holiday Script</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<div class="panel-header" style="padding-top:18px; border-top:2px solid #e2e8f0;"><div><strong>Support Silos &amp; Storefront Client Pulse (Active YELLOW / RED Holds)</strong><div style="font-size:12.5px;color:var(--slate-600)">Isolates active QA, Grooming, Health &amp; Dispatch holds requiring owner turnaround updates or recovery credits.</div></div><span class="pill ' + (holds.length ? 'YELLOW' : 'GREEN') + '">' + holds.length + ' Active Holds (' + clientHolds.length + ' Client-Impacting)</span></div>' +
+          (holds.length === 0 ? '<p>All zones GREEN. No active support silo holds or client turnaround delays.</p>' : '<table><thead><tr><th>Severity</th><th>Zone &amp; Booking</th><th>Invoice Ref</th><th>Action Required &amp; Client Impact</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + supportRows + '</tbody></table>');
       } else if (currentTab === "exec") {
         panel.innerHTML =
           '<div class="panel-header"><div><strong>Senior Leadership Executive Rollup & Escalation Protocol (SOR)</strong><div style="font-size:12.5px;color:var(--slate-600)">Separates minor self-correctable variance from high-COPQ leaks requiring executive sign-off.</div></div><span class="pill ' + (sorApproved ? 'GREEN' : 'RED') + '">' + (sorApproved ? 'Escalation Approved' : '1 Decision Pending') + '</span></div>' +
