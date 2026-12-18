@@ -30,7 +30,20 @@
     .sql { background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 0.78rem; padding: 0.9rem; border-radius: 10px; white-space: pre-wrap; }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+function openMedGroomSuiteFilter() {
+  if (typeof switchStorefrontTab === "function") switchStorefrontTab("ROSTER");
+  const suitesBtn = Array.from(document.querySelectorAll(".zone-pill-btn")).find(b =>
+    (b.getAttribute("onclick") || "").includes("'Med & Grooming'")
+  );
+  if (suitesBtn && typeof selectZonePill === "function") {
+    selectZonePill(suitesBtn, "Med & Grooming");
+  }
+  const rosterCard = document.getElementById("liveOperationalRosterCard");
+  if (rosterCard) rosterCard.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+</script>
   <script>
 const varianceItems = [
   { id: "EXC-301", type: "LATE CHECK-IN (+45m)", pet: "Toby (<span id="alert-pulse-queue"></span>PET-112)", owner: "Jordan M. • (312) 555-0148", bkg: "BKG-2026-251", window: "Sched 08:00 AM → Arrived 08:45 AM", floorImpact: "Yard B slot held; morning group intro delayed to 09:00 AM", status: "PENDING_REVIEW", disposition: null, outreachNote: "" },
@@ -270,7 +283,7 @@ function focusVanStop(lat, lng, seq) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div>
         <strong style="font-size:0.98rem; color:#0f172a;">⚡ Active Service Alert Pulse</strong>
-        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Out-of-window check-ins, early pickups, same-day cancellations &amp; route SLA</span>
+        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Out-of-window check-ins, cancellations, route SLA &amp; med/grooming/quiet suites</span>
       </div>
       <a href="#alert-pulse-queue" onclick="openOwnerReviewQueue()" style="font-size:0.78rem; font-weight:700; color:#2563eb; text-decoration:none;">Open Out-of-Window Review Queue ↓</a>
     </div>
@@ -287,6 +300,10 @@ function focusVanStop(lat, lng, seq) {
       <a id="staffPulseRouteSlaLink" href="driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#ecfdf5; color:#065f46; border:1px solid #10b981; font-size:0.8rem; font-weight:600; padding:8px 12px; border-radius:8px; text-decoration:none;">
         <span id="staffPulseRouteSlaText"><strong>🚐 Route SLA Status (VAN-02 • RTE-2026-02):</strong> ✅ On Schedule (Within 15m SLA) • Crates: 4/6</span><span>View Driver Map →</span>
       </a>
+      <button type="button" id="staffPulseMedGroomBtn" onclick="openMedGroomSuiteFilter()" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; width:100%; text-align:left; background:#e0f2fe; color:#075985; border:1px solid #38bdf8; font-size:0.8rem; font-weight:600; padding:8px 12px; border-radius:8px; cursor:pointer;">
+        <span><strong>🩺 Med, Grooming &amp; Quiet Suites (2/4 • 50%):</strong> Luna (Grooming Stn 1) • Cleo (Quiet Suite) • 2 Buffer Held</span>
+        <span>Filter Suites / Groom →</span>
+      </button>
     </div>
   </div>
 
