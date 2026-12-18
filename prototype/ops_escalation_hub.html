@@ -284,7 +284,8 @@
     }
     function renderPanel() {
       const panel = document.getElementById("viewPanel");
-      const holds = opsData.filter(r => r.status !== "GREEN");
+      const visibleData = typeof getFilteredData === "function" ? getFilteredData() : opsData;
+      const holds = visibleData.filter(r => r.status !== "GREEN");
 
       if (currentTab === "floor") {
         let rows = visibleData.map(r => { const i = opsData.indexOf(r); return (
