@@ -22,11 +22,11 @@ def generate_pulse_report(rows):
 
     print("\n[1] SERVICE CHECKOUT & SUPPORT PULSE (FLOOR / QA / CLIENT BRIEF)")
     for r in rows:
-        print(f"  • [{r['status']:6s}] {r['facility_zone']} ({r['booking_id']}): {r['blocker_note']} | Owner: {r['assigned_owner']}")
+        print(f"  • [{r['status']:6s}] {r['facility_zone']} ({r['booking_id']}): {r.get('blocker_reason', r.get('blocker_note', 'On track'))} | Owner: {r['assigned_owner']}")
     if holds:
         print("\n  -- Active YELLOW / RED Escalation Queue --")
         for r in holds:
-            print(f"  • [{r['status']:6s}] {r['facility_zone']} | {r['blocker_note']} -> Owner: {r['assigned_owner']} (ETA: {r['clearance_eta']})")
+            print(f"  • [{r['status']:6s}] {r['facility_zone']} | {r.get('blocker_reason', r.get('blocker_note', 'On track'))} -> Owner: {r['assigned_owner']} (ETA: {r['clearance_eta']})")
 
     print("\n[2] SENIOR LEADERSHIP EXECUTIVE ROLLUP (SOR)")
     print(f"  • First-Pass Yield (FPY): {fpy_pct:.1f}% ({first_pass}/{total_units} tasks)")

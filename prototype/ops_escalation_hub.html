@@ -233,6 +233,27 @@
       { id: "OPS-106", shift: "PM", zone: "Health & Isolation", booking: "BK-905", pet: "PET-067 (Gigi)", invoice: "INV-2026-505", status: "YELLOW", blocker: "Not feeling well (mild lethargy/appetite dip); moved to Quiet Observation Suite & owner check-in sent", owner: "Care Lead (Maya)", eta: "11:30 AM", clientImpact: "Yes", script: "🩺 Health Observation Hold: Gigi had a mild appetite dip, so she’s resting comfortably in our Quiet Suite—our lead is reviewing vitals before 11:30 AM discharge.", units: 12, firstPass: 11, reworkMins: 15, copq: 0.00 }
     ];
 
+    
+    const petCheckoutData = [
+      { id: "CHK-501", pet: "Barnaby (PET-501)", bkg: "BK-901", loc: "Staging Crate 01", staff: "STF-02 (Devon K.)", gear: "✅ Leash, Harness & Bowl Packed", billing: "PAID ($74.00 • +$22 Nail Grind)", release: "Owner Pickup (04:15 PM)", sanitation: "Yard B Verified", status: "GREEN", script: "✅ Ready for checkout: Barnaby had a great playgroup session—all care logs & belongings are packed at the front desk." },
+      { id: "CHK-502", pet: "Luna (PET-502)", bkg: "BK-902", loc: "Grooming Station 2", staff: "STF-03 (Elena S.)", gear: "⏳ Drying Coat (+25m Low Heat)", billing: "CREDIT (-$15.00 COPQ • Free Grind)", release: "Owner Pickup (11:45 AM)", sanitation: "Dryer 2 Calibrated", status: "YELLOW", script: "🎄 Holiday Grooming Rush: Luna’s bath is done; we’re finishing on low heat for safety (ready at 11:45 AM) with a complimentary nail grind." },
+      { id: "CHK-503", pet: "Mateo (PET-503)", bkg: "BK-903", loc: "Yard A (Small & Senior)", staff: "STF-01 (Maya R.)", gear: "💊 Insulin Vial + Ramp Log Verified", billing: "PAID ($78.00)", release: "Authorized Agent: J. Morales (05:30 PM)", sanitation: "Yard A Compliant", status: "GREEN", script: "💊 Protocol Verified: 09:00 AM insulin & mobility ramp logged on schedule; authorized pickup ID pre-verified." },
+      { id: "CHK-504", pet: "Cleo (PET-504)", bkg: "BK-904", loc: "Van #02 (Crate 04)", staff: "DRV-02 (Marcus T.)", gear: "✅ Carrier & Anxiety Cover Secured", billing: "PAID ($40.00)", release: "Van #02 PM Drop-Off (10:30 AM)", sanitation: "Van 02 Latch Checked", status: "RED", script: "❄️ Winter Transit Buffer: Van #02 completed its safety check and is pacing carefully via Portage Park (updated curbside ETA: 10:30 AM)." },
+      { id: "CHK-505", pet: "Gigi (PET-067)", bkg: "BK-905", loc: "Quiet Observation Suite", staff: "STF-01 (Maya R.)", gear: "🩺 Vitals Log + Owner Meds Packed", billing: "HOLD — MGR REVIEW", release: "Owner Wellness Consult (11:30 AM)", sanitation: "Isolation Washdown Queued", status: "RED", script: "🩺 Health Observation Hold: Gigi had a mild appetite dip, so she’s resting comfortably in our Quiet Suite—our Care Lead is updating you now." }
+    ];
+
+    function togglePetRelease(idx) {
+      const p = petCheckoutData[idx];
+      if (p.status === "RELEASED") {
+        p.status = "GREEN";
+        p.sanitation = "Run Disinfected & Ready";
+      } else {
+        p.status = "RELEASED";
+        p.sanitation = "✅ Disinfected & Logged (IL § 25.120)";
+      }
+      renderAll();
+    }
+
     let currentTab = "floor";
     let sorApproved = false;
 
@@ -289,6 +310,12 @@
         panel.innerHTML =
           '<div class="panel-header"><div><strong>Service Checkout &amp; Live Handoff Board (3-Min Shift-Change Huddle)</strong><div style="font-size:12.5px;color:var(--slate-600)">Live checkout readiness, status simulation, and customer-safe holiday front-desk scripts.</div></div><span class="pill GREEN">Donor Flex Rule: 20-Min Micro-Bursts Active</span></div>' +
           '<table style="margin-bottom:24px;"><thead><tr><th>Shift</th><th>Checkout / Zone</th><th>Status</th><th>Simulate</th><th>Operational Status &amp; Front-Desk / Holiday Script</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<div class="panel-header" style="padding-top:18px; border-top:2px solid #e2e8f0;"><div><strong>🐾 Pet-Level Service Checkout &amp; Discharge Readiness Board</strong><div style="font-size:12.5px;color:var(--slate-600)">Tracks live pet location, assigned staff owner, belongings/meds reconciliation, billing/credit gate, release authorization &amp; IL § 25.120 sanitation reset.</div></div><span class="pill GREEN">' + petCheckoutData.filter(p => p.status === "GREEN" || p.status === "RELEASED").length + ' / ' + petCheckoutData.length + ' Cleared / Released</span></div>' +
+          '<table style="margin-bottom:24px;"><thead><tr><th>Pet &amp; Booking</th><th>Live Location &amp; Staff</th><th>Belongings, Meds &amp; Sanitation</th><th>Billing / Credit Gate</th><th>Release Authorization</th><th>Checkout Gate &amp; Script</th><th>Action</th></tr></thead><tbody>' +
+          petCheckoutData.map((p, idx) => {
+            const isRel = p.status === "RELEASED";
+            return '<tr style="' + (isRel ? 'opacity:0.65;background:#f8fafc;' : '') + '"><td><strong>' + p.pet + '</strong><br><span style="font-size:11.5px;color:#64748b;">' + p.bkg + '</span></td><td><strong>' + p.loc + '</strong><br><span style="font-size:11.5px;color:#475569;">Owner: ' + p.staff + '</span></td><td style="font-size:12px;">' + p.gear + '<br><span style="font-size:11px;color:#64748b;">Biosecurity: ' + p.sanitation + '</span></td><td style="font-size:12px;font-weight:600;">' + p.billing + '</td><td style="font-size:12px;">' + p.release + '</td><td><span class="pill ' + (isRel ? "GREEN" : p.status) + '">' + p.status + '</span><div style="margin-top:4px;font-size:11.5px;color:#334155;">' + p.script + '</div></td><td><button onclick="togglePetRelease(' + idx + ')" style="padding:5px 9px;border-radius:6px;border:1px solid #cbd5e1;background:' + (isRel ? '#e2e8f0' : '#0f172a') + ';color:' + (isRel ? '#334155' : '#ffffff') + ';font-size:11.5px;font-weight:700;cursor:pointer;">' + (isRel ? '↺ Undo' : '✓ Release') + '</button></td></tr>';
+          }).join("") + '</tbody></table>' +
           '<div class="panel-header" style="padding-top:18px; border-top:2px solid #e2e8f0;"><div><strong>Support Silos &amp; Storefront Client Pulse (Active YELLOW / RED Holds)</strong><div style="font-size:12.5px;color:var(--slate-600)">Isolates active QA, Grooming, Health &amp; Dispatch holds requiring owner turnaround updates or recovery credits.</div></div><span class="pill ' + (holds.length ? 'YELLOW' : 'GREEN') + '">' + holds.length + ' Active Holds (' + clientHolds.length + ' Client-Impacting)</span></div>' +
           (holds.length === 0 ? '<p>All zones GREEN. No active support silo holds or client turnaround delays.</p>' : '<table><thead><tr><th>Severity</th><th>Zone &amp; Booking</th><th>Invoice Ref</th><th>Action Required &amp; Client Impact</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + supportRows + '</tbody></table>');
       } else if (currentTab === "exec") {
