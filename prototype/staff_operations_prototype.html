@@ -266,41 +266,56 @@ function focusVanStop(lat, lng, seq) {
     </div>
   </div>
 
-    <div class="card" style="border-left:5px solid #f59e0b; margin-bottom:1rem; padding:14px 16px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+    <div class="card" id="activeServiceAlertPulseCard" style="border-left:5px solid #f59e0b; margin-bottom:1rem; padding:14px 16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div>
         <strong style="font-size:0.98rem; color:#0f172a;">⚡ Active Service Alert Pulse</strong>
-        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Live out-of-window check-ins, early pickups, and same-day cancellations</span>
+        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Out-of-window check-ins, early pickups, same-day cancellations &amp; route SLA</span>
       </div>
-      <a href="ops_escalation_hub.html" style="font-size:0.78rem; font-weight:700; color:#2563eb; text-decoration:none;">Open Full Escalation Hub →</a>
+      <a href="#alert-pulse-queue" onclick="openOwnerReviewQueue()" style="font-size:0.78rem; font-weight:700; color:#2563eb; text-decoration:none;">Open Out-of-Window Review Queue ↓</a>
     </div>
     <div style="display:grid; grid-template-columns:1fr; gap:8px;">
-      <button type="button" id="pulseRegimensPill" onclick="setTab('REGIMENS'); document.getElementById('taskList').scrollIntoView({behavior:'smooth', block:'center'});" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; font-size:0.78rem; font-weight:700; padding:6px 10px; border-radius:8px; cursor:pointer; text-align:left;">
-        📋 Assigned Floor Regiments: <span id="pulseRegimensText">1 Open Alert(s) in Floor Regiments</span> →
+      <button type="button" onclick="jumpToPulsePet('PET-112')" style="display:flex; justify-content:space-between; width:100%; text-align:left; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; font-size:0.8rem; font-weight:600; padding:8px 12px; border-radius:8px; cursor:pointer;">
+        <span><strong>LATE CHECK-IN (+45m):</strong> Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM</span><span>Review ↓</span>
       </button>
+      <button type="button" onclick="jumpToPulsePet('PET-084')" style="display:flex; justify-content:space-between; width:100%; text-align:left; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; font-size:0.8rem; font-weight:600; padding:8px 12px; border-radius:8px; cursor:pointer;">
+        <span><strong>EARLY PICKUP (-90m):</strong> Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM</span><span>Review ↓</span>
+      </button>
+      <button type="button" onclick="jumpToPulsePet('PET-140')" style="display:flex; justify-content:space-between; width:100%; text-align:left; background:#fee2e2; color:#991b1b; border:1px solid #ef4444; font-size:0.8rem; font-weight:600; padding:8px 12px; border-radius:8px; cursor:pointer;">
+        <span><strong>SAME-DAY CANCELLATION:</strong> Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)</span><span>Review ↓</span>
+      </button>
+      <a id="staffPulseRouteSlaLink" href="driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#ecfdf5; color:#065f46; border:1px solid #10b981; font-size:0.8rem; font-weight:600; padding:8px 12px; border-radius:8px; text-decoration:none;">
+        <span id="staffPulseRouteSlaText"><strong>🚐 Route SLA Status (VAN-02 • RTE-2026-02):</strong> ✅ On Schedule (Within 15m SLA) • Crates: 4/6</span><span>View Driver Map →</span>
+      </a>
     </div>
-    <div style="margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
-      <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:0.85rem; color:#0f172a;">
-        <span>Today's Active Stream Readiness &amp; Triage</span>
-        <span id="pulseTriageLabel" style="color:#d97706;">1 / 2 Active Streams Stabilized (50%)</span>
+  </div>
+
+  <div class="card" id="liveOperationalRosterCard" style="margin-bottom:1rem; padding:14px 16px;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem; margin-bottom:0.8rem;">
+      <strong>🐾 Live Operational Roster — Saturday, Dec 13, 2026 (IL § 25.120 QA Passed)</strong>
+      <select id="zoneFilter" onchange="renderRoster()" style="padding:5px 10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.82rem;">
+        <option value="ALL">All Facility Zones (32 Active Pets)</option>
+        <option value="Yard A">Yard A — Small &amp; Senior (&lt;= 25 lbs • 7/8)</option>
+        <option value="Yard B">Yard B — Medium Active (26–60 lbs • 10/12)</option>
+        <option value="Yard C">Yard C — Large Breed (&gt; 60 lbs • 8/10)</option>
+        <option value="Puppy Pen">Puppy &amp; Socialization Pen (5/6)</option>
+        <option value="Med & Grooming">Med, Grooming &amp; Quiet Suites (2/4)</option>
+        <option value="Transportation">Transportation Dispatch — Van #02 (4/6 Crates)</option>
+      </select>
+    </div>
+
+    <div id="storefront-quick-filter-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;">
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'ALL')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #1e293b; background:#1e293b; color:#fff;">All (32)</button>
+        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard A')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard A</button>
+        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard B')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard B</button>
+        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard C')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard C</button>
+        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Puppy Pen')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Puppy Pen</button>
+        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Med & Grooming')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Suites / Groom</button>
+        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Transportation')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">🚐 In Transit (Van #02)</button>
       </div>
-      <div class="pbar-bg" style="margin:6px 0 4px;"><div id="pulseTriageFill" class="pbar-fill" style="width:50%; background:#f59e0b;"></div></div>
-      <div id="pulseTriageSub" style="font-size:0.78rem; color:#64748b;">Out-of-Window Service Windows active; 1 open alert in Assigned Floor Regiments</div>
-      
-              </div>
-      <div id="embeddedOwnerQueue" style="margin-top:10px; padding:12px; background:#faf5ff; border:1px solid #d8b4fe; border-radius:8px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.8rem;">
-        <strong>🐾 Live Operational Roster — Saturday, Dec 13, 2026 (IL § 25.120 QA Passed)</strong>
-        <select id="zoneFilter" onchange="renderRoster()">
-          <option value="ALL">All Facility Zones (32 Active Pets)</option>
-          <option value="Yard A">Yard A — Small &amp; Senior (&lt;= 25 lbs • 7/8)</option>
-          <option value="Yard B">Yard B — Medium Active (26–60 lbs • 10/12)</option>
-          <option value="Yard C">Yard C — Large Breed (&gt; 60 lbs • 8/10)</option>
-          <option value="Puppy Pen">Puppy &amp; Socialization Pen (5/6)</option>
-          <option value="Med & Grooming">Med, Grooming &amp; Quiet Suites (2/4)</option>
-          <option value="Transportation">Transportation Dispatch — Van #02 (4/6 Crates)</option>
-        </select>
-      </div>
+      <input type="search" id="storefront-pet-search" oninput="filterRosterByText(this.value)" placeholder="🔍 Search pet, PET-ID, or med flag..." style="min-width:220px; flex:1; max-width:300px; padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:12.5px; background:#fff;" />
+    </div>
       <div id="vanLiveDrawer" style="display:block;background:#f8fafc;border:1.5px solid #7c3aed;border-radius:10px;padding:14px;margin-bottom:1rem;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <div>
@@ -569,456 +584,51 @@ render();
   </div>
 
   
-<script id="staff-pulse-restructure">
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Locate the Active Service Alert Pulse header and its outer card container
-  const pulseHeader = Array.from(document.querySelectorAll("*")).find(el =>
-    el.children.length === 0 && el.textContent && el.textContent.trim().includes("Active Service Alert Pulse")
-  );
-  if (!pulseHeader) return;
-
-  const pulseCard = pulseHeader.closest("section, article, .card, div[style*='border']") || pulseHeader.parentElement.parentElement;
-  if (!pulseCard) return;
-
-  // 2. Find "Live Operational Roster" inside pulseCard and move it OUTSIDE right after pulseCard
-  const rosterTitle = Array.from(pulseCard.querySelectorAll("*")).find(el =>
-    el.children.length === 0 && el.textContent && el.textContent.includes("Live Operational Roster")
-  );
-  if (rosterTitle) {
-    let rosterContainer = rosterTitle.parentElement;
-    while (rosterContainer && rosterContainer.parentElement !== pulseCard && rosterContainer !== pulseCard) {
-      rosterContainer = rosterContainer.parentElement;
-    }
-    if (rosterContainer && rosterContainer !== pulseCard) {
-      pulseCard.insertAdjacentElement("afterend", rosterContainer);
-      rosterContainer.style.marginTop = "16px";
-    }
-  }
-
-  // 3. Remove the red Assigned Floor Regiments banner & Active Stream Readiness bar from pulseCard
-  Array.from(pulseCard.querySelectorAll("div, a, p, span, li")).forEach(el => {
-    if (el === pulseCard || el.contains(pulseHeader)) return;
-    const txt = el.textContent || "";
-    if (
-      txt.includes("Assigned Floor Regiments:") ||
-      txt.includes("Today's Active Stream Readiness") ||
-      txt.includes("Live Roster (Dec 13) paced with ETAs") ||
-      txt.includes("Open Full Escalation Hub")
-    ) {
-      let target = el;
-      while (target.parentElement && target.parentElement !== pulseCard && !target.parentElement.contains(pulseHeader)) {
-        target = target.parentElement;
-      }
-      if (target !== pulseCard && !target.contains(pulseHeader)) {
-        target.remove();
-      }
-    }
+<script id="storefront-static-helpers">
+function selectZonePill(btn, zoneVal) {
+  document.querySelectorAll(".zone-pill-btn").forEach(b => {
+    const on = b === btn;
+    b.style.background = on ? "#1e293b" : "#fff";
+    b.style.color = on ? "#fff" : "#334155";
+    b.style.borderColor = on ? "#1e293b" : "#cbd5e1";
   });
+  const sel = document.getElementById("zoneFilter");
+  if (sel) { sel.value = zoneVal; if (typeof renderRoster === "function") renderRoster(); }
+  const q = document.getElementById("storefront-pet-search");
+  if (q && q.value.trim()) filterRosterByText(q.value);
+}
 
-  // 4. Update subtitle text next to Active Service Alert Pulse
-  Array.from(pulseCard.querySelectorAll("p, span, div")).forEach(el => {
-    if (el.children.length === 0 && el.textContent.includes("Live today triage across")) {
-      el.textContent = "Live out-of-window check-ins, early pickups, and same-day cancellations";
-    }
-  });
-
-  // 5. Inject clean Out-of-Window Check-In/Out & Cancellation items inside Active Service Alert Pulse
-  if (!document.getElementById("staff-out-of-window-pulse")) {
-    const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
-    const items = [
-      {
-        id: "PET-112",
-        tag: "LATE CHECK-IN (+45m)",
-        text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM",
-        bg: "#fef3c7",
-        border: "#f59e0b",
-        color: "#92400e"
-      },
-      {
-        id: "PET-084",
-        tag: "EARLY PICKUP (-90m)",
-        text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM",
-        bg: "#fef3c7",
-        border: "#f59e0b",
-        color: "#92400e"
-      },
-      {
-        id: "PET-140",
-        tag: "SAME-DAY CANCELLATION",
-        text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)",
-        bg: "#fee2e2",
-        border: "#ef4444",
-        color: "#991b1b"
-      }
-    ].filter(item => !resolved.includes(item.id));
-
-    const list = document.createElement("div");
-    list.id = "staff-out-of-window-pulse";
-    list.style.cssText = "display:flex; flex-direction:column; gap:8px; margin-top:10px;";
-
-    items.forEach(item => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.style.cssText = `display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; padding:8px 12px; border-radius:8px; background:${item.bg}; border:1px solid ${item.border}; color:${item.color}; font-size:13px; font-weight:600; cursor:pointer;`;
-      btn.innerHTML = `<span><strong>${item.tag}:</strong> ${item.text}</span><span>Jump to Review ↓</span>`;
-      btn.addEventListener("click", () => {
-        const queueHeader = Array.from(document.querySelectorAll("*")).find(el =>
-          el.textContent && el.textContent.includes("Out-of-Window Check-Ins/Outs & Cancellations")
-        );
-        if (queueHeader) {
-          const details = queueHeader.closest("details");
-          if (details) details.open = true;
-          const wrapper = queueHeader.closest("section, .card, div[style]") || queueHeader.parentElement;
-          if (wrapper) {
-            wrapper.querySelectorAll("[style*='display: none'], [style*='display:none'], .hidden").forEach(h => {
-              h.style.display = "block";
-              h.classList.remove("hidden");
-            });
-          }
-        }
-        const targetCard = Array.from(document.querySelectorAll("div, li, tr")).find(el =>
-          el.textContent && el.textContent.includes(item.id) && el.querySelector("input, button")
-        );
-        if (targetCard) {
-          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-          targetCard.style.outline = "3px solid #2563eb";
-          targetCard.style.boxShadow = "0 0 0 6px rgba(37, 99, 235, 0.18)";
-        }
-      });
-      list.appendChild(btn);
-    });
-
-    pulseCard.appendChild(list);
-  }
-});
-</script>
-<script id="remove-owner-outreach-bar">
-function purgeOwnerOutreachOutput() {
-  document.querySelectorAll("div, p, section, aside, span, li").forEach(el => {
-    const txt = el.textContent || "";
-    if (
-      (txt.includes("Owner Review & Outreach") || txt.includes("Owner Review &amp; Outreach")) &&
-      el.children.length <= 4
-    ) {
-      const box = el.closest("div[style], p, aside, li") || el;
-      if (
-        !box.textContent.includes("Active Service Alert Pulse") &&
-        !box.textContent.includes("Out-of-Window Check-Ins/Outs & Cancellations")
-      ) {
-        box.remove();
-      } else {
-        el.remove();
-      }
-    }
+function filterRosterByText(query) {
+  const q = (query || "").toLowerCase().trim();
+  const card = document.getElementById("liveOperationalRosterCard");
+  if (!card) return;
+  card.querySelectorAll("tbody tr, .roster-item, .pet-card").forEach(row => {
+    row.style.display = (!q || (row.textContent || "").toLowerCase().includes(q)) ? "" : "none";
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  purgeOwnerOutreachOutput();
-  setTimeout(purgeOwnerOutreachOutput, 200);
-});
-</script>
-<script id="guaranteed-staff-pulse">
-function renderGuaranteedStaffPulse() {
-  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
-  const items = [
-    { id: "PET-112", tag: "LATE CHECK-IN (+45m)", text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
-    { id: "PET-084", tag: "EARLY PICKUP (-90m)", text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
-    { id: "PET-140", tag: "SAME-DAY CANCELLATION", text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)", bg: "#fee2e2", border: "#ef4444", color: "#991b1b" }
-  ];
-
-  const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span,strong")).find(el =>
-    el.children.length <= 1 && el.textContent && el.textContent.includes("Active Service Alert Pulse")
-  );
-  let card = heading ? (heading.closest("section,article,.card,div[style*='border']") || heading.parentElement) : null;
-
-  if (card) {
-    const roster = Array.from(card.querySelectorAll("*")).find(el => el.children.length === 0 && (el.textContent || "").includes("Live Operational Roster"));
-    if (roster) {
-      let block = roster.parentElement;
-      while (block && block.parentElement !== card && block !== card) block = block.parentElement;
-      if (block && block !== card) card.insertAdjacentElement("afterend", block);
-    }
-  } else {
-    card = document.createElement("section");
-    card.style.cssText = "margin:14px 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #e5e7eb;";
-    (document.querySelector("main,.container") || document.body).prepend(card);
+function openOwnerReviewQueue() {
+  const qHeader = Array.from(document.querySelectorAll("*")).find(el => (el.textContent || "").includes("Out-of-Window Check-Ins/Outs & Cancellations"));
+  if (qHeader) {
+    const d = qHeader.closest("details"); if (d) d.open = true;
+    const body = qHeader.parentElement && qHeader.parentElement.nextElementSibling;
+    if (body && body.style.display === "none") body.style.display = "block";
+    qHeader.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-
-  card.style.display = "block";
-  card.innerHTML = `
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-      <span style="font-size:15px;font-weight:700;color:#111827;">⚡ Active Service Alert Pulse</span>
-      <span style="font-size:12.5px;color:#4b5563;">Out-of-Window Check-Ins, Early Pickups & Same-Day Cancellations</span>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      ${items.map(i => `
-        <button type="button" data-jump-pet="${i.id}"
-          style="display:flex;justify-content:space-between;width:100%;text-align:left;padding:8px 12px;border-radius:8px;background:${i.bg};border:1px solid ${i.border};color:${i.color};font-size:13px;font-weight:600;cursor:pointer;">
-          <span><strong>${i.tag}:</strong> ${i.text}</span><span>Jump to Review ↓</span>
-        </button>`).join("")}
-    </div>`;
-
-  card.querySelectorAll("[data-jump-pet]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const petId = btn.getAttribute("data-jump-pet");
-      const qHeader = Array.from(document.querySelectorAll("*")).find(el => (el.textContent || "").includes("Out-of-Window Check-Ins/Outs & Cancellations"));
-      if (qHeader) {
-        const d = qHeader.closest("details");
-        if (d) d.open = true;
-      }
-      const target = Array.from(document.querySelectorAll("div,li,tr")).find(el => (el.textContent || "").includes(petId) && el.querySelector("input,button"));
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
-        target.style.outline = "3px solid #2563eb";
-      }
-    });
-  });
 }
-document.addEventListener("DOMContentLoaded", renderGuaranteedStaffPulse);
-window.addEventListener("storage", renderGuaranteedStaffPulse);
-</script>
-<script id="hide-daily-pulse-outreach">
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("div, section, aside, p").forEach(el => {
-    const txt = el.textContent || "";
-    if ((txt.includes("Owner Review & Outreach Output") || txt.includes("Owner Review &amp; Outreach Output")) && el.children.length <= 6) {
-      const box = el.closest("#manager-owner-outreach-panel, div[style], section, aside") || el;
-      if (!box.textContent.includes("Daily Operations Pulse") && !box.textContent.includes("Service Checkout")) {
-        box.remove();
-      } else {
-        el.remove();
-      }
-    }
-  });
-});
-</script>
-<script id="pulse-route-sla-badge">
-function renderPulseRouteSlaBadge() {
-  const routeState = JSON.parse(localStorage.getItem("chispa_van02_sla") || "null") || {
-    vehicle: "VAN-02",
-    manifest: "RTE-2026-02",
-    crates: "4/6",
-    delayedStops: 0,
-    maxDelayMins: 0
-  };
 
-  const isDelayed = routeState.delayedStops > 0 || routeState.maxDelayMins > 15;
-
-  const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span,strong")).find(el =>
-    el.children.length <= 1 && el.textContent && el.textContent.includes("Active Service Alert Pulse")
-  );
-  const pulseCard = heading
-    ? (heading.closest("section,article,.card,div[style*='border']") || heading.parentElement)
-    : document.getElementById("guaranteed-active-service-pulse");
-
-  if (!pulseCard) return;
-
-  let badge = document.getElementById("pulse-route-sla-row");
-  if (!badge) {
-    badge = document.createElement("a");
-    badge.id = "pulse-route-sla-row";
-    pulseCard.appendChild(badge);
-  }
-
-  badge.href = "driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map";
-  badge.style.cssText = `display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;border:1px solid ${isDelayed ? "#f59e0b" : "#10b981"};background:${isDelayed ? "#fef3c7" : "#ecfdf5"};color:${isDelayed ? "#92400e" : "#065f46"};`;
-
-  const statusText = isDelayed
-    ? `⚠️ ${routeState.delayedStops} Stop Delayed (>${routeState.maxDelayMins || 15}m)`
-    : `✅ On Schedule (Within 15m SLA)`;
-
-  badge.innerHTML = `
-    <span><strong>🚐 Route SLA Status (${routeState.vehicle} • ${routeState.manifest}):</strong> ${statusText} • Crates: ${routeState.crates}</span>
-    <span style="white-space:nowrap;">View Driver Map →</span>
-  `;
+function jumpToPulsePet(petId) {
+  openOwnerReviewQueue();
+  setTimeout(() => {
+    const target = Array.from(document.querySelectorAll("div, li, tr")).find(el => (el.textContent || "").includes(petId) && el.querySelector("button, input"));
+    if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.style.outline = "3px solid #2563eb"; }
+  }, 100);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderPulseRouteSlaBadge();
-  setTimeout(renderPulseRouteSlaBadge, 150);
-  window.addEventListener("storage", renderPulseRouteSlaBadge);
-});
-</script>
-<script id="storefront-roster-enhancer">
-function initStorefrontRosterTools() {
-  if (document.getElementById("storefront-quick-filter-bar")) return;
-
-  // Target the "All Facility Zones (32 Active Pets)" <select> dropdown directly
-  const zoneSelect = Array.from(document.querySelectorAll("select")).find(s =>
-    (s.textContent || "").includes("Facility Zones") || (s.textContent || "").includes("32 Active Pets")
-  );
-
-  // Fallback to the "Live Operational Roster" heading
-  const rosterHeading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span")).find(el =>
-    (el.textContent || "").includes("Live Operational Roster") && el.textContent.length < 120
-  );
-
-  const anchorEl = zoneSelect ? (zoneSelect.closest("div") || zoneSelect) : rosterHeading;
-  if (!anchorEl) return;
-
-  const rosterSection = anchorEl.closest("section, article, .card, div[style*='border']") || anchorEl.parentElement.parentElement || document.body;
-
-  // 1. Build One-Tap Zone Filter Pills + Instant Pet Search Bar
-  const toolbar = document.createElement("div");
-  toolbar.id = "storefront-quick-filter-bar";
-  toolbar.style.cssText = "display:flex; flex-direction:column; gap:10px; margin:12px 0; padding:12px; border-radius:10px; background:#f8fafc; border:1px solid #cbd5e1; box-shadow:0 1px 2px rgba(0,0,0,0.04);";
-
-  const zones = [
-    { label: "All (32)", value: "all" },
-    { label: "Yard A", value: "Yard A" },
-    { label: "Yard B", value: "Yard B" },
-    { label: "Yard C", value: "Yard C" },
-    { label: "Puppy Pen", value: "Puppy" },
-    { label: "Suites / Groom", value: "Suite" },
-    { label: "🚐 In Transit (Van #02)", value: "TRANSIT" }
-  ];
-
-  toolbar.innerHTML = `
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-      <div id="zone-pill-group" style="display:flex; flex-wrap:wrap; gap:6px;">
-        ${zones.map((z, idx) => `
-          <button type="button" data-zone-pill="${z.value}"
-            style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid ${idx === 0 ? '#1e293b' : '#cbd5e1'}; background:${idx === 0 ? '#1e293b' : '#ffffff'}; color:${idx === 0 ? '#ffffff' : '#334155'};">
-            ${z.label}
-          </button>
-        `).join("")}
-      </div>
-      <input type="search" id="storefront-pet-search" placeholder="🔍 Search pet name, PET-ID, crate, or med flag..."
-        style="min-width:240px; flex:1; max-width:340px; padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:12.5px; background:#ffffff;" />
-    </div>
-  `;
-
-  anchorEl.insertAdjacentElement("afterend", toolbar);
-
-  let activeZone = "all";
-  let searchQuery = "";
-  const transitIds = ["PET-501", "PET-029", "PET-502", "PET-504"];
-
-  function getRosterRows() {
-    const tracker = Array.from(rosterSection.querySelectorAll("div")).find(d =>
-      (d.textContent || "").includes("Live Driver Route & Drop-Off Tracker") && d.querySelector("button")
-    );
-    return Array.from(rosterSection.querySelectorAll("tr, li, .roster-row, .pet-row, div")).filter(el => {
-      if (tracker && tracker.contains(el)) return false;
-      if (toolbar.contains(el)) return false;
-      const txt = el.textContent || "";
-      return /PET-\d{3}/.test(txt) && el.children.length >= 1 && el.children.length <= 10 && txt.length < 480 && !el.querySelector("table");
-    });
-  }
-
-  function applyRosterFilters() {
-    getRosterRows().forEach(row => {
-      const txt = row.textContent || "";
-      const matchesSearch = !searchQuery || txt.toLowerCase().includes(searchQuery.toLowerCase());
-      let matchesZone = true;
-
-      if (activeZone === "TRANSIT") {
-        matchesZone = transitIds.some(id => txt.includes(id)) || txt.toLowerCase().includes("van #02") || txt.toLowerCase().includes("transit");
-      } else if (activeZone !== "all") {
-        matchesZone = txt.toLowerCase().includes(activeZone.toLowerCase());
-      }
-
-      row.style.display = (matchesSearch && matchesZone) ? "" : "none";
-    });
-  }
-
-  toolbar.querySelectorAll("[data-zone-pill]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeZone = btn.getAttribute("data-zone-pill");
-      toolbar.querySelectorAll("[data-zone-pill]").forEach(b => {
-        const isSelected = b === btn;
-        b.style.background = isSelected ? "#1e293b" : "#ffffff";
-        b.style.color = isSelected ? "#ffffff" : "#334155";
-        b.style.borderColor = isSelected ? "#1e293b" : "#cbd5e1";
-      });
-
-      if (zoneSelect) {
-        const matchingOpt = Array.from(zoneSelect.options).find(o =>
-          activeZone === "all" ? o.value === "all" || o.text.includes("All") : o.text.toLowerCase().includes(activeZone.toLowerCase())
-        );
-        if (matchingOpt) {
-          zoneSelect.value = matchingOpt.value;
-          zoneSelect.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-      }
-
-      if (activeZone === "TRANSIT") {
-        const openVanBtn = Array.from(document.querySelectorAll("button, a")).find(el =>
-          (el.textContent || "").includes("Van #02") || (el.textContent || "").includes("live driver map")
-        );
-        if (openVanBtn) openVanBtn.click();
-      }
-
-      setTimeout(applyRosterFilters, 50);
-    });
-  });
-
-  document.getElementById("storefront-pet-search").addEventListener("input", (e) => {
-    searchQuery = e.target.value.trim();
-    applyRosterFilters();
-  });
-
-  // 2. Slide-Over Pet Care Drawer
-  let drawer = document.getElementById("storefront-pet-care-drawer");
-  if (!drawer) {
-    drawer = document.createElement("div");
-    drawer.id = "storefront-pet-care-drawer";
-    drawer.style.cssText = "display:none; position:fixed; top:0; right:0; width:360px; max-width:92vw; height:100vh; background:#ffffff; border-left:1px solid #cbd5e1; box-shadow:-8px 0 24px rgba(15,23,42,0.14); z-index:9999; padding:20px; overflow-y:auto;";
-    document.body.appendChild(drawer);
-  }
-
-  function openPetCareDrawer(rowText, petId) {
-    const isTransit = transitIds.includes(petId);
-    drawer.style.display = "block";
-    drawer.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:14px;">
-        <div>
-          <span style="font-size:11px; font-weight:700; text-transform:uppercase; color:#059669; background:#d1fae5; padding:2px 8px; border-radius:999px;">✓ IL § 25.120 QA Passed</span>
-          <h3 style="margin:6px 0 0 0; font-size:17px; color:#0f172a;">Pet Care & Shift Card (${petId})</h3>
-        </div>
-        <button type="button" id="close-pet-drawer-btn" style="border:1px solid #cbd5e1; background:#f8fafc; border-radius:8px; padding:4px 10px; font-weight:700; cursor:pointer;">✕</button>
-      </div>
-      <div style="padding:12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0; font-size:13px; color:#1e293b; line-height:1.5; margin-bottom:14px;">
-        <strong>Active Shift Assignment:</strong><br/>
-        ${rowText.replace(/\s+/g, " ").trim()}
-      </div>
-      <div style="padding:8px 10px; border-radius:8px; background:#eff6ff; border:1px solid #bfdbfe; font-size:12.5px; color:#1e3a8a; margin-bottom:14px;">
-        <strong>🛡️ Layer 4 Storefront Scope:</strong> Client billing & personal contact details masked; care, feeding, and handling protocols active.
-      </div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <a href="pet_progress_prototype.html?pet=${petId}"
-           style="text-align:center; padding:9px 12px; border-radius:8px; background:#2563eb; color:#ffffff; font-size:13px; font-weight:600; text-decoration:none;">
-          Open Live Service Milestone Tracker →
-        </a>
-        ${isTransit ? `
-          <a href="driver_route_prototype.html?vehicle=VAN-02"
-             style="text-align:center; padding:9px 12px; border-radius:8px; background:#6d28d9; color:#ffffff; font-size:13px; font-weight:600; text-decoration:none;">
-            Track Crate on Van #02 Map →
-          </a>
-        ` : ""}
-      </div>
-    `;
-    document.getElementById("close-pet-drawer-btn").addEventListener("click", () => {
-      drawer.style.display = "none";
-    });
-  }
-
-  // Event delegation so dynamically rendered rows always open the drawer on click
-  rosterSection.addEventListener("click", (e) => {
-    if (e.target.closest("button, a, input, select, #storefront-quick-filter-bar")) return;
-    const row = e.target.closest("tr, li, .roster-row, .pet-row, div");
-    if (!row || !rosterSection.contains(row)) return;
-    const match = (row.textContent || "").match(/PET-\d{3}/);
-    if (match && (row.textContent || "").length < 480) {
-      openPetCareDrawer(row.textContent, match[0]);
-    }
-  });
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  initStorefrontRosterTools();
-  setTimeout(initStorefrontRosterTools, 250);
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("pet")) jumpToPulsePet(params.get("pet"));
+  else if (window.location.hash === "#alert-pulse-queue") openOwnerReviewQueue();
 });
 </script>
 </body>

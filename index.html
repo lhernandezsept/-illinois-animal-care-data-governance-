@@ -149,6 +149,29 @@
     </section>
 
     <main class="workspace">
+<section id="indexActiveServicePulse" style="max-width:1200px; margin:16px auto; padding:14px 16px; border-radius:12px; background:#fff; border:1px solid #e2e8f0; border-left:5px solid #f59e0b; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div>
+        <strong style="font-size:15px; color:#0f172a;">⚡ Active Service Alert Pulse</strong>
+        <span style="font-size:12.5px; color:#475569; margin-left:8px;">Out-of-window check-ins, early pickups, same-day cancellations &amp; route SLA</span>
+      </div>
+      <a href="prototype/staff_operations_prototype.html?role=owner#alert-pulse-queue" style="font-size:13px; font-weight:700; color:#2563eb; text-decoration:none;">Open Out-of-Window Review Queue →</a>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr; gap:8px;">
+      <a href="prototype/staff_operations_prototype.html?role=owner&pet=PET-112" style="display:flex; justify-content:space-between; padding:8px 12px; border-radius:8px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; font-size:13px; font-weight:600; text-decoration:none;">
+        <span><strong>LATE CHECK-IN (+45m):</strong> Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM</span><span>Review →</span>
+      </a>
+      <a href="prototype/staff_operations_prototype.html?role=owner&pet=PET-084" style="display:flex; justify-content:space-between; padding:8px 12px; border-radius:8px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; font-size:13px; font-weight:600; text-decoration:none;">
+        <span><strong>EARLY PICKUP (-90m):</strong> Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM</span><span>Review →</span>
+      </a>
+      <a href="prototype/staff_operations_prototype.html?role=owner&pet=PET-140" style="display:flex; justify-content:space-between; padding:8px 12px; border-radius:8px; background:#fee2e2; color:#991b1b; border:1px solid #ef4444; font-size:13px; font-weight:600; text-decoration:none;">
+        <span><strong>SAME-DAY CANCELLATION:</strong> Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)</span><span>Review →</span>
+      </a>
+      <a href="prototype/driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:8px 12px; border-radius:8px; background:#ecfdf5; color:#065f46; border:1px solid #10b981; font-size:13px; font-weight:600; text-decoration:none;">
+        <span><strong>🚐 Route SLA Status (VAN-02 • RTE-2026-02):</strong> ✅ On Schedule (Within 15m SLA) • Crates: 4/6</span><span>View Driver Map →</span>
+      </a>
+    </div>
+  </section>
       <section class="flow-board">
         <div class="board-header">
           <span>Click any module node to inspect repo files and next review steps</span>
@@ -432,192 +455,5 @@
     renderQueue();
   </script>
 
-<script id="out-of-window-pulse-override">
-function enforceOutOfWindowPulseOnly() {
-  const pulseTitle = Array.from(document.querySelectorAll("*")).find(el =>
-    el.children.length === 0 && el.textContent && el.textContent.trim().includes("Active Service Alert Pulse")
-  );
-  if (!pulseTitle) return;
-
-  const pulseCard = pulseTitle.closest("div[style], section, article, .card") || pulseTitle.parentElement.parentElement;
-  if (!pulseCard) return;
-
-  // Remove any Live Operational Roster or Assigned Floor Regiments rows/badges inside Active Service Alert Pulse
-  pulseCard.querySelectorAll("a, div, li, p, span").forEach(el => {
-    if (el === pulseCard || el.contains(pulseTitle) || el.id === "out-of-window-pulse-list" || el.closest("#out-of-window-pulse-list")) {
-      return;
-    }
-    const txt = el.textContent || "";
-    if (
-      txt.includes("Live Operational Roster") ||
-      txt.includes("Assigned Floor Regiments") ||
-      txt.includes("Floor Regiments") ||
-      txt.includes("Open Full Escalation Hub")
-    ) {
-      if (el.tagName === "A" || el.tagName === "LI" || el.children.length <= 2) {
-        el.remove();
-      }
-    }
-  });
-
-  // Update header description if it still mentions Live Operational Roster or Floor Regiments
-  pulseCard.querySelectorAll("p, span, div").forEach(el => {
-    if (el.children.length === 0 && (el.textContent.includes("Live Operational Roster") || el.textContent.includes("Floor Regiments"))) {
-      el.textContent = "Live out-of-window check-ins, early pickups, and same-day cancellations";
-    }
-  });
-
-  // Render strictly the 3 Out-of-Window Check-In/Out & Cancellation items
-  let list = document.getElementById("out-of-window-pulse-list");
-  if (!list) {
-    list = document.createElement("div");
-    list.id = "out-of-window-pulse-list";
-    list.style.cssText = "display:flex; flex-direction:column; gap:8px; margin-top:12px; width:100%;";
-    pulseCard.appendChild(list);
-  }
-
-  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
-  const items = [
-    {
-      id: "PET-112",
-      tag: "LATE CHECK-IN (+45m)",
-      text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM",
-      bg: "#fef3c7",
-      border: "#f59e0b",
-      color: "#92400e"
-    },
-    {
-      id: "PET-084",
-      tag: "EARLY PICKUP (-90m)",
-      text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM",
-      bg: "#fef3c7",
-      border: "#f59e0b",
-      color: "#92400e"
-    },
-    {
-      id: "PET-140",
-      tag: "SAME-DAY CANCELLATION",
-      text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)",
-      bg: "#fee2e2",
-      border: "#ef4444",
-      color: "#991b1b"
-    }
-  ].filter(item => !resolved.includes(item.id));
-
-  list.innerHTML = items.map(item => `
-    <a href="prototype/staff_operations_prototype.html?role=owner&pet=${item.id}"
-       style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-radius:8px; background:${item.bg}; border:1px solid ${item.border}; color:${item.color}; text-decoration:none; font-size:13px; font-weight:600;">
-      <span><strong>${item.tag}:</strong> ${item.text}</span>
-      <span style="white-space:nowrap;">Review →</span>
-    </a>
-  `).join("");
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  enforceOutOfWindowPulseOnly();
-  setTimeout(enforceOutOfWindowPulseOnly, 200);
-});
-</script>
-<script id="guaranteed-pulse-render">
-function renderGuaranteedIndexPulse() {
-  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
-  const items = [
-    { id: "PET-112", tag: "LATE CHECK-IN (+45m)", text: "Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
-    { id: "PET-084", tag: "EARLY PICKUP (-90m)", text: "Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM", bg: "#fef3c7", border: "#f59e0b", color: "#92400e" },
-    { id: "PET-140", tag: "SAME-DAY CANCELLATION", text: "Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)", bg: "#fee2e2", border: "#ef4444", color: "#991b1b" }
-  ];
-
-  const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span,strong")).find(el =>
-    el.children.length <= 1 && el.textContent && el.textContent.includes("Active Service Alert Pulse")
-  );
-  let card = heading ? (heading.closest("section,article,.card,div[style]") || heading.parentElement) : null;
-
-  if (!card) {
-    card = document.createElement("section");
-    card.style.cssText = "margin:16px auto;padding:16px;border-radius:12px;background:#fff;border:1px solid #e5e7eb;";
-    (document.querySelector("main,.container") || document.body).prepend(card);
-  }
-
-  Array.from(card.querySelectorAll("a,div,li,p,span")).forEach(el => {
-    if (el === card || (heading && el.contains(heading))) return;
-    if (/Assigned Floor Regiments|Live Operational Roster|Escalation Hub/.test(el.textContent || "")) el.remove();
-  });
-
-  let list = document.getElementById("out-of-window-pulse-list") || document.createElement("div");
-  list.id = "out-of-window-pulse-list";
-  list.style.cssText = "display:flex;flex-direction:column;gap:8px;margin-top:10px;";
-  list.innerHTML = items.map(i => `
-    <a href="prototype/staff_operations_prototype.html?role=owner&pet=${i.id}"
-       style="display:flex;justify-content:space-between;padding:8px 12px;border-radius:8px;background:${i.bg};border:1px solid ${i.border};color:${i.color};text-decoration:none;font-size:13px;font-weight:600;">
-      <span><strong>${i.tag}:</strong> ${i.text}</span><span>Review →</span>
-    </a>`).join("");
-
-  if (!card.contains(list)) card.appendChild(list);
-}
-document.addEventListener("DOMContentLoaded", renderGuaranteedIndexPulse);
-window.addEventListener("storage", renderGuaranteedIndexPulse);
-</script>
-<script id="hide-daily-pulse-outreach">
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("div, section, aside, p").forEach(el => {
-    const txt = el.textContent || "";
-    if ((txt.includes("Owner Review & Outreach Output") || txt.includes("Owner Review &amp; Outreach Output")) && el.children.length <= 6) {
-      const box = el.closest("#manager-owner-outreach-panel, div[style], section, aside") || el;
-      if (!box.textContent.includes("Daily Operations Pulse") && !box.textContent.includes("Service Checkout")) {
-        box.remove();
-      } else {
-        el.remove();
-      }
-    }
-  });
-});
-</script>
-<script id="pulse-route-sla-badge">
-function renderPulseRouteSlaBadge() {
-  const routeState = JSON.parse(localStorage.getItem("chispa_van02_sla") || "null") || {
-    vehicle: "VAN-02",
-    manifest: "RTE-2026-02",
-    crates: "4/6",
-    delayedStops: 0,
-    maxDelayMins: 0
-  };
-
-  const isDelayed = routeState.delayedStops > 0 || routeState.maxDelayMins > 15;
-
-  const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span,strong")).find(el =>
-    el.children.length <= 1 && el.textContent && el.textContent.includes("Active Service Alert Pulse")
-  );
-  const pulseCard = heading
-    ? (heading.closest("section,article,.card,div[style*='border']") || heading.parentElement)
-    : document.getElementById("guaranteed-active-service-pulse");
-
-  if (!pulseCard) return;
-
-  let badge = document.getElementById("pulse-route-sla-row");
-  if (!badge) {
-    badge = document.createElement("a");
-    badge.id = "pulse-route-sla-row";
-    pulseCard.appendChild(badge);
-  }
-
-  badge.href = "prototype/driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map";
-  badge.style.cssText = `display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;border:1px solid ${isDelayed ? "#f59e0b" : "#10b981"};background:${isDelayed ? "#fef3c7" : "#ecfdf5"};color:${isDelayed ? "#92400e" : "#065f46"};`;
-
-  const statusText = isDelayed
-    ? `⚠️ ${routeState.delayedStops} Stop Delayed (>${routeState.maxDelayMins || 15}m)`
-    : `✅ On Schedule (Within 15m SLA)`;
-
-  badge.innerHTML = `
-    <span><strong>🚐 Route SLA Status (${routeState.vehicle} • ${routeState.manifest}):</strong> ${statusText} • Crates: ${routeState.crates}</span>
-    <span style="white-space:nowrap;">View Driver Map →</span>
-  `;
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  renderPulseRouteSlaBadge();
-  setTimeout(renderPulseRouteSlaBadge, 150);
-  window.addEventListener("storage", renderPulseRouteSlaBadge);
-});
-</script>
 </body>
 </html>
