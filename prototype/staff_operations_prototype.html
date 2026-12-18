@@ -286,8 +286,7 @@ function focusVanStop(lat, lng, seq) {
       </div>
       <div class="pbar-bg" style="margin:6px 0 4px;"><div id="pulseTriageFill" class="pbar-fill" style="width:50%; background:#f59e0b;"></div></div>
       <div id="pulseTriageSub" style="font-size:0.78rem; color:#64748b;">Out-of-Window Service Windows active; 1 open alert in Assigned Floor Regiments</div>
-      <div id="pulseOwnerOutreachOutput" style="margin-top:8px; padding:8px 10px; background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; font-size:0.78rem; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <span><strong>📣 Owner Review &amp; Outreach Output:</strong> 1 Out-of-Window Late Check-In (Grace Fee Waived • SMS Sent) • 1 Cancellation Hold Pending Owner Disposition</span>
+      
               </div>
       <div id="embeddedOwnerQueue" style="margin-top:10px; padding:12px; background:#faf5ff; border:1px solid #d8b4fe; border-radius:8px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.8rem;">
@@ -693,6 +692,32 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 </script>
+<script id="remove-owner-outreach-bar">
+function purgeOwnerOutreachOutput() {
+  document.querySelectorAll("div, p, section, aside, span, li").forEach(el => {
+    const txt = el.textContent || "";
+    if (
+      (txt.includes("Owner Review & Outreach") || txt.includes("Owner Review &amp; Outreach")) &&
+      el.children.length <= 4
+    ) {
+      const box = el.closest("div[style], p, aside, li") || el;
+      if (
+        !box.textContent.includes("Active Service Alert Pulse") &&
+        !box.textContent.includes("Out-of-Window Check-Ins/Outs & Cancellations")
+      ) {
+        box.remove();
+      } else {
+        el.remove();
+      }
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  purgeOwnerOutreachOutput();
+  setTimeout(purgeOwnerOutreachOutput, 200);
+});
+</script>
 </body>
 </html>
 <script>
@@ -745,7 +770,7 @@ function renderRoster() {
     <div class="card" onclick="toggleVarianceDrawer(true)" style="margin:0;cursor:pointer;border:1.5px solid #fcd34d;transition:transform 0.15s;" title="Click to review out-of-window check-ins/outs and cancellations">
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;"><span>⚠️ Variances &amp; Cancellations</span><span id="varCountBadge">3 Pending</span></div>
       <div class="pbar-bg"><div class="pbar-fill" id="varBarFill" style="width:100%;background:#d97706;"></div></div>
-      <div onclick="event.stopPropagation(); toggleVarianceDrawer(true);" style="font-size:0.78rem;color:#b45309;font-weight:700;cursor:pointer;text-decoration:underline;">📋 Click for owner review &amp; outreach &rarr;</div>
+      
     </div>
   `;
 
@@ -805,7 +830,7 @@ function syncOwnerPulseOutput(customSummary) {
   }
 
   outEl.innerHTML = `
-    <span><strong>📣 Owner Review &amp; Outreach Output:</strong> ${summaryText}</span>
+    
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><a href="javascript:void(0)" onclick="openOwnerReviewPulse()" style="color:inherit; font-weight:700; text-decoration:underline;">Inspect &amp; Log Outreach →</a></div>
   `;
 }
