@@ -793,6 +793,53 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<script id="pulse-route-sla-badge">
+function renderPulseRouteSlaBadge() {
+  const routeState = JSON.parse(localStorage.getItem("chispa_van02_sla") || "null") || {
+    vehicle: "VAN-02",
+    manifest: "RTE-2026-02",
+    crates: "4/6",
+    delayedStops: 0,
+    maxDelayMins: 0
+  };
+
+  const isDelayed = routeState.delayedStops > 0 || routeState.maxDelayMins > 15;
+
+  const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,span,strong")).find(el =>
+    el.children.length <= 1 && el.textContent && el.textContent.includes("Active Service Alert Pulse")
+  );
+  const pulseCard = heading
+    ? (heading.closest("section,article,.card,div[style*='border']") || heading.parentElement)
+    : document.getElementById("guaranteed-active-service-pulse");
+
+  if (!pulseCard) return;
+
+  let badge = document.getElementById("pulse-route-sla-row");
+  if (!badge) {
+    badge = document.createElement("a");
+    badge.id = "pulse-route-sla-row";
+    pulseCard.appendChild(badge);
+  }
+
+  badge.href = "driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map";
+  badge.style.cssText = `display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;border:1px solid ${isDelayed ? "#f59e0b" : "#10b981"};background:${isDelayed ? "#fef3c7" : "#ecfdf5"};color:${isDelayed ? "#92400e" : "#065f46"};`;
+
+  const statusText = isDelayed
+    ? `⚠️ ${routeState.delayedStops} Stop Delayed (>${routeState.maxDelayMins || 15}m)`
+    : `✅ On Schedule (Within 15m SLA)`;
+
+  badge.innerHTML = `
+    <span><strong>🚐 Route SLA Status (${routeState.vehicle} • ${routeState.manifest}):</strong> ${statusText} • Crates: ${routeState.crates}</span>
+    <span style="white-space:nowrap;">View Driver Map →</span>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderPulseRouteSlaBadge();
+  setTimeout(renderPulseRouteSlaBadge, 150);
+  window.addEventListener("storage", renderPulseRouteSlaBadge);
+});
+</script>
 </body>
 </html>
 <script>
