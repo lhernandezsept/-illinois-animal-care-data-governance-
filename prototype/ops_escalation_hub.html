@@ -459,5 +459,101 @@
     function renderAll() { renderKPIs(); renderPanel(); }
     renderAll();
   </script>
+<script id="manager-kpi-outreach-sync">
+function renderManagerOutreachOutput() {
+  const defaultDispositions = {
+    "PET-112": {
+      pet: "Toby (PET-112)",
+      booking: "BKG-2026-251",
+      type: "Out-of-Window Late Check-In (+45m)",
+      status: "Grace Fee Waived • SMS Sent",
+      note: "Called Jordan M., waived fee / confirmed 09:00 AM Yard B intro",
+      pending: false,
+      updatedAt: "08:48 AM"
+    },
+    "PET-084": {
+      pet: "Bella (PET-084)",
+      booking: "BKG-2026-239",
+      type: "Early Pickup (-90m)",
+      status: "Pending Owner Disposition",
+      note: "Awaiting Priya S. confirmation for 02:15 PM bath buffer slot",
+      pending: true,
+      updatedAt: "Pending"
+    },
+    "PET-140": {
+      pet: "Rocky (PET-140)",
+      booking: "BKG-2026-260",
+      type: "Same-Day Cancellation",
+      status: "Cancellation Hold Pending Owner Disposition",
+      note: "RUN-SM-08 & Yard A spot released for waitlist; weather waiver review",
+      pending: true,
+      updatedAt: "07:12 AM"
+    }
+  };
+
+  const data = JSON.parse(localStorage.getItem("chispa_outreach_dispositions") || "null") || defaultDispositions;
+  const entries = Object.values(data);
+  const resolvedCount = entries.filter(e => !e.pending).length;
+  const pendingCount = entries.filter(e => e.pending).length;
+
+  // Locate Tab 2 (Manager KPI & Pulse) content panel or KPI section
+  const kpiTarget =
+    document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi'], [id*='kpi']") ||
+    Array.from(document.querySelectorAll("section, div")).find(el =>
+      el.textContent && el.textContent.includes("Manager KPI") && el.querySelectorAll("div").length > 3
+    ) ||
+    document.querySelector("main, .container, body");
+
+  if (!kpiTarget) return;
+
+  let panel = document.getElementById("manager-owner-outreach-panel");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "manager-owner-outreach-panel";
+    panel.style.cssText = "margin:16px 0; padding:16px; border-radius:12px; background:#f5f3ff; border:1px solid #c4b5fd; color:#1e1b4b;";
+    kpiTarget.prepend(panel);
+  }
+
+  panel.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+      <div>
+        <div style="font-size:15px; font-weight:700; color:#4c1d95;">
+          📣 Owner Review & Outreach Output
+        </div>
+        <div style="font-size:12.5px; color:#5b21b6; margin-top:2px;">
+          <strong>${resolvedCount} Dispositioned & SMS Logged</strong> • <strong>${pendingCount} Pending Owner Disposition</strong> (Synced live from Floor Exception Queue)
+        </div>
+      </div>
+      <a href="staff_operations_prototype.html?role=owner#alert-pulse-queue"
+         style="padding:6px 12px; border-radius:8px; background:#6d28d9; color:#ffffff; font-size:12.5px; font-weight:600; text-decoration:none;">
+        Open Floor Exception Queue →
+      </a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">
+      ${entries.map(item => `
+        <div style="padding:10px 12px; border-radius:8px; background:#ffffff; border:1px solid ${item.pending ? '#f59e0b' : '#10b981'};">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12px; font-weight:700; color:${item.pending ? '#b45309' : '#047857'};">
+            <span>${item.pet} • ${item.booking}</span>
+            <span>${item.updatedAt}</span>
+          </div>
+          <div style="font-size:12px; font-weight:600; color:#1f2937; margin-top:4px;">${item.type}</div>
+          <div style="display:inline-block; margin-top:4px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:${item.pending ? '#fef3c7' : '#d1fae5'}; color:${item.pending ? '#92400e' : '#065f46'};">
+            ${item.status}
+          </div>
+          <div style="font-size:12px; color:#4b5563; margin-top:6px;">📝 ${item.note}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderManagerOutreachOutput();
+  window.addEventListener("storage", renderManagerOutreachOutput);
+  document.querySelectorAll("button, [role='tab']").forEach(tab => {
+    tab.addEventListener("click", () => setTimeout(renderManagerOutreachOutput, 100));
+  });
+});
+</script>
 </body>
 </html>
