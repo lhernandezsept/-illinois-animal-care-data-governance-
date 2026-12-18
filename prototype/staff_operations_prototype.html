@@ -266,31 +266,29 @@ function focusVanStop(lat, lng, seq) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
       <div>
         <strong style="font-size:0.98rem; color:#0f172a;">⚡ Active Service Alert Pulse</strong>
-        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Unified triage across Assigned Floor Regiments, Live Operational Roster &amp; Next-Day Logistics</span>
+        <span style="font-size:0.8rem; color:#475569; margin-left:8px;">Live today triage across Assigned Floor Regiments, Operational Roster &amp; Front Desk Scripts</span>
       </div>
       <a href="ops_escalation_hub.html" style="font-size:0.78rem; font-weight:700; color:#2563eb; text-decoration:none;">Open Full Escalation Hub →</a>
     </div>
-    <div style="display:flex; flex-wrap:wrap; gap:8px;">
-      <button type="button" id="pulseRegimensPill" onclick="setTab('REGIMENS'); document.getElementById('taskList').scrollIntoView({behavior:'smooth', block:'center'});" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
-        📋 Assigned Floor Regiments: <span id="pulseRegimensText">1 Open Alert &amp; Pending Regimens</span> →
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:8px;">
+      <button type="button" id="pulseRegimensPill" onclick="setTab('REGIMENS'); document.getElementById('taskList').scrollIntoView({behavior:'smooth', block:'center'});" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; font-size:0.78rem; font-weight:700; padding:6px 10px; border-radius:8px; cursor:pointer; text-align:left;">
+        📋 Assigned Floor Regiments: <span id="pulseRegimensText">1 Open Alert(s) in Floor Regiments</span> →
       </button>
-      <button type="button" onclick="setTab('ROSTER');" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
+      <button type="button" onclick="setTab('ROSTER');" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:0.78rem; font-weight:700; padding:6px 10px; border-radius:8px; cursor:pointer; text-align:left;">
         🐾 Live Operational Roster (Dec 13): 3 High-Care Flags &amp; Luna Dryer +25m →
       </button>
-      <button type="button" onclick="setTab('NEXTDAY');" style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; font-size:0.78rem; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">
-        📅 Next-Day Logistics (Dec 14): 95% Zero-Slack Cap &amp; Pre-Staged Micro-Bursts →
-      </button>
     </div>
-    <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0;">
+    <div style="margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
       <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:0.85rem; color:#0f172a;">
-        <span>3-Tab Operational Readiness &amp; Triage</span>
-        <span id="pulseTriageLabel" style="color:#d97706;">2 / 3 Streams Stabilized (67%)</span>
+        <span>Today's Active Stream Readiness &amp; Triage</span>
+        <span id="pulseTriageLabel" style="color:#d97706;">1 / 2 Active Streams Stabilized (50%)</span>
       </div>
-      <div class="pbar-bg" style="margin:6px 0 4px;"><div id="pulseTriageFill" class="pbar-fill" style="width:67%; background:#f59e0b;"></div></div>
-      <div id="pulseTriageSub" style="font-size:0.78rem; color:#64748b;">Live Roster &amp; Next-Day Logistics locked; 1 open alert in Assigned Floor Regiments</div>
+      <div class="pbar-bg" style="margin:6px 0 4px;"><div id="pulseTriageFill" class="pbar-fill" style="width:50%; background:#f59e0b;"></div></div>
+      <div id="pulseTriageSub" style="font-size:0.78rem; color:#64748b;">Live Roster (Dec 13) paced with ETAs; 1 open alert in Assigned Floor Regiments</div>
       <div id="pulseOwnerOutreachOutput" style="margin-top:8px; padding:8px 10px; background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; font-size:0.78rem; color:#581c87; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <span><strong>📣 Owner Review &amp; Outreach Output:</strong> 1 Out-of-Window Late Check-In (Grace Fee Waived • SMS Sent) • 1 Cancellation Hold Pending Owner Disposition</span>
               </div>
+      <div style="margin-top:8px; padding:8px 10px; background:#fffbeb; border:1px solid #fde68a; border-radius:6px; font-size:0.78rem; color:#1e293b;"></div>
       <div style="margin-top:8px; padding:8px 10px; background:#fffbeb; border:1px solid #fde68a; border-radius:6px; font-size:0.78rem; color:#1e293b;"><div style="font-weight:800; margin-bottom:4px; color:#0f172a;">🗣️ Front Desk Talking Points (Customer-Safe Scripts):</div>
         <ul style="margin:0 0 0 16px; padding:0; line-height:1.45;">
           <li><strong>Grooming (+25m):</strong> &ldquo;Luna&rsquo;s bath is done; we&rsquo;re finishing her coat on low heat for safety (ready at 12:55 PM) with a complimentary nail grind.&rdquo;</li>
@@ -818,18 +816,18 @@ function syncTopPulseProgress() {
     if (pill) { pill.style.background = "#dcfce7"; pill.style.color = "#166534"; pill.style.borderColor = "#86efac"; }
     if (txt) txt.textContent = "All Floor Alerts & Regimens Cleared";
     lbl.style.color = "#166534";
-    lbl.textContent = "3 / 3 Streams Stabilized (100%)";
+    lbl.textContent = "2 / 2 Active Streams Stabilized (100%)";
     fill.style.width = "100%";
     fill.style.background = "#16a34a";
-    if (sub) sub.textContent = "Assigned Floor Regiments, Live Roster (Dec 13) & Next-Day Logistics (Dec 14) 100% stabilized";
+    if (sub) sub.textContent = "Assigned Floor Regiments & Live Operational Roster (Dec 13) 100% stabilized";
   } else {
     if (pill) { pill.style.background = "#fee2e2"; pill.style.color = "#991b1b"; pill.style.borderColor = "#fca5a5"; }
     if (txt) txt.textContent = openAlerts + " Open Alert(s) in Floor Regiments";
     lbl.style.color = "#d97706";
-    lbl.textContent = "2 / 3 Streams Stabilized (67%)";
-    fill.style.width = "67%";
+    lbl.textContent = "1 / 2 Active Streams Stabilized (50%)";
+    fill.style.width = "50%";
     fill.style.background = "#f59e0b";
-    if (sub) sub.textContent = "Live Roster & Next-Day Logistics locked; " + openAlerts + " open alert(s) in Assigned Floor Regiments";
+    if (sub) sub.textContent = "Live Roster (Dec 13) paced with ETAs; " + openAlerts + " open alert(s) in Assigned Floor Regiments";
   }
 }
 
