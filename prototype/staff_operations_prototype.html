@@ -60,6 +60,29 @@ function markPetCareComplete(petId, btn) {
   }
 }
 
+
+function broadcastLiveYardHeadcounts() {
+  const counts = {
+    "Yard A": { current: 7, max: 8, seniorHold: true },
+    "Yard B": { current: 10, max: 12, seniorHold: false },
+    "Yard C": { current: 8, max: 10, seniorHold: false },
+    "Puppy Pen": { current: 5, max: 6, seniorHold: false }
+  };
+
+  // Reflect any checked-out / completed pets or resolved out-of-window events in localStorage
+  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
+  const doneTasks = JSON.parse(localStorage.getItem("chispa_completed_pet_tasks") || "[]");
+
+  if (resolved.includes("PET-112")) counts["Yard B"].current = Math.min(12, counts["Yard B"].current + 1); // Toby late check-in arrived
+  if (resolved.includes("PET-084")) counts["Yard A"].current = Math.max(0, counts["Yard A"].current - 1);  // Bella early pickup departed
+  if (resolved.includes("PET-140")) counts["Yard A"].current = Math.max(0, counts["Yard A"].current - 1);  // Rocky same-day cancel released
+
+  localStorage.setItem("chispa_live_yard_counts", JSON.stringify(counts));
+}
+
+document.addEventListener("DOMContentLoaded", broadcastLiveYardHeadcounts);
+document.addEventListener("click", () => setTimeout(broadcastLiveYardHeadcounts, 100));
+
 </script>
   <script>
 const varianceItems = [
