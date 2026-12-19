@@ -240,11 +240,40 @@ function logNewMicroBurst(e) {
 
   localStorage.setItem("chispa_donor_flex_events", JSON.stringify(events));
   renderInteractiveDonorFlex();
+  if (typeof renderKPIs === "function") renderKPIs();
 }
 
 function resetDonorFlexEvents() {
   localStorage.removeItem("chispa_donor_flex_events");
   renderInteractiveDonorFlex();
+  if (typeof renderKPIs === "function") renderKPIs();
+}
+
+
+function syncDonorFlexToTopKpis() {
+  if (typeof currentTab !== "undefined" && currentTab !== "manager") return;
+  const events = getDonorFlexEvents();
+  const totalUnits = events.reduce((sum, ev) => sum + Number(ev.units || 0), 0);
+  const totalMins = events.reduce((sum, ev) => sum + Number(ev.mins || 0), 0);
+  const totalOt = events.reduce((sum, ev) => sum + Number(ev.otSaved || 0), 0).toFixed(2);
+
+  const kpiContainer = document.getElementById("kpiRow") || document.querySelector(".kpi-grid, .kpis");
+  if (!kpiContainer) return;
+
+  let tile = document.getElementById("kpiDonorFlexTile");
+  if (!tile) {
+    tile = document.createElement("div");
+    tile.id = "kpiDonorFlexTile";
+    tile.className = kpiContainer.firstElementChild ? kpiContainer.firstElementChild.className : "kpi-card";
+    tile.style.cssText = "border-left:4px solid #0284c7; background:#f0f9ff;";
+    kpiContainer.appendChild(tile);
+  }
+
+  tile.innerHTML = `
+    <div style="font-size:11.5px; font-weight:700; color:#0369a1; text-transform:uppercase;">⚡ Donor Flex OT Saved</div>
+    <div style="font-size:20px; font-weight:800; color:#0f172a; margin:2px 0;">$${totalOt}</div>
+    <div style="font-size:11.5px; color:#475569;">${totalUnits} units cleared • ${totalMins}m flex</div>
+  `;
 }
 
 function renderInteractiveDonorFlex() {
@@ -256,6 +285,7 @@ function renderInteractiveDonorFlex() {
   const totalMins = events.reduce((sum, ev) => sum + Number(ev.mins || 0), 0);
   const totalOt = events.reduce((sum, ev) => sum + Number(ev.otSaved || 0), 0).toFixed(2);
   const isCustom = events.length > DEFAULT_FLEX_EVENTS.length;
+  syncDonorFlexToTopKpis();
 
   card.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
