@@ -1,4 +1,8 @@
 capacity_id,service_date,shift_window,receiving_zone,donor_zone,flex_staff_id,utilization_pct,flex_strategy,burst_duration_mins,upstream_pacing_applied,backlog_cleared_units,overtime_avoided_usd,governance_status
+CAP-297,2026-12-13,AM,Transport Dispatch,Yard C,STF-03,94.5,MICRO_BURST_20M,20,Yes,4,22.00,STABILIZED
+CAP-298,2026-12-13,AM,Front Desk / Storefront,Yard A,STF-04,93.0,TASK_RESEQUENCE_CUTOFF,15,Yes,3,16.50,STABILIZED
+CAP-299,2026-12-13,PM,Grooming Bay,Yard B,STF-02,95.5,MICRO_BURST_20M,20,Yes,5,22.00,STABILIZED
+CAP-300,2026-12-13,PM,Quiet Suites,Yard A,STF-01,91.0,UPSTREAM_PACING_AND_HOLD,15,Yes,2,18.50,STABILIZED
 CAP-301,2026-12-16,AM,Grooming Bay,Daycare Floor,STF-02,96.5,MICRO_BURST_20M,20,Yes,4,22.00,STABILIZED
 CAP-302,2026-12-16,AM,Transport Dispatch,Boarding Wing,STF-01,98.0,UPSTREAM_PACING_AND_HOLD,15,Yes,3,18.50,ESCALATED_RED
 CAP-303,2026-12-16,PM,Boarding Wing,Daycare Floor,STF-02,94.0,MICRO_BURST_20M,20,No,6,22.00,STABILIZED

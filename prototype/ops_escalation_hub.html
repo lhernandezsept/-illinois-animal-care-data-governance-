@@ -614,5 +614,65 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<script id="manager-donor-flex-kpi">
+function renderManagerDonorFlexCard() {
+  const kpiSection =
+    document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi'], [id*='kpi']") ||
+    Array.from(document.querySelectorAll("section, div")).find(el =>
+      el.textContent && el.textContent.includes("Manager KPI") && el.querySelectorAll("div").length > 2
+    ) ||
+    document.querySelector("main, .container");
+
+  if (!kpiSection) return;
+
+  let card = document.getElementById("manager-donor-flex-card");
+  if (!card) {
+    card = document.createElement("div");
+    card.id = "manager-donor-flex-card";
+    card.style.cssText = "padding:14px 16px; border-radius:12px; background:#ffffff; border:1px solid #38bdf8; box-shadow:0 1px 2px rgba(0,0,0,0.05); display:flex; flex-direction:column; gap:8px; margin:10px 0;";
+
+    const varCard = document.getElementById("manager-variances-kpi-card");
+    if (varCard && varCard.parentElement) {
+      varCard.insertAdjacentElement("afterend", card);
+    } else {
+      kpiSection.prepend(card);
+    }
+  }
+
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="font-size:14px; font-weight:700; color:#0f172a;">⚡ Zero-Slack Donor Flex Throughput (Sat, Dec 13, 2026)</span>
+      <span style="padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#e0f2fe; color:#075985;">
+        4/4 Micro-Bursts Stabilized • $79.00 OT Avoided
+      </span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; font-size:12px;">
+      <div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;">
+        <strong>CAP-297 (AM • 20m):</strong> Yard C → Transport Dispatch (STF-03) • <strong>4 crates cleared</strong>
+      </div>
+      <div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;">
+        <strong>CAP-298 (AM • 15m):</strong> Yard A → Front Desk (STF-04) • <strong>3 check-ins cleared</strong>
+      </div>
+      <div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;">
+        <strong>CAP-299 (PM • 20m):</strong> Yard B → Grooming Bay (STF-02) • <strong>5 grooms cleared</strong>
+      </div>
+      <div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;">
+        <strong>CAP-300 (PM • 15m):</strong> Yard A → Quiet Suites (STF-01) • <strong>2 suite resets</strong>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:#475569;">
+      <span>Total: <strong>14 Backlog Units Cleared</strong> across <strong>70 Flex Mins</strong> (IL § 25.120 Ratios Maintained)</span>
+      <a href="../data/ops_zero_slack_capacity.csv" target="_blank" style="font-weight:600; color:#2563eb; text-decoration:none;">Inspect CSV Dataset →</a>
+    </div>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderManagerDonorFlexCard();
+  document.querySelectorAll("button, [role='tab']").forEach(tab => {
+    tab.addEventListener("click", () => setTimeout(renderManagerDonorFlexCard, 60));
+  });
+});
+</script>
 </body>
 </html>
