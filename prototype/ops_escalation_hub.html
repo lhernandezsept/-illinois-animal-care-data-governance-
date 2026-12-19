@@ -209,6 +209,14 @@ function getDonorFlexEvents() {
   return JSON.parse(localStorage.getItem("chispa_donor_flex_events") || "null") || DEFAULT_FLEX_EVENTS;
 }
 
+
+function prefillDonorYard(yardName) {
+  const form = document.getElementById("microBurstQuickForm");
+  if (form) form.style.display = "grid";
+  const donorSelect = document.getElementById("mbDonor");
+  if (donorSelect) donorSelect.value = yardName;
+}
+
 function toggleMicroBurstForm() {
   const form = document.getElementById("microBurstQuickForm");
   if (form) form.style.display = form.style.display === "none" ? "grid" : "none";
@@ -303,6 +311,27 @@ function renderInteractiveDonorFlex() {
 
     <div style="padding:8px 10px; border-radius:8px; background:#f0f9ff; border:1px solid #bae6fd; font-size:12px; color:#0c4a6e; margin-bottom:10px;">
       <strong>Governance Rule (IL § 25.120):</strong> Trigger 15–20m micro-bursts from low-density donor yards only when receiving zone utilization exceeds <strong>90%</strong> and donor yard supervision ratios remain intact.
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; margin-bottom:10px; font-size:11.5px;">
+      <span style="font-weight:700; color:#0f172a;">🟢 Eligible Donor Yards (IL § 25.120 Slack Check):</span>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" onclick="prefillDonorYard('Yard C')" title="Click to pre-fill Yard C as donor"
+          style="padding:3px 9px; border-radius:999px; border:1px solid #86efac; background:#dcfce7; color:#166534; font-weight:700; cursor:pointer;">
+          ✅ Yard C (8/10 • 80% — 2 Slots Slack)
+        </button>
+        <button type="button" onclick="prefillDonorYard('Yard B')" title="Click to pre-fill Yard B as donor"
+          style="padding:3px 9px; border-radius:999px; border:1px solid #86efac; background:#dcfce7; color:#166534; font-weight:700; cursor:pointer;">
+          ✅ Yard B (10/12 • 83.3% — 2 Slots Slack)
+        </button>
+        <button type="button" onclick="prefillDonorYard('Puppy Pen')" title="Click to pre-fill Puppy Pen as donor"
+          style="padding:3px 9px; border-radius:999px; border:1px solid #86efac; background:#dcfce7; color:#166534; font-weight:700; cursor:pointer;">
+          ✅ Puppy Pen (5/6 • 83.3% — 1 Slot Slack)
+        </button>
+        <span style="padding:3px 9px; border-radius:999px; border:1px solid #fca5a5; background:#fee2e2; color:#991b1b; font-weight:700;">
+          🔒 Yard A (7/8 • 87.5% — Hold: High Senior/Med Density)
+        </span>
+      </div>
     </div>
 
     <form id="microBurstQuickForm" onsubmit="logNewMicroBurst(event)"
