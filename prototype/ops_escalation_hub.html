@@ -615,36 +615,78 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script id="manager-donor-flex-kpi">
+function isManagerKpiTabActive() {
+  // Check URL query param or active tab button state
+  const activeTabBtn = Array.from(document.querySelectorAll("button, [role='tab'], .tab-btn")).find(btn => {
+    const isSelected =
+      btn.getAttribute("aria-selected") === "true" ||
+      btn.classList.contains("active") ||
+      (btn.style.background && btn.style.background !== "transparent" && !btn.style.background.includes("255, 255, 255"));
+    return isSelected && (btn.textContent || "").includes("Manager KPI");
+  });
+
+  if (activeTabBtn) return true;
+
+  // Check if a Manager KPI panel is currently visible in the DOM
+  const kpiPanel = document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi']");
+  if (kpiPanel && getComputedStyle(kpiPanel).display !== "none") return true;
+
+  return false;
+}
+
 function renderManagerDonorFlexCard() {
-  const kpiSection =
-    document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi'], [id*='kpi']") ||
-    Array.from(document.querySelectorAll("section, div")).find(el =>
-      el.textContent && el.textContent.includes("Manager KPI") && el.querySelectorAll("div").length > 2
-    ) ||
-    document.querySelector("main, .container");
-
-  if (!kpiSection) return;
-
   let card = document.getElementById("manager-donor-flex-card");
+
+  // Hide or remove if not on Tab 2 (Manager KPI & Pulse)
+  if (!isManagerKpiTabActive()) {
+    if (card) card.style.display = "none";
+    return;
+  }
+
+  // Locate Tab 2's dedicated container (never mount into shared outer wrapper)
+  const tab2Panel =
+    document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi']") ||
+    Array.from(document.querySelectorAll("section, div")).find(el => {
+      const txt = el.textContent || "";
+      return (
+        getComputedStyle(el).display !== "none" &&
+        txt.includes("Manager KPI") &&
+        !txt.includes("Service Checkout") &&
+        !txt.includes("Senior Leadership")
+      );
+    });
+
+  if (!tab2Panel) {
+    if (card) card.style.display = "none";
+    return;
+  }
+
   if (!card) {
     card = document.createElement("div");
     card.id = "manager-donor-flex-card";
-    card.style.cssText = "padding:14px 16px; border-radius:12px; background:#ffffff; border:1px solid #38bdf8; box-shadow:0 1px 2px rgba(0,0,0,0.05); display:flex; flex-direction:column; gap:8px; margin:10px 0;";
+    card.style.cssText = "padding:14px 16px; border-radius:12px; background:#ffffff; border:1px solid #38bdf8; box-shadow:0 1px 2px rgba(0,0,0,0.05); display:flex; flex-direction:column; gap:8px; margin:12px 0;";
+  }
 
+  // Ensure card lives inside Tab 2's panel so switching tabs hides it automatically
+  if (!tab2Panel.contains(card)) {
     const varCard = document.getElementById("manager-variances-kpi-card");
-    if (varCard && varCard.parentElement) {
+    if (varCard && tab2Panel.contains(varCard)) {
       varCard.insertAdjacentElement("afterend", card);
     } else {
-      kpiSection.prepend(card);
+      tab2Panel.prepend(card);
     }
   }
 
+  card.style.display = "flex";
   card.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <span style="font-size:14px; font-weight:700; color:#0f172a;">⚡ Zero-Slack Donor Flex Throughput (Sat, Dec 13, 2026)</span>
+      <span style="font-size:14px; font-weight:700; color:#0f172a;">⚡ Zero-Slack Donor Flex Rule &amp; Throughput (Sat, Dec 13, 2026)</span>
       <span style="padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#e0f2fe; color:#075985;">
         4/4 Micro-Bursts Stabilized • $79.00 OT Avoided
       </span>
+    </div>
+    <div style="padding:8px 10px; border-radius:8px; background:#f0f9ff; border:1px solid #bae6fd; font-size:12px; color:#0c4a6e;">
+      <strong>Governance Rule (IL § 25.120):</strong> Trigger 15–20m micro-bursts from low-density donor yards only when receiving zone utilization exceeds <strong>90%</strong> and donor yard supervision ratios remain intact.
     </div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; font-size:12px;">
       <div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;">
@@ -661,7 +703,7 @@ function renderManagerDonorFlexCard() {
       </div>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:#475569;">
-      <span>Total: <strong>14 Backlog Units Cleared</strong> across <strong>70 Flex Mins</strong> (IL § 25.120 Ratios Maintained)</span>
+      <span>Total: <strong>14 Backlog Units Cleared</strong> across <strong>70 Flex Mins</strong></span>
       <a href="../data/ops_zero_slack_capacity.csv" target="_blank" style="font-weight:600; color:#2563eb; text-decoration:none;">Inspect CSV Dataset →</a>
     </div>
   `;
