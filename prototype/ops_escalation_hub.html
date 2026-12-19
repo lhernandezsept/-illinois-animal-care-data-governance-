@@ -197,6 +197,153 @@
     }
   });
 })();
+
+const DEFAULT_FLEX_EVENTS = [
+  { id: "CAP-297", shift: "AM", mins: 20, donor: "Yard C", receiving: "Transport Dispatch", staff: "STF-03", units: 4, unitLabel: "crates cleared", otSaved: 22.00 },
+  { id: "CAP-298", shift: "AM", mins: 15, donor: "Yard A", receiving: "Front Desk", staff: "STF-04", units: 3, unitLabel: "check-ins cleared", otSaved: 16.50 },
+  { id: "CAP-299", shift: "PM", mins: 20, donor: "Yard B", receiving: "Grooming Bay", staff: "STF-02", units: 5, unitLabel: "grooms cleared", otSaved: 22.00 },
+  { id: "CAP-300", shift: "PM", mins: 15, donor: "Yard A", receiving: "Quiet Suites", staff: "STF-01", units: 2, unitLabel: "suite resets", otSaved: 18.50 }
+];
+
+function getDonorFlexEvents() {
+  return JSON.parse(localStorage.getItem("chispa_donor_flex_events") || "null") || DEFAULT_FLEX_EVENTS;
+}
+
+function toggleMicroBurstForm() {
+  const form = document.getElementById("microBurstQuickForm");
+  if (form) form.style.display = form.style.display === "none" ? "grid" : "none";
+}
+
+function logNewMicroBurst(e) {
+  e.preventDefault();
+  const events = getDonorFlexEvents();
+  const nextNum = 297 + events.length;
+  const shift = document.getElementById("mbShift").value;
+  const mins = parseInt(document.getElementById("mbMins").value, 10) || 20;
+  const donor = document.getElementById("mbDonor").value;
+  const receiving = document.getElementById("mbReceiving").value;
+  const staff = document.getElementById("mbStaff").value;
+  const units = parseInt(document.getElementById("mbUnits").value, 10) || 3;
+  const otSaved = mins === 20 ? 22.00 : 16.50;
+
+  events.push({
+    id: "CAP-" + nextNum,
+    shift,
+    mins,
+    donor,
+    receiving,
+    staff,
+    units,
+    unitLabel: "units cleared",
+    otSaved
+  });
+
+  localStorage.setItem("chispa_donor_flex_events", JSON.stringify(events));
+  renderInteractiveDonorFlex();
+}
+
+function resetDonorFlexEvents() {
+  localStorage.removeItem("chispa_donor_flex_events");
+  renderInteractiveDonorFlex();
+}
+
+function renderInteractiveDonorFlex() {
+  const card = document.getElementById("manager-donor-flex-card");
+  if (!card) return;
+
+  const events = getDonorFlexEvents();
+  const totalUnits = events.reduce((sum, ev) => sum + Number(ev.units || 0), 0);
+  const totalMins = events.reduce((sum, ev) => sum + Number(ev.mins || 0), 0);
+  const totalOt = events.reduce((sum, ev) => sum + Number(ev.otSaved || 0), 0).toFixed(2);
+  const isCustom = events.length > DEFAULT_FLEX_EVENTS.length;
+
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+      <strong style="font-size:15px; color:#0f172a;">⚡ Zero-Slack Donor Flex Rule &amp; Throughput (Sat, Dec 13, 2026)</strong>
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#e0f2fe; color:#075985;">
+          Donor Flex Rule: ${events.length} Micro-Bursts Active • $${totalOt} OT Avoided
+        </span>
+        <button type="button" onclick="toggleMicroBurstForm()"
+          style="padding:5px 11px; border-radius:8px; border:none; background:#0284c7; color:#ffffff; font-size:12px; font-weight:700; cursor:pointer;">
+          + Log Live Micro-Burst
+        </button>
+      </div>
+    </div>
+
+    <div style="padding:8px 10px; border-radius:8px; background:#f0f9ff; border:1px solid #bae6fd; font-size:12px; color:#0c4a6e; margin-bottom:10px;">
+      <strong>Governance Rule (IL § 25.120):</strong> Trigger 15–20m micro-bursts from low-density donor yards only when receiving zone utilization exceeds <strong>90%</strong> and donor yard supervision ratios remain intact.
+    </div>
+
+    <form id="microBurstQuickForm" onsubmit="logNewMicroBurst(event)"
+      style="display:none; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px; padding:10px; margin-bottom:10px; border-radius:8px; background:#f8fafc; border:1.5px dashed #38bdf8; align-items:end;">
+      <div>
+        <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:3px;">Shift &amp; Duration</label>
+        <div style="display:flex; gap:4px;">
+          <select id="mbShift" style="padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; width:50%;">
+            <option value="AM">AM</option>
+            <option value="PM" selected>PM</option>
+          </select>
+          <select id="mbMins" style="padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; width:50%;">
+            <option value="15">15m</option>
+            <option value="20" selected>20m</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:3px;">Donor Zone (Slack)</label>
+        <select id="mbDonor" style="width:100%; padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+          <option value="Yard A">Yard A (Small/Senior)</option>
+          <option value="Yard B">Yard B (Medium)</option>
+          <option value="Yard C" selected>Yard C (Large Breed)</option>
+          <option value="Puppy Pen">Puppy Pen</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:3px;">Receiving Bottleneck (&gt;90%)</label>
+        <select id="mbReceiving" style="width:100%; padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+          <option value="Front Desk">Front Desk / Checkout</option>
+          <option value="Grooming Bay" selected>Grooming Bay</option>
+          <option value="Transport Dispatch">Transport Dispatch</option>
+          <option value="Quiet Suites">Quiet Suites</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:3px;">Flex Staff &amp; Units</label>
+        <div style="display:flex; gap:4px;">
+          <select id="mbStaff" style="padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; width:62%;">
+            <option value="STF-01">STF-01 (Maya)</option>
+            <option value="STF-02">STF-02 (Devon)</option>
+            <option value="STF-03" selected>STF-03 (Carlos)</option>
+            <option value="STF-04">STF-04 (Elena)</option>
+          </select>
+          <input id="mbUnits" type="number" min="1" max="15" value="4" style="padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; width:38%;" />
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="submit" style="flex:1; padding:6px 10px; border-radius:6px; border:none; background:#059669; color:#fff; font-size:12px; font-weight:700; cursor:pointer;">✓ Save Burst</button>
+        <button type="button" onclick="toggleMicroBurstForm()" style="padding:6px 8px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; font-size:12px; cursor:pointer;">✕</button>
+      </div>
+    </form>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; font-size:12px; margin-bottom:8px;">
+      ${events.map(ev => `
+        <div style="padding:8px 10px; border-radius:8px; background:${Number(ev.id.replace('CAP-','')) > 300 ? '#ecfdf5' : '#f8fafc'}; border:1px solid ${Number(ev.id.replace('CAP-','')) > 300 ? '#6ee7b7' : '#e2e8f0'};">
+          <strong>${ev.id} (${ev.shift} • ${ev.mins}m):</strong> ${ev.donor} → ${ev.receiving} (${ev.staff}) • <strong>${ev.units} ${ev.unitLabel}</strong>
+        </div>
+      `).join("")}
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:#475569;">
+      <span>Total: <strong>${totalUnits} Backlog Units Cleared</strong> across <strong>${totalMins} Flex Mins</strong> (IL § 25.120 Ratios Maintained)</span>
+      <div style="display:flex; align-items:center; gap:12px;">
+        ${isCustom ? `<button type="button" onclick="resetDonorFlexEvents()" style="background:none; border:none; color:#dc2626; font-size:12px; font-weight:600; cursor:pointer; text-decoration:underline;">Reset Demo Bursts</button>` : ""}
+        <a href="../data/ops_zero_slack_capacity.csv" target="_blank" style="font-weight:600; color:#2563eb; text-decoration:none;">Inspect CSV Dataset →</a>
+      </div>
+    </div>
+  `;
+}
+
 </script></div>
 
   <header>
@@ -369,25 +516,8 @@
           '<p style="margin:0 0 18px 2px; font-size:12.5px; color:#475569;"><strong>Metric Definition (Animal Care Governance):</strong> <em>Tasks</em> = scheduled care milestones, feeding/medication logs, grooming stages, sanitation checks, and transport stops. <em>First-Pass Yield (FPY)</em> = completed on schedule under 8 Ill. Adm. Code § 25.120 with zero rework or client recovery credits.</p>' +
           '<table><thead><tr><th>Zone &amp; Shift</th><th>Status</th><th>First-Pass Yield (FPY)</th><th>Rework Labor</th><th>COPQ Leakage</th><th>Accountable Lead</th></tr></thead><tbody>' + zoneRows + '</tbody></table>';
         panel.innerHTML += '<div style="max-width:1100px; margin:20px auto 32px; padding:20px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; font-family:-apple-system,BlinkMacSystemFont,sans-serif;">     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">       <div>         <strong style="font-size:16px; color:#0f172a;">⏱️ Shift Attendance &amp; Timecard Verification (<code>vw_staff_attendance_compliance</code>)</strong>         <div style="font-size:12.5px; color:#475569;">Cross-checks scheduled roster assignments against POS clock-in/out punches &amp; Illinois ODRISA meal-break rules (&ge;20 mins).</div>       </div>       <span style="background:#dcfce7; color:#166534; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;">4/4 Shifts Verified • MGR-01 Sign-Off</span>     </div>     <div style="overflow-x:auto;">       <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">         <thead>           <tr style="background:#f1f5f9; color:#475569; border-bottom:1px solid #cbd5e1;">             <th style="padding:8px;">Staff ID &amp; Role</th>             <th style="padding:8px;">Assigned Zone</th>             <th style="padding:8px;">Clock In / Out</th>             <th style="padding:8px;">Meal Break</th>             <th style="padding:8px;">Variance</th>             <th style="padding:8px;">Governance Gate</th>           </tr>         </thead>         <tbody>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-01</strong> • Senior Care Specialist</td>             <td style="padding:8px;">Yard A (Small &amp; Senior &le;25 lbs)</td>             <td style="padding:8px;">07:26 AM – 04:02 PM (8.00h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+6m</td>             <td style="padding:8px;"><span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">COMPLIANT</span></td>           </tr>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-02</strong> • Playgroup Floor Lead</td>             <td style="padding:8px;">Yard B (Medium 26–60 lbs)</td>             <td style="padding:8px;">08:12 AM – 04:30 PM (7.80h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">-12m (Donor Covered)</td>             <td style="padding:8px;"><span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">FLAG_LATE_ARRIVAL</span></td>           </tr>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-03</strong> • Grooming &amp; Sanitation Tech</td>             <td style="padding:8px;">Grooming Bay &amp; Isolation</td>             <td style="padding:8px;">08:58 AM – 05:55 PM (8.42h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+27m (COPQ Rework)</td>             <td style="padding:8px;"><span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">FLAG_UNAPPROVED_OT</span></td>           </tr>           <tr>             <td style="padding:8px;"><strong>STF-04</strong> • Lead Transport &amp; Float</td>             <td style="padding:8px;">               <a href="driver_route_prototype.html" style="color:#2563eb; font-weight:700; text-decoration:none;">                 🚐 Portage Park Dispatch Hub (Route Delay &amp; Sequence →)               </a>             </td>             <td style="padding:8px;">06:55 AM – 03:30 PM (8.00h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+5m</td>             <td style="padding:8px;"><span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">COMPLIANT</span></td>           </tr>         </tbody>       </table>     </div>   </div>';
-        panel.innerHTML += '<div id="manager-donor-flex-card" style="max-width:1100px; margin:16px auto; padding:16px; border-radius:10px; background:#ffffff; border:1px solid #38bdf8; box-shadow:0 1px 2px rgba(0,0,0,0.05);">' +
-          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
-            '<strong style="font-size:15px; color:#0f172a;">⚡ Zero-Slack Donor Flex Rule &amp; Throughput (Sat, Dec 13, 2026)</strong>' +
-            '<span style="padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#e0f2fe; color:#075985;">Donor Flex Rule: 20-Min Micro-Bursts Active • $79.00 OT Avoided</span>' +
-          '</div>' +
-          '<div style="padding:8px 10px; border-radius:8px; background:#f0f9ff; border:1px solid #bae6fd; font-size:12px; color:#0c4a6e; margin-bottom:10px;">' +
-            '<strong>Governance Rule (IL § 25.120):</strong> Trigger 15–20m micro-bursts from low-density donor yards only when receiving zone utilization exceeds <strong>90%</strong> and donor yard supervision ratios remain intact.' +
-          '</div>' +
-          '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; font-size:12px; margin-bottom:8px;">' +
-            '<div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;"><strong>CAP-297 (AM • 20m):</strong> Yard C → Transport Dispatch (STF-03) • <strong>4 crates cleared</strong></div>' +
-            '<div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;"><strong>CAP-298 (AM • 15m):</strong> Yard A → Front Desk (STF-04) • <strong>3 check-ins cleared</strong></div>' +
-            '<div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;"><strong>CAP-299 (PM • 20m):</strong> Yard B → Grooming Bay (STF-02) • <strong>5 grooms cleared</strong></div>' +
-            '<div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0;"><strong>CAP-300 (PM • 15m):</strong> Yard A → Quiet Suites (STF-01) • <strong>2 suite resets</strong></div>' +
-          '</div>' +
-          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:#475569;">' +
-            '<span>Total: <strong>14 Backlog Units Cleared</strong> across <strong>70 Flex Mins</strong> (IL § 25.120 Ratios Maintained)</span>' +
-            '<a href="../data/ops_zero_slack_capacity.csv" target="_blank" style="font-weight:600; color:#2563eb; text-decoration:none;">Inspect CSV Dataset →</a>' +
-          '</div>' +
-        '</div>';
+        panel.innerHTML += '<div id="manager-donor-flex-card" style="max-width:1100px; margin:16px auto; padding:16px; border-radius:10px; background:#ffffff; border:1px solid #38bdf8; box-shadow:0 1px 2px rgba(0,0,0,0.05);"></div>';
+        renderInteractiveDonorFlex();
         renderKPIs();
       } else if (currentTab === "exec") {
         panel.innerHTML =
